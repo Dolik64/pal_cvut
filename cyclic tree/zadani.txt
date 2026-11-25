@@ -1,0 +1,67 @@
+Isomorphism of Trees with a Cycle
+
+A cycle-tree is an undirected graph G obtained from a tree T by adding several edges that together form a single cycle K of length at least 3, consisting exactly of all the added edges. Moreover, it is guaranteed that a root of the tree T can be chosen in such a way that every path in T from this root to a leaf contains exactly one vertex v that belongs to the cycle K and this vertex v is neither the root nor a leaf of T. These properties imply that the cycle is unique within the cycle-tree. We will call it a transverse cycle.
+
+An example of two isomorphic cycle-trees is shown in Figure 1.
+
+
+Figure 1. The cycle-trees G1 (left) and G2 (right) are isomorphic. Both contain a transverse cycle of length 4, whose edges are highlighted in green. If, e.g., the vertices marked with red borders are chosen as roots, then every path from the root to a leaf contains exactly one vertex of the cycle. The smallest vertex on the transverse cycle in G1 has label 0. There exists an isomorphism that maps it to vertex 2 in G2 (and simultaneously it maps vertex 12 in G1 to vertex 5 in G2). Note that there is also an isomorphism mapping vertex 0 in G1 to vertex 6 in G2.
+The task
+
+You are given the edge lists of two cycle-trees G1 and G2, which are guaranteed to be isomorphic. Vertices are identified by integer labels. Your task is to find an isomorphism between G1 and G2. If multiple isomorphisms exist, you should output the one that maps the smallest vertex on the transverse cycle of G1 to the smallest possible vertex of G2.
+Input
+
+The first line of the input contains two integers N and M, separated by a space, where N is the number of vertices (of G1 as well as G2) and M is the number of edges (of G1 as well as G2). The next M lines describe the edges of graph G1. Each line contains a pair of integers U, V, separated by a space, which represents an edge connecting vertices U and V. The following M lines describe the edges of graph G2. The vertices are numbered from 0 to N−1 for both graphs, in an arbitrary order.
+It holds that N, M ≤ 250 000.
+Output
+
+The output is one line consisting of two integers separated by a space: the smallest vertex on the transverse cycle of G1 and its smallest possible image in G2 under a valid isomorphism.
+Example
+Input
+
+15 18
+2 6
+3 2
+7 0
+1 0
+14 5
+0 14
+12 7
+3 11
+3 14
+8 1
+13 14
+2 4
+13 12
+2 7
+11 10
+14 9
+13 3
+2 0
+6 3
+11 2
+10 7
+6 4
+11 4
+1 7
+2 4
+0 12
+4 8
+14 9
+13 4
+6 7
+5 11
+6 0
+2 7
+14 2
+3 5
+3 7
+
+Output
+
+0 2
+
+The example is visualized in Figure 1.
+Public data
+
+The public data set is intended for easier debugging and approximate program correctness checking. The public data set is stored also in the upload system and each time a student submits a solution it is run on the public dataset and the program output to stdout and stderr is available to him/her. 
