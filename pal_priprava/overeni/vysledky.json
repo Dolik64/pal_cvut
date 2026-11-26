@@ -1,0 +1,490 @@
+{
+  "verified_date": "2026-11-26",
+  "brute_verified": false,
+  "chain_cutting": "small_reference_only",
+  "leak_sanitizer_enabled": false,
+  "source_sha256": {
+    "border_networks.cpp": "0c44769ce36805dbd1a4a4e4e16ab20ddf67bcabab0c4d4ef86c42a5cbe6ccbb",
+    "chain_cutting.cpp": "260232c1e8a3a5214fdbde0204e3a31c4b54d21d7c57832ad122bc4032c08ec5",
+    "combined_lcg.cpp": "05f67f1871c97fb0a29f80023db0ad2f2d29ff35b12965d7af42efd054ccf64f",
+    "conveyors.cpp": "7429090f48431dce54a1e5f1ef3286fccf4dd446f8b94af83108dcec516d9ff4",
+    "counting_lcg.cpp": "97fa54810ef9249f860e3c3b28f9e5e4b59063e82f0d762566b1168a52dd9253",
+    "incomplete_automaton.cpp": "98b8378ca75ef43c14096e038f496dfbd19ce42996b857038226edb6186401ec",
+    "laser_highways.cpp": "f5ad9a6e362e7efcee7681e658f56f5072914bf5d02a96db3271372844c4378e",
+    "lehmer.cpp": "0da9ad7a826726cb28f09419c95d2e7a577f5616082f38290f9931fc6ae4b19b",
+    "lexicographic_word.cpp": "4d8d3f49e5267f5384a889e8dbb8186fd7ef3d408ba5bfa42635f5f0696f608d",
+    "matching_pairs.cpp": "68d7f85ed2945c8319b0bc0e2dc740cc8375f49647ebc408d19964dd0037aff9",
+    "minibus.cpp": "6e9fbdab1744c4bea01db369c729f3d8cbfb98a68c1b340d5ec8afa56645efd5",
+    "network_transfer.cpp": "3736ef96e4f4ac47356e30358ac5a14a1f3cf5f5f920868c10bb80b721d344f6",
+    "nonoverlap.cpp": "af9939c0cf414f6a2aab9654886a5b326abc672f030aa325176e2f09c5328642",
+    "smugglers.cpp": "c898c504f925075042716311b6d8e3d7da806569464285eb339f77afe27e6599",
+    "swimming_pools.cpp": "e1ecc586ff36e8463395462e7f173afd027eb1c95db395a0996986e7ce101a27",
+    "utility_pipes.cpp": "984e9d861ad2043c85e19ee6cb6c78d03b21dbf3b43292a36c7163717fcf05af",
+    "words_prefix.cpp": "18fd97eb2f14d105d943b5d8c0b0ad612a6cc6607276f9a9acecc40c94135de5"
+  },
+  "checks": {
+    "samples": [
+      {
+        "task": "border_networks",
+        "samples": 3,
+        "elapsed_seconds": 0.009
+      },
+      {
+        "task": "chain_cutting",
+        "samples": 3,
+        "elapsed_seconds": 0.005
+      },
+      {
+        "task": "combined_lcg",
+        "samples": 3,
+        "elapsed_seconds": 0.005
+      },
+      {
+        "task": "conveyors",
+        "samples": 3,
+        "elapsed_seconds": 0.005
+      },
+      {
+        "task": "counting_lcg",
+        "samples": 2,
+        "elapsed_seconds": 0.037
+      },
+      {
+        "task": "incomplete_automaton",
+        "samples": 3,
+        "elapsed_seconds": 0.007
+      },
+      {
+        "task": "laser_highways",
+        "samples": 3,
+        "elapsed_seconds": 0.005
+      },
+      {
+        "task": "lehmer",
+        "samples": 2,
+        "elapsed_seconds": 0.005
+      },
+      {
+        "task": "lexicographic_word",
+        "samples": 3,
+        "elapsed_seconds": 0.008
+      },
+      {
+        "task": "matching_pairs",
+        "samples": 3,
+        "elapsed_seconds": 0.008
+      },
+      {
+        "task": "minibus",
+        "samples": 3,
+        "elapsed_seconds": 0.007
+      },
+      {
+        "task": "network_transfer",
+        "samples": 3,
+        "elapsed_seconds": 0.011
+      },
+      {
+        "task": "nonoverlap",
+        "samples": 2,
+        "elapsed_seconds": 0.005
+      },
+      {
+        "task": "smugglers",
+        "samples": 3,
+        "elapsed_seconds": 0.006
+      },
+      {
+        "task": "swimming_pools",
+        "samples": 3,
+        "elapsed_seconds": 0.006
+      },
+      {
+        "task": "utility_pipes",
+        "samples": 3,
+        "elapsed_seconds": 0.006
+      },
+      {
+        "task": "words_prefix",
+        "samples": 2,
+        "elapsed_seconds": 0.004
+      }
+    ],
+    "samples_sanitize": [
+      {
+        "task": "border_networks",
+        "samples": 3,
+        "elapsed_seconds": 0.022
+      },
+      {
+        "task": "chain_cutting",
+        "samples": 3,
+        "elapsed_seconds": 0.023
+      },
+      {
+        "task": "combined_lcg",
+        "samples": 3,
+        "elapsed_seconds": 0.015
+      },
+      {
+        "task": "conveyors",
+        "samples": 3,
+        "elapsed_seconds": 0.015
+      },
+      {
+        "task": "counting_lcg",
+        "samples": 2,
+        "elapsed_seconds": 0.109
+      },
+      {
+        "task": "incomplete_automaton",
+        "samples": 3,
+        "elapsed_seconds": 0.015
+      },
+      {
+        "task": "laser_highways",
+        "samples": 3,
+        "elapsed_seconds": 0.018
+      },
+      {
+        "task": "lehmer",
+        "samples": 2,
+        "elapsed_seconds": 0.01
+      },
+      {
+        "task": "lexicographic_word",
+        "samples": 3,
+        "elapsed_seconds": 0.018
+      },
+      {
+        "task": "matching_pairs",
+        "samples": 3,
+        "elapsed_seconds": 0.016
+      },
+      {
+        "task": "minibus",
+        "samples": 3,
+        "elapsed_seconds": 0.017
+      },
+      {
+        "task": "network_transfer",
+        "samples": 3,
+        "elapsed_seconds": 0.03
+      },
+      {
+        "task": "nonoverlap",
+        "samples": 2,
+        "elapsed_seconds": 0.01
+      },
+      {
+        "task": "smugglers",
+        "samples": 3,
+        "elapsed_seconds": 0.019
+      },
+      {
+        "task": "swimming_pools",
+        "samples": 3,
+        "elapsed_seconds": 0.016
+      },
+      {
+        "task": "utility_pipes",
+        "samples": 3,
+        "elapsed_seconds": 0.016
+      },
+      {
+        "task": "words_prefix",
+        "samples": 2,
+        "elapsed_seconds": 0.012
+      }
+    ],
+    "random": [
+      {
+        "task": "utility_pipes",
+        "tests": 150,
+        "seed": 261126
+      },
+      {
+        "task": "laser_highways",
+        "tests": 150,
+        "seed": 261126
+      },
+      {
+        "task": "minibus",
+        "tests": 150,
+        "seed": 261126
+      },
+      {
+        "task": "conveyors",
+        "tests": 150,
+        "seed": 261126
+      },
+      {
+        "task": "lexicographic_word",
+        "tests": 150,
+        "seed": 261126
+      },
+      {
+        "task": "words_prefix",
+        "tests": 150,
+        "seed": 261126
+      },
+      {
+        "task": "incomplete_automaton",
+        "tests": 150,
+        "seed": 261126
+      },
+      {
+        "task": "matching_pairs",
+        "tests": 150,
+        "seed": 261126
+      }
+    ],
+    "random_sanitize": [
+      {
+        "task": "utility_pipes",
+        "tests": 30,
+        "seed": 261126
+      },
+      {
+        "task": "laser_highways",
+        "tests": 30,
+        "seed": 261126
+      },
+      {
+        "task": "minibus",
+        "tests": 30,
+        "seed": 261126
+      },
+      {
+        "task": "conveyors",
+        "tests": 30,
+        "seed": 261126
+      },
+      {
+        "task": "lexicographic_word",
+        "tests": 30,
+        "seed": 261126
+      },
+      {
+        "task": "words_prefix",
+        "tests": 30,
+        "seed": 261126
+      },
+      {
+        "task": "incomplete_automaton",
+        "tests": 30,
+        "seed": 261126
+      },
+      {
+        "task": "matching_pairs",
+        "tests": 30,
+        "seed": 261126
+      }
+    ],
+    "random_more": [
+      {
+        "task": "swimming_pools",
+        "tests": 80,
+        "seed": 261127
+      },
+      {
+        "task": "network_transfer",
+        "tests": 80,
+        "seed": 261127
+      },
+      {
+        "task": "nonoverlap",
+        "tests": 80,
+        "seed": 261127
+      },
+      {
+        "task": "border_networks",
+        "tests": 80,
+        "seed": 261127
+      },
+      {
+        "task": "lehmer",
+        "tests": 80,
+        "seed": 261127
+      },
+      {
+        "task": "combined_lcg",
+        "tests": 80,
+        "seed": 261127
+      },
+      {
+        "task": "counting_lcg",
+        "tests": 80,
+        "seed": 261127
+      },
+      {
+        "task": "smugglers",
+        "tests": 80,
+        "seed": 261127
+      },
+      {
+        "task": "chain_cutting",
+        "tests": 80,
+        "seed": 261127
+      }
+    ],
+    "random_more_sanitize": [
+      {
+        "task": "swimming_pools",
+        "tests": 20,
+        "seed": 261127
+      },
+      {
+        "task": "network_transfer",
+        "tests": 20,
+        "seed": 261127
+      },
+      {
+        "task": "nonoverlap",
+        "tests": 20,
+        "seed": 261127
+      },
+      {
+        "task": "border_networks",
+        "tests": 20,
+        "seed": 261127
+      },
+      {
+        "task": "lehmer",
+        "tests": 20,
+        "seed": 261127
+      },
+      {
+        "task": "combined_lcg",
+        "tests": 20,
+        "seed": 261127
+      },
+      {
+        "task": "counting_lcg",
+        "tests": 20,
+        "seed": 261127
+      },
+      {
+        "task": "smugglers",
+        "tests": 20,
+        "seed": 261127
+      },
+      {
+        "task": "chain_cutting",
+        "tests": 20,
+        "seed": 261127
+      }
+    ],
+    "stress": [
+      {
+        "task": "minibus",
+        "shape": "retez 1000000 vrcholu",
+        "seconds": 0.109,
+        "peak_rss_kib": 43144,
+        "input_bytes": 13777786
+      },
+      {
+        "task": "conveyors",
+        "shape": "obraceny retez 1000000 vrcholu",
+        "seconds": 0.097,
+        "peak_rss_kib": 39308,
+        "input_bytes": 13777788
+      },
+      {
+        "task": "utility_pipes",
+        "shape": "10000 vrcholu a 1000000 hran vahy 1",
+        "seconds": 0.12,
+        "peak_rss_kib": 35260,
+        "input_bytes": 11778018
+      },
+      {
+        "task": "laser_highways",
+        "shape": "20000 vrcholu a 2000000 hran vahy 1",
+        "seconds": 0.203,
+        "peak_rss_kib": 47500,
+        "input_bytes": 25778016
+      },
+      {
+        "task": "matching_pairs",
+        "shape": "2000 stejnych znaku",
+        "seconds": 0.024,
+        "peak_rss_kib": 34616,
+        "input_bytes": 2009
+      },
+      {
+        "task": "lexicographic_word",
+        "shape": "2000 stavu na retezci",
+        "seconds": 0.006,
+        "peak_rss_kib": 5948,
+        "input_bytes": 29796
+      },
+      {
+        "task": "words_prefix",
+        "shape": "1000 stavu a prefix delky 500",
+        "seconds": 0.003,
+        "peak_rss_kib": 3916,
+        "input_bytes": 14286
+      },
+      {
+        "task": "incomplete_automaton",
+        "shape": "300 stavu, 7000 slov delky 30000, dlouhe behy a",
+        "seconds": 0.16,
+        "peak_rss_kib": 3864,
+        "input_bytes": 210010294
+      }
+    ],
+    "stress_more": [
+      {
+        "task": "swimming_pools",
+        "shape": "3000 vrcholu a 999000 hran",
+        "seconds": 0.306,
+        "peak_rss_kib": 24616
+      },
+      {
+        "task": "border_networks",
+        "shape": "dva stromy po 3000000 vrcholech",
+        "seconds": 0.226,
+        "peak_rss_kib": 120484
+      },
+      {
+        "task": "nonoverlap",
+        "shape": "1100000 znaku, vzor 180, D 23, vse a",
+        "seconds": 4.704,
+        "peak_rss_kib": 5500
+      },
+      {
+        "task": "network_transfer",
+        "shape": "klika 9 vrcholu v klice 26 vrcholu",
+        "seconds": 0.003,
+        "peak_rss_kib": 3608
+      },
+      {
+        "task": "counting_lcg",
+        "shape": "Mmax 20000000000, pevne A a C",
+        "seconds": 0.06,
+        "peak_rss_kib": 21588
+      }
+    ]
+  },
+  "prime_count_crosscheck": {
+    "reference": "SymPy primepi",
+    "values": [
+      999983,
+      1000000,
+      1000033,
+      2000000,
+      10000000,
+      100000000,
+      10000000000
+    ],
+    "results": [
+      78498,
+      78498,
+      78500,
+      148933,
+      664579,
+      5761455,
+      455052511
+    ]
+  }
+}

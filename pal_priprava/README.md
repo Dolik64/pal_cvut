@@ -2,7 +2,13 @@
 
 Tento balíček převádí zadání ze souboru `pal.txt` na katalog a čitelné programy,
 které můžeš studovat, spouštět a upravovat. Funguje offline. Obsahuje 17 různých
-zadání, 47 jejich ukázkových testů a osm samostatných řešení v C++17.
+zadání, 47 jejich ukázkových testů, 16 implementací algoritmů v C++17 a jednu
+přesnou referenční implementaci pouze pro malé vstupy Chain Cutting.
+
+Pro použití na flashce otevři [START.html](START.html) v běžném prohlížeči.
+Obsahuje celý manuál, kódy a zadání v jednom souboru. Testovací vstupy jsou
+vedle něj ve složce `tests`. Pro přenos použij ZIP `PAL_priprava_flash.zip`
+z nadřazené složky a rozbal ho na flashku.
 
 Začni v [rozcestníku úloh](KATALOG.md). U vybraného řešení otevři jeho kartu:
 vysvětluje postup, předpoklady a místa vhodná k úpravě. Pak otevři odpovídající
@@ -17,7 +23,7 @@ funkcí; nepotřebuje naše vlastní hlavičkové soubory.
 4. Uprav načítání, model a požadovaný výsledek podle [návodu k úpravám](NAVOD.md).
 5. Spusť testy. Před odevzdáním přelož přesně soubor, který budeš odevzdávat.
 
-## Hotová řešení
+## Implementované postupy
 
 | Úloha | Co se na ní naučíš | Návod a kód |
 |---|---|---|
@@ -29,8 +35,17 @@ funkcí; nepotřebuje naše vlastní hlavičkové soubory.
 | Lexicographically Smallest Word | Produktový automat, BFS, výběr slova | [Karta](karty/lexicographic_word.md), [C++](reseni/lexicographic_word.cpp) |
 | Incomplete Automaton | Kandidátní starty DFA a přeskakování opakování | [Karta](karty/incomplete_automaton.md), [C++](reseni/incomplete_automaton.cpp) |
 | Matching Pairs | Tabulky řetězců, rozdíly, odstranění bloku | [Karta](karty/matching_pairs.md), [C++](reseni/matching_pairs.cpp) |
+| Swimming Pools | Dvě SCC a bitové BFS | [Karta](karty/swimming_pools.md), [C++](reseni/swimming_pools.cpp) |
+| Network Software Transfer | Indukovaný izomorfismus a prořezávání | [Karta](karty/network_transfer.md), [C++](reseni/network_transfer.cpp) |
+| Smugglers vs Detectives | Izomorfismus malých skupin a disjunktnost | [Karta](karty/smugglers.md), [C++](reseni/smugglers.cpp) |
+| Equivalence of Border Networks | Centra stromů a kanonické typy | [Karta](karty/border_networks.md), [C++](reseni/border_networks.cpp) |
+| Non-overlapping matches | Editovací automat a intervaly | [Karta](karty/nonoverlap.md), [C++](reseni/nonoverlap.cpp) |
+| Counting Lehmer generators | Hladká čísla a primitivní kořeny | [Karta](karty/lehmer.md), [C++](reseni/lehmer.cpp) |
+| Counting linear congruential generators | Inkluze–exkluze a počítání prvočísel | [Karta](karty/counting_lcg.md), [C++](reseni/counting_lcg.cpp) |
+| Combined LCG | Výběr kompatibilních modulů | [Karta](karty/combined_lcg.md), [C++](reseni/combined_lcg.cpp) |
+| Optimal Chain Cutting | Přesná intervalová reference pro malé vstupy | [Omezení a karta](karty/chain_cutting.md), [C++](reseni/chain_cutting.cpp) |
 
-„Hotové řešení“ zde znamená implementovaný algoritmus s lokálními testy.
+Implementace byly ověřeny lokálními testy.
 Úspěch v neveřejných testech BRUTE ani splnění jeho konkrétního časového
 a paměťového limitu není potvrzeno. Podrobnosti jsou v [ověření](OVERENI.md).
 
@@ -49,21 +64,25 @@ Očekávaný výsledek tohoto příkladu je `7`. Celý balíček ověříš:
 ```bash
 python3 tools/test.py
 python3 tools/random_tests.py
+python3 tools/random_more.py
 ```
 
 Jeden program: `python3 tools/test.py minibus`. Kontrola paměti a nedefinovaného
 chování: `python3 tools/test.py --sanitize` (vyžaduje překladač s ASan a UBSan).
 Testy jsou připravené pro Python 3.10+ a GCC/Clang v prostředí podobném Linuxu;
-školní prostředí ještě potřebujeme ověřit. C++ programy Python nepoužívají.
+školní prostředí ještě potřebujeme ověřit. C++ programy Python nepoužívají. Test prvočíselnosti v Lehmer používá
+rozšíření GCC/Clang `__uint128_t`; nejde o čistě přenosnou součást standardu C++17.
 
 ## Obsah a původ
 
 - `zadani/`: rozdělený text všech 17 zadání; obrázky v původním TXT nejsou.
 - `tests/`: 47 příkladů extrahovaných z TXT, nikoli stažené veřejné datové sady.
-- `reseni/`: osm samostatných C++ programů.
-- `karty/`: osm návodů k použití a úpravám.
+- `reseni/`: 17 samostatných C++ programů včetně malé reference.
+- `karty/`: 17 návodů k použití a úpravám.
 - `tools/`: rozdělení zdroje, testování a pomalé referenční algoritmy.
 - `manifest.json`: názvy, kategorie, původní rozsahy řádků a zdrojové odkazy.
+- `overeni/vysledky.json`: uložené výsledky kontrol a kontrolní součty C++ souborů.
+- `START.html`: samostatná offline podoba celého manuálu.
 - `build/`: lokální překlady a výsledky testování; pro přenos materiálů není nutná.
 
 `pal.txt` obsahuje 20 bloků: Swimming Pools, Incomplete Automaton a Non-overlapping
