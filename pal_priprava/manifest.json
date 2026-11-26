@@ -1,0 +1,241 @@
+{
+  "source": "../pal.txt",
+  "sha256": "c37f2c92dcd0af072bd34e2324ad2460cfb669daa423974986082e5cc58b7400",
+  "blocks": 20,
+  "unique_tasks": 17,
+  "tasks": [
+    {
+      "id": "swimming_pools",
+      "title": "Swimming Pools Delivery Company Quandaries",
+      "category": "grafy",
+      "source_ranges": [
+        [
+          2,
+          125
+        ],
+        [
+          126,
+          251
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2022/PAL2022-02.html"
+    },
+    {
+      "id": "network_transfer",
+      "title": "Network Software Transfer",
+      "category": "izomorfismus",
+      "source_ranges": [
+        [
+          252,
+          413
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2022/PAL2022-03.html"
+    },
+    {
+      "id": "lehmer",
+      "title": "Counting Lehmer generators",
+      "category": "cisla",
+      "source_ranges": [
+        [
+          414,
+          480
+        ]
+      ],
+      "samples": 2,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2022/PAL2022-04.html"
+    },
+    {
+      "id": "lexicographic_word",
+      "title": "Lexicographically Smallest Word",
+      "category": "automaty",
+      "source_ranges": [
+        [
+          481,
+          575
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2022/PAL2022-05.html"
+    },
+    {
+      "id": "chain_cutting",
+      "title": "Optimal Chain Cutting",
+      "category": "retezce",
+      "source_ranges": [
+        [
+          576,
+          701
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2022/PAL2022-06.html"
+    },
+    {
+      "id": "utility_pipes",
+      "title": "Utility Pipes",
+      "category": "grafy",
+      "source_ranges": [
+        [
+          702,
+          854
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2021/PAL2021-01.html"
+    },
+    {
+      "id": "conveyors",
+      "title": "Conveyor Reconfigurations",
+      "category": "grafy",
+      "source_ranges": [
+        [
+          855,
+          970
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2021/PAL2021-02.html"
+    },
+    {
+      "id": "smugglers",
+      "title": "Smugglers vs Detectives",
+      "category": "izomorfismus",
+      "source_ranges": [
+        [
+          971,
+          1114
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2021/PAL2021-03.html"
+    },
+    {
+      "id": "incomplete_automaton",
+      "title": "Incomplete Automaton",
+      "category": "automaty",
+      "source_ranges": [
+        [
+          1115,
+          1199
+        ],
+        [
+          1200,
+          1285
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2021/PAL2021-04.html"
+    },
+    {
+      "id": "counting_lcg",
+      "title": "Counting linear congruential generators",
+      "category": "cisla",
+      "source_ranges": [
+        [
+          1286,
+          1362
+        ]
+      ],
+      "samples": 2,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2021/PAL2021-05.html"
+    },
+    {
+      "id": "nonoverlap",
+      "title": "Non-overlapping matches",
+      "category": "retezce",
+      "source_ranges": [
+        [
+          1363,
+          1420
+        ],
+        [
+          1421,
+          1478
+        ]
+      ],
+      "samples": 2,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2021/PAL2021-06.html"
+    },
+    {
+      "id": "laser_highways",
+      "title": "Laser Highways System",
+      "category": "grafy",
+      "source_ranges": [
+        [
+          1479,
+          1599
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2020/PAL2020-01.html"
+    },
+    {
+      "id": "minibus",
+      "title": "Connection-Safe Minibus Trips",
+      "category": "grafy",
+      "source_ranges": [
+        [
+          1600,
+          1711
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2020/PAL2020-02.html"
+    },
+    {
+      "id": "border_networks",
+      "title": "Equivalence of Border Networks",
+      "category": "izomorfismus",
+      "source_ranges": [
+        [
+          1712,
+          1802
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2020/PAL2020-03.html"
+    },
+    {
+      "id": "words_prefix",
+      "title": "Words with given prefix",
+      "category": "automaty",
+      "source_ranges": [
+        [
+          1803,
+          1871
+        ]
+      ],
+      "samples": 2,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2020/PAL2020-04.html"
+    },
+    {
+      "id": "matching_pairs",
+      "title": "Matching Pairs",
+      "category": "retezce",
+      "source_ranges": [
+        [
+          1872,
+          1980
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2020/PAL2020-05.html"
+    },
+    {
+      "id": "combined_lcg",
+      "title": "Combined Linear Congruential Generators of Pseudorandom Numbers",
+      "category": "cisla",
+      "source_ranges": [
+        [
+          1981,
+          2118
+        ]
+      ],
+      "samples": 3,
+      "source_url": "https://cmp.felk.cvut.cz/~prusapa1/PAL/2020/PAL2020-06.html"
+    }
+  ]
+}
