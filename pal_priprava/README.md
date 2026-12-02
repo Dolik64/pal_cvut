@@ -1,4 +1,21 @@
-# PAL příprava na implementační zkoušku
+# PAL: od nového zadání k řešení
+
+Balíček nyní obsahuje **34 algoritmických karet, diagnostiku nových úloh, 6 C++ hlaviček, čtyři rozbory kombinací a 10 diagnostických cvičení**. Vychází z 43 dodaných přednášek/cvičení. Původních 17 řešených zadání zůstává jako archiv příkladů.
+
+Otevři [START.html](START.html). Vyhledávání a navigace fungují offline, zdrojové PDF jsou přiložené ve složce `zdroje`. Pro přenos rozbal celý `PAL_priprava_flash.zip`; samotný HTML obsahuje návody a kódy, ale odkazy na PDF potřebují také složku zdrojů.
+
+## Doporučená cesta
+
+1. [Nové zadání: diagnostika](DIAGNOSTIKA.md) — rozhodovací tabulka, význam stavu, odhad složitosti.
+2. [Sbírka algoritmů](ALGORITMY.md) — kdy co použít, co změnit a kdy metoda selže.
+3. [Jak spojovat postupy](KOMBINACE.md) — čtyři nové modelové příklady s odůvodněním.
+4. [C++ moduly a odevzdání](SABLONY.md) — rozhraní a vytvoření jediného main.cpp.
+5. [Kontrola programu](KONTROLA.md) a [trénink rozpoznávání](TRENINK.md).
+6. [Mapa předmětu a všechny podklady](MAPA_PREDMETU.md).
+
+Vlastní vyvažované stromy, pokročilé haldy a některé automatové konstrukce mají podrobné recepty a zdroje, nikoli novou hotovou C++ implementaci. Rozsah je označen u každé karty. Školní hardware, aktuální povolené pomůcky a úspěch v BRUTE zatím nejsou ověřeny. Příručka nepotřebuje lokální AI.
+
+# Archiv 17 řešených zadání
 
 Tento balíček převádí zadání ze souboru `pal.txt` na katalog a čitelné programy,
 které můžeš studovat, spouštět a upravovat. Funguje offline. Obsahuje 17 různých

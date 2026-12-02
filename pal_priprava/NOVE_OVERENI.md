@@ -1,0 +1,27 @@
+# Ověření nových materiálů · 2. prosince 2026
+
+Nové algoritmické moduly prošly **333 849 jednotlivými kontrolami** v běžném optimalizovaném překladu i se sanitizery AddressSanitizer a UndefinedBehaviorSanitizer. Jde o počty kontrolních tvrzení, nikoli stejný počet různých zadání. Náhodné testy používají pevný seed 20261202.
+
+## Rozsah
+
+| Oblast | Nezávislé srovnání / kontrola |
+|---|---|
+| 300 malých orientovaných grafů | Dijkstra a SCC proti Floydovi, dosažitelnost BFS, více zdrojů, topologické pořadí; 0–1 BFS proti Dijkstrovi |
+| 180 minimálních lesů | Úplná enumerace podmnožin hran, včetně záporných vah a nesouvislosti |
+| 300 Eulerových instancí | Podmínky existence a kontrola spotřeby každé hrany v multigrafu |
+| 100 dvojic stromů | Všechny permutace vrcholů jako oracle |
+| 500 sad řetězců | Naivní výskyty, plná editovací matice, všechny substringy, slovníkové výskyty |
+| 100 sad automatů | Produkt proti odděleným DFA, NFA proti grafu pozice × stav, nejkratší slova enumerací |
+| Rank/unrank | Všechny permutace do N=8 a podmnožiny do N=12 ve skutečném lexikografickém pořadí |
+| Gray | 65 536 ranků, inverze a změna právě jednoho bitu |
+| Čísla | Rozklady do 10 000, síto, 500 náhodných LCG/mocnin/cyklů, řády pro prvočísla do 100 |
+| Hraniční vstupy | 100 000 vrcholů v řetězu, ceny nad 32bitovým rozsahem, 64bitový mezisoučin, ranky N=20/60 |
+
+Překlad používá `-Wall -Wextra -Werror`. Záznamy obsahují překladač, přepínače, výsledek, čas a SHA-256 jednotlivých modulů:
+
+- [Optimalizovaný běh](overeni/sablony.json).
+- [ASan + UBSan](overeni/sablony_sanitize.json). Detekce úniků paměti byla vypnutá; leak test se tímto během nepotvrzuje.
+
+Návody bez hotových modulů nejsou těmito C++ testy ověřeny jako implementace. Nejde o potvrzení neveřejných testů BRUTE ani o měření výkonu na školním počítači.
+
+Reprodukce: [kontrola programu](KONTROLA.md). Starší řešení a jejich oddělené výsledky: [původní ověření](OVERENI.md).

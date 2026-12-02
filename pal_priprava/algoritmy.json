@@ -1,0 +1,240 @@
+[
+  {
+    "id": "model",
+    "title": "01 · Převod příběhu na stav a přechod",
+    "group": "Diagnostika",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "bfs",
+    "title": "02 · BFS, více zdrojů a dosažitelnost",
+    "group": "Grafy",
+    "code": "grafy.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "dfs",
+    "title": "03 · DFS, návrat z uzlu a detekce cyklu",
+    "group": "Grafy",
+    "code": "grafy.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "cesty",
+    "title": "04 · Dijkstra a 0–1 BFS",
+    "group": "Grafy",
+    "code": "grafy.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "dag",
+    "title": "05 · Topologické pořadí a DP na DAG",
+    "group": "Grafy",
+    "code": "grafy.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "scc",
+    "title": "06 · Silné komponenty a kondenzace",
+    "group": "Grafy",
+    "code": "grafy.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "mst",
+    "title": "07 · DSU, Kruskal, Prim a Borůvka",
+    "group": "Grafy",
+    "code": "grafy.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "euler",
+    "title": "08 · Eulerův tah versus Hamiltonova cesta",
+    "group": "Grafy",
+    "code": "grafy.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "strom_iso",
+    "title": "09 · Izomorfismus stromů, centra a certifikát",
+    "group": "Stromy a izomorfismus",
+    "code": "stromy.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "graf_iso",
+    "title": "10 · Izomorfismus malých grafů a backtracking",
+    "group": "Stromy a izomorfismus",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "automaty",
+    "title": "11 · DFA, NFA, epsilon a determinizace",
+    "group": "Automaty",
+    "code": "automaty.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "produkt",
+    "title": "12 · Produkt automatů a více podmínek najednou",
+    "group": "Automaty",
+    "code": "automaty.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "slova",
+    "title": "13 · Nejkratší slovo, konečnost a nejdelší slovo",
+    "group": "Automaty",
+    "code": "automaty.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "regex",
+    "title": "14 · Regulární výraz → NFA a operace s jazyky",
+    "group": "Automaty",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "presne",
+    "title": "15 · Přesné hledání: KMP a Boyer–Moore",
+    "group": "Řetězce",
+    "code": "retezce.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "aho",
+    "title": "16 · Trie a Aho–Corasick pro slovník",
+    "group": "Řetězce",
+    "code": "retezce.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "editace",
+    "title": "17 · Hamming, Levenshtein a hledání s chybami",
+    "group": "Řetězce",
+    "code": "retezce.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "bity",
+    "title": "18 · Bitové automaty a Shift-And",
+    "group": "Řetězce",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "kombinace",
+    "title": "19 · Podmnožiny, permutace a prohledávání",
+    "group": "Kombinatorika",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "rank",
+    "title": "20 · Rank a unrank bez vypisování předchůdců",
+    "group": "Kombinatorika",
+    "code": "kombinatorika.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "gray",
+    "title": "21 · Grayův kód a přírůstkové vyhodnocení",
+    "group": "Kombinatorika",
+    "code": "kombinatorika.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "prvocisla",
+    "title": "22 · Síto, faktorizace a modulární aritmetika",
+    "group": "Čísla",
+    "code": "cisla.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "lcg",
+    "title": "23 · LCG, Lehmer, perioda a primitivní kořen",
+    "group": "Čísla",
+    "code": "cisla.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "nahoda",
+    "title": "24 · Cykly, náhodný výběr, Miller–Rabin a rho",
+    "group": "Čísla",
+    "code": "cisla.hpp",
+    "status": "C++ modul"
+  },
+  {
+    "id": "hledani",
+    "title": "25 · Binární hledání, řazené pole a slovník",
+    "group": "Datové struktury",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "haldy",
+    "title": "26 · Binární, d-ární, binomiální a Fibonacciho halda",
+    "group": "Datové struktury",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "avl",
+    "title": "27 · BST, AVL a váhové vyvažování",
+    "group": "Datové struktury",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "rb_splay",
+    "title": "28 · Červenočerný strom a splay",
+    "group": "Datové struktury",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "bstrom",
+    "title": "29 · B-strom, B+ a 2–3–4 strom",
+    "group": "Datové struktury",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "skip",
+    "title": "30 · Skip list a pořadové statistiky",
+    "group": "Datové struktury",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "patricia",
+    "title": "31 · Binární trie a Patricia",
+    "group": "Datové struktury",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "kd",
+    "title": "32 · k-d strom a nejbližší soused",
+    "group": "Datové struktury",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "dp",
+    "title": "33 · Jak odvodit DP a nesplést stav",
+    "group": "Diagnostika",
+    "code": null,
+    "status": "Postup / pseudokód"
+  },
+  {
+    "id": "intervaly",
+    "title": "34 · Nepřekrývající se výskyty a intervalové plánování",
+    "group": "Diagnostika",
+    "code": null,
+    "status": "Postup / pseudokód"
+  }
+]

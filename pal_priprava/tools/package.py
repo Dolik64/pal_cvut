@@ -1,76 +1,100 @@
 #!/usr/bin/env python3
-"""Vytvori offline HTML a ZIP. Pro export HTML vyzaduje vyvojovy balicek Markdown.
-Pro prohlizeni vysledneho START.html neni Python ani Markdown potreba.
-"""
-import hashlib
-import html
-import json
-import posixpath
+"""Offline HTML + ZIP. Export vyzaduje Markdown; cteni vysledku nema zavislosti."""
+import html,json,posixpath,re,zipfile
 from pathlib import Path
-import re
-import zipfile
-
-ROOT = Path(__file__).resolve().parents[1]
-
-def anchor(path):
-    return 'file-' + re.sub(r'[^a-zA-Z0-9]+', '-', path)
-
+ROOT=Path(__file__).resolve().parents[1]
+def anchor(path):return 'file-'+re.sub(r'[^a-zA-Z0-9]+','-',path)
 def main():
-    try:
-        import markdown
-    except ImportError:
-        raise SystemExit('Export HTML potrebuje knihovnu Markdown. Hotove START.html lze otevrit bez ni.')
-    files=[ROOT/'README.md',ROOT/'KATALOG.md',ROOT/'NAVOD.md',ROOT/'OVERENI.md']
-    manifest=json.loads((ROOT/'manifest.json').read_text())
-    for task in manifest['tasks']:
-        files += [ROOT/'karty'/f"{task['id']}.md",ROOT/'reseni'/f"{task['id']}.cpp",ROOT/'zadani'/f"{task['id']}.txt"]
-    for file in files:
-        assert file.is_file(),file
-    rendered={file.relative_to(ROOT).as_posix() for file in files}
-    sections=[]
-    for file in files:
-        relative=file.relative_to(ROOT).as_posix()
-        content=file.read_text()
-        if file.suffix=='.md':
-            def rewrite(match):
-                label,link=match.groups()
-                if '://' in link or link.startswith('#'):return match.group()
-                target=posixpath.normpath(posixpath.join(posixpath.dirname(relative),link))
-                if target in rendered:return f'[{label}](#{anchor(target)})'
-                return f'[{label}]({target})'
-            content=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',rewrite,content)
-            body=markdown.markdown(content,extensions=['tables','fenced_code'])
-        else:
-            body=f'<h2>{html.escape(relative)}</h2><pre><code>{html.escape(content)}</code></pre>'
-        sections.append(f'<section id="{anchor(relative)}"><a class="back" href="#top">Nahoru na rozcestník</a>{body}</section>')
-    nav=''.join(f'<li><a href="#{anchor("karty/"+task["id"]+".md")}">{html.escape(task["title"])}</a>'
-                +(' <strong>malá reference</strong>' if task['id']=='chain_cutting' else '')+'</li>' for task in manifest['tasks'])
-    header='''<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PAL offline manuál a řešení</title>
+    import markdown
+    docs=['README.md','DIAGNOSTIKA.md','ALGORITMY.md','KOMBINACE.md','SABLONY.md','KONTROLA.md','TRENINK.md','MAPA_PREDMETU.md','NOVE_OVERENI.md','KATALOG.md','NAVOD.md','OVERENI.md']
+    algorithms=json.loads((ROOT/'algoritmy.json').read_text());tasks=json.loads((ROOT/'manifest.json').read_text())['tasks']
+    files=[ROOT/p for p in docs]
+    files += [ROOT/'algoritmy'/f'{c["id"]}.md' for c in algorithms]
+    files += sorted((ROOT/'sablony').glob('*.hpp'))+sorted((ROOT/'sablony').glob('*.cpp'))
+    for t in tasks:files += [ROOT/'karty'/f'{t["id"]}.md',ROOT/'reseni'/f'{t["id"]}.cpp',ROOT/'zadani'/f'{t["id"]}.txt']
+    rendered={p.relative_to(ROOT).as_posix() for p in files};sections=[];search=[]
+    by_path={'algoritmy/'+c['id']+'.md':c for c in algorithms}
+    for p in files:
+        rel=p.relative_to(ROOT).as_posix();raw=p.read_text();title=raw.splitlines()[0].lstrip('# ') if p.suffix=='.md' else rel
+        def rewrite(m):
+            label,link=m.groups()
+            if '://' in link or link.startswith('#'):return m.group()
+            target=posixpath.normpath(posixpath.join(posixpath.dirname(rel),link))
+            if target in rendered:return f'[{label}](#{anchor(target)})'
+            return f'[{label}]({target})'
+        if p.suffix=='.md':body=markdown.markdown(re.sub(r'\[([^\]]+)\]\(([^)]+)\)',rewrite,raw),extensions=['tables','fenced_code'])
+        else:body=f'<h1>{html.escape(rel)}</h1><p class="muted">Zdrojový kód / text přílohy. <a href="{html.escape(rel)}" download>Uložit soubor</a></p><pre><code>{html.escape(raw)}</code></pre>'
+        body=re.sub(r'<table>(.*?)</table>',r'<div class="table-scroll"><table>\1</table></div>',body,flags=re.S)
+        c=by_path.get(rel);group=c['group'] if c else ('Archiv úloh' if rel.split('/')[0] in ['karty','reseni','zadani'] else 'C++ moduly' if rel.startswith('sablony/') else 'Průvodce')
+        status=c['status'] if c else 'Archiv' if group=='Archiv úloh' else group
+        search.append({'target':anchor(rel),'title':title,'group':group,'status':status,'text':raw,'algorithm':bool(c)})
+        sections.append(f'<section class="article" id="{anchor(rel)}"><a class="back" href="#top">← Zpět na rozcestník</a>{body}<p class="back"><a href="#top">← Rozcestník a vyhledávání</a></p></section>')
+    groups=list(dict.fromkeys(c['group'] for c in algorithms))
+    options=''.join(f'<option>{html.escape(g)}</option>' for g in groups+['Průvodce','C++ moduly','Archiv úloh'])
+    header='''<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAL · Od zadání k řešení</title><script>document.documentElement.classList.add('js')</script>
 <style>
-:root{color-scheme:light dark}body{font:17px/1.6 system-ui,sans-serif;max-width:1100px;margin:auto;padding:30px;color:#182c3a;background:#fafbfc}
-h1,h2,h3{line-height:1.25;color:#133a55}a{color:#075da8}section{border-top:2px solid #dae3ea;margin-top:45px;padding-top:20px;scroll-margin-top:16px}
-pre{background:#edf2f6;padding:18px;overflow:auto;font:14px/1.5 ui-monospace,monospace;border-radius:6px}code{font-family:ui-monospace,monospace}
-table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #cad6de;padding:9px;text-align:left;vertical-align:top}th{background:#e6eef4}
-nav{background:#e8f1f7;padding:20px;border-radius:8px}nav ol{columns:2;column-gap:35px}nav li{break-inside:avoid}.back{font-size:13px}
-@media(max-width:700px){body{padding:16px}nav ol{columns:1}table{display:block;overflow:auto}}
-@media(prefers-color-scheme:dark){body{background:#101a22;color:#dce7ee}h1,h2,h3{color:#b9ddf4}a{color:#8ac9ff}pre,nav,th{background:#192c3a}td,th{border-color:#3d5363}}
-@media print{body{max-width:none;color:black;background:white;font-size:11pt}nav,.back{display:none}section{break-before:page}pre{white-space:pre-wrap;font-size:8pt}}
-</style><body><header id="top"><h1>PAL offline manuál a řešení</h1>
-<p>17 zadání podle témat, 16 implementací pro celé zadání a jedna přesná malá reference. Hledej pomocí Ctrl+F. Všechny návody, kódy a texty zadání jsou přímo v tomto souboru.</p>
-<p><a href="#file-KATALOG-md">Katalog</a> · <a href="#file-NAVOD-md">Jak upravovat kód</a> · <a href="#file-OVERENI-md">Výsledky testů a omezení</a></p></header>
+:root{color-scheme:light;--bg:#f4f3ee;--paper:#fff;--ink:#172e31;--muted:#52666b;--line:#cbd9d6;--green:#00675c;--soft:#e6eeea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,sans-serif}a{color:var(--green);text-underline-offset:3px}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d29229;outline-offset:3px}.shell{max-width:1180px;margin:auto;padding:0 28px}
+.topbar{border-bottom:1px solid var(--line);background:var(--paper)}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px;padding-bottom:15px;flex-wrap:wrap}.brand{font-weight:850;font-size:21px;text-decoration:none;letter-spacing:1px}.brand span{font-weight:450;letter-spacing:0;font-size:14px;color:var(--muted);margin-left:12px}.bar nav{display:flex;gap:18px;font-size:14px;flex-wrap:wrap}.hero{padding:42px 0 24px}.eyebrow{font-size:13px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase;color:var(--green)}h1,h2,h3{line-height:1.25;letter-spacing:-.02em}h1{font-size:clamp(30px,5vw,49px);max-width:850px;margin:12px 0 20px}.hero p{max-width:780px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.btn{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:8px;color:var(--green);padding:10px 16px;text-decoration:none;font-weight:650;font-size:15px}.btn.primary{background:var(--green);color:white;border-color:var(--green)}
+.searchbox{display:grid;grid-template-columns:1fr 240px;gap:12px;margin:24px 0 14px}label{font-size:13px;font-weight:700;display:block;margin-bottom:5px}input,select{width:100%;border:1px solid #96aaa6;background:var(--paper);color:var(--ink);border-radius:7px;padding:12px}.hint,.muted{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0 40px}.card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-decoration:none;color:var(--ink)}.card:hover{border-color:var(--green);box-shadow:0 3px 12px #163b3010}.card h3{font-size:18px;margin:10px 0}.card p{font-size:14px;color:var(--muted);margin:7px 0}.tag{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--green);font-weight:750}.tag.status{float:right;color:var(--muted);margin-left:8px}.chooser{padding:20px;background:var(--soft);border-radius:10px;margin:22px 0}.chooser h2{margin-top:0;font-size:22px}.chooser select{max-width:430px}.chooser p{margin-bottom:0}.article{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:28px 0;padding:clamp(18px,4vw,48px);scroll-margin-top:16px;overflow-wrap:anywhere}.article h1{font-size:32px}.article h2{font-size:24px;margin-top:35px}.article h3{font-size:20px}.article p,.article li{max-width:970px}.back{font-size:13px}.js .article{display:none}.js .article.active{display:block}.js #nojs{display:none}[hidden]{display:none!important}.table-scroll{overflow:auto;margin:22px 0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--soft)}pre{position:relative;background:#102e32;color:#e4f2ee;padding:20px;overflow:auto;white-space:pre;font:13px/1.65 ui-monospace,monospace;border-radius:8px}code{font-family:ui-monospace,monospace}p code,li code,td code{font-size:.88em;background:var(--soft);padding:2px 4px;border-radius:3px}.copy{font-size:13px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:5px 12px;border-radius:5px;margin-top:8px}details{background:var(--soft);padding:14px 18px;border-radius:8px;margin:16px 0}summary{cursor:pointer;font-weight:650}footer{font-size:13px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted)}.noscript{padding:18px}
+@media(max-width:680px){.shell{padding:0 16px}.searchbox,.grid{grid-template-columns:1fr}.hero{padding-top:25px}.tag.status{float:none;display:block;margin:4px 0}.bar nav{gap:12px}.article h1{font-size:26px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101e22;--paper:#17292d;--ink:#e0eee9;--muted:#adc3bc;--line:#3a5550;--green:#7bd6b8;--soft:#213c39}.btn.primary{color:#102d25}.card:hover{box-shadow:none}pre{background:#0b1c20}}
+@media print{body{background:white;color:black;font-size:11pt}.topbar,#index,footer,.back,.copy{display:none!important}.js .article,.article{display:block!important;border:0;break-before:page;margin:0;padding:0}.article h1{font-size:23pt}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:black;background:#eee;font-size:8pt}details{display:block}details>*{display:block!important}.table-scroll{overflow:visible}}
+</style></head><body><header class="topbar" id="top"><div class="shell bar"><a class="brand" href="#top">PAL<span>offline příručka · 02/12/2026</span></a><nav aria-label="Hlavní navigace"><a href="#file-DIAGNOSTIKA-md">Nové zadání</a><a href="#file-SABLONY-md">C++ moduly</a><a href="#file-MAPA-PREDMETU-md">Podklady</a><a href="#file-KATALOG-md">Archiv úloh</a></nav></div></header>
+<main class="shell"><div id="index"><div class="hero"><div class="eyebrow">Rozpoznej problém · vyber postup · uprav kód</div><h1>Z nového zadání<br>k fungujícímu řešení.</h1><p>34 algoritmických karet podle obsahu PAL. U každé najdeš podmínky použití, postup, příklad, místa k úpravě a typické chyby. Přednášky, návody i kódy jsou s tebou offline.</p><div class="actions"><a class="btn primary" href="#file-DIAGNOSTIKA-md">Začít diagnostiku →</a><a class="btn" href="#file-KOMBINACE-md">Jak spojit algoritmy</a><a class="btn" href="#file-TRENINK-md">Vyzkoušet rozpoznávání</a></div><p class="hint">6 C++ hlaviček · 43 zdrojových dokumentů · 17 starších zadání jako příklady. U karet rozlišujeme hotový modul a implementační recept.</p></div>
+<div class="chooser"><h2>Co po tobě zadání chce?</h2><label for="problem">Vyber hlavní požadovaný výsledek</label><select id="problem"><option value="">Nejprve vyber typ výsledku…</option value="path">Nejlevnější / nejkratší cestu</option><option value="network">Propojit síť nebo rozdělit na skupiny</option><option value="word">Slovo splňující pravidla</option><option value="text">Výskyty v textu</option><option value="shape">Porovnat tvar sítí / stromů</option><option value="number">Pořadí, kombinace nebo periodu</option><option value="structure">Provádět operace datové struktury</option></select><p id="choice" aria-live="polite">Rozcestník nabízí podmíněné možnosti. Rozhodnutí ověř na přesném znění zadání.</p></div>
+<div class="searchbox"><div><label for="query">Hledat v návodech, kódech i archivu</label><input id="query" type="search" placeholder="Např. záporné váhy, epsilon, rotace, perioda…" autocomplete="off"></div><div><label for="group">Oblast</label><select id="group"><option value="">Všechny oblasti</option>'''+options+'''</select></div></div><p id="result-count" class="hint" aria-live="polite"></p><div id="results" class="grid"></div><noscript><p class="noscript">JavaScript je vypnutý: níže jsou všechny kapitoly, použij Ctrl+F. <a href="#file-ALGORITMY-md">Obsah karet</a></p></noscript></div>
 '''
-    (ROOT/'START.html').write_text(header+'<nav><ol>'+nav+'</ol></nav>'+''.join(sections)+'</body></html>')
-    # Kontrola vsech interni odkazu dokumentu pred zabalenim.
-    contents=(ROOT/'START.html').read_text()
-    ids=set(re.findall(r'id="([^"]+)"',contents))
-    for target in re.findall(r'href="#([^"]+)"',contents):assert target in ids,target
+    data=json.dumps(search,ensure_ascii=False).replace('<','\\u003c')
+    script='''
+const entries=JSON.parse(document.getElementById('search-data').textContent);
+const norm=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+const query=document.getElementById('query'), group=document.getElementById('group'), results=document.getElementById('results');
+for(const x of entries){x.key=norm(x.title+' '+x.text);x.titleKey=norm(x.title)}
+function render(){const q=norm(query.value.trim()),terms=q.split(/\\s+/).filter(Boolean),g=group.value;
+ let found=entries.filter(x=>(g?x.group===g:(q?true:x.algorithm))&&terms.every(t=>x.key.includes(t)));
+ if(q)found.sort((a,b)=>Number(terms.every(t=>b.titleKey.includes(t)))-Number(terms.every(t=>a.titleKey.includes(t))));
+ results.replaceChildren();document.getElementById('result-count').textContent=found.length+' výsledků'+(!q&&!g?' · výchozí přehled algoritmů':'');
+ for(const x of found){const a=document.createElement('a');a.className='card';a.href='#'+x.target;
+ const tag=document.createElement('span');tag.className='tag';tag.textContent=x.group;
+ const status=document.createElement('span');status.className='tag status';status.textContent=x.status;
+ const h=document.createElement('h3');h.textContent=x.title;
+ const p=document.createElement('p');p.textContent=x.algorithm?'Rozpoznání · kroky · příklad · úpravy · složitost · chyby':'Otevřít kapitolu nebo zdrojový text';
+ a.append(tag,status,h,p);results.append(a)}
+ if(!found.length){const p=document.createElement('p');p.textContent='Nic nenalezeno. Zkus obecnější pojem nebo zruš omezení oblasti.';results.append(p)}
+}
+function show(){const id=decodeURIComponent(location.hash.slice(1));const target=document.getElementById(id);const article=target?.classList.contains('article')?target:null;
+ document.getElementById('index').hidden=!!article;document.querySelectorAll('.article').forEach(x=>x.classList.toggle('active',x===article));
+ if(article){document.title=article.querySelector('h1,h2')?.textContent+' · PAL';window.scrollTo(0,0)}else{document.title='PAL · Od zadání k řešení';render()}}
+window.addEventListener('hashchange',show);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){show();window.scrollTo(0,0)}});
+query.addEventListener('input',render);group.addEventListener('change',render);
+const link=(id,text)=>'<a href="#file-algoritmy-'+id+'-md">'+text+'</a>';
+const choices={
+path:'Všechny kroky stejně drahé → '+link('bfs','BFS')+'. Ceny jen 0/1 nebo nezáporné → '+link('cesty','0–1 BFS / Dijkstra')+'. Záporné ceny na DAG → '+link('dag','topologické DP')+'. Omezení historie → '+link('model','rozšířený stav')+'.',
+network:'Nejlevnější propojení všech uzlů neorientovaného grafu → '+link('mst','kostra')+'. Vzájemná dosažitelnost v orientovaném grafu → '+link('scc','SCC')+'. Samotná dosažitelnost → '+link('bfs','BFS')+'.',
+word:'Jedno pravidlo → '+link('automaty','DFA/NFA')+'. Více pravidel zároveň → '+link('produkt','produkt')+'. Nejkratší slovo, konečnost či maximum délky → '+link('slova','hledání v automatu')+'.',
+text:'Jeden přesný vzor → '+link('presne','KMP / Boyer–Moore')+'. Slovník → '+link('aho','Aho–Corasick')+'. Chyby → '+link('editace','Hamming / Levenshtein')+'. Výběr bez překryvu → '+link('intervaly','intervaly')+'.',
+shape:'Neobarvený strom → '+link('strom-iso','centra a kanonické typy')+'. Obecný malý graf nebo podgraf → '+link('graf-iso','backtracking s invarianty')+'. Ověř, zda záleží na kořeni, pořadí a barvách.',
+number:'K-tá možnost → '+link('rank','rank/unrank')+'. Všechny možnosti → '+link('kombinace','generování')+'. Perioda LCG → '+link('lcg','číselné podmínky')+'. Obecná trajektorie → '+link('nahoda','Floyd')+'.',
+structure:'Stačí minimum/slovník → '+link('haldy','halda')+' nebo '+link('hledani','STL')+'. Předepsaný tvar → '+link('avl','AVL')+', '+link('rb-splay','RB/splay')+', '+link('bstrom','B/B+')+'. Bitové klíče → '+link('patricia','trie')+'. Body → '+link('kd','k-d')+'.'};
+document.getElementById('problem').addEventListener('change',e=>{document.getElementById('choice').innerHTML=choices[e.target.value]||'Rozhodnutí ověř na přesném znění zadání.'});
+for(const pre of document.querySelectorAll('pre')){const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Kopírovat kód / text';b.addEventListener('click',async()=>{const text=pre.textContent;try{await navigator.clipboard.writeText(text);b.textContent='Zkopírováno'}catch{const sel=getSelection(),range=document.createRange();range.selectNodeContents(pre);sel.removeAllRanges();sel.addRange(range);b.textContent='Text označen — stiskni Ctrl+C'}});pre.before(b)}
+show();
+'''
+    footer='''</main><footer><div class="shell">PAL · osobní offline příprava · <a href="#file-NOVE-OVERENI-md">Co je ověřeno a jak</a> · <a href="#file-KONTROLA-md">Kontrola před odevzdáním</a><p>Pravidla zkoušky a školní hardware nejsou těmito materiály potvrzeny. Chain Cutting v archivu je pouze malá reference.</p></div></footer>'''
+    out=header+''.join(sections)+footer+f'<script type="application/json" id="search-data">{data}</script><script>{script}</script></body></html>'
+    (ROOT/'START.html').write_text(out)
+    markup=re.sub(r'<script\b[^>]*>.*?</script>', '', out, flags=re.S)
+    ids=set(re.findall(r'id="([^"]+)"',markup))
+    for target in re.findall(r'href="#([^"]+)"',markup):assert target in ids,target
+    # Odkazy do PDF a ostatnich priloh musi byt dostupne i v ZIP.
+    for target in re.findall(r'href="([^"#][^"]*)"',markup):
+        if '://' not in target:assert (ROOT/target.split('#')[0]).is_file(),target
     destination=ROOT.parent/'PAL_priprava_flash.zip'
-    with zipfile.ZipFile(destination,'w',zipfile.ZIP_DEFLATED) as archive:
-        for file in sorted(ROOT.rglob('*')):
-            if not file.is_file() or any(part in {'build','__pycache__'} for part in file.relative_to(ROOT).parts):continue
-            archive.write(file,Path(ROOT.name)/file.relative_to(ROOT))
-    with zipfile.ZipFile(destination) as archive:assert archive.testzip() is None
-    print(f'{destination.name}: {destination.stat().st_size} B, HTML {len(contents.encode())} B')
-
+    with zipfile.ZipFile(destination,'w',zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(ROOT.rglob('*')):
+            if p.is_file() and not any(x in {'build','__pycache__'} for x in p.relative_to(ROOT).parts):z.write(p,Path(ROOT.name)/p.relative_to(ROOT))
+    with zipfile.ZipFile(destination) as z:assert z.testzip() is None
+    print(f'HTML {len(out.encode())} B; {len(files)} sekci; ZIP {destination.stat().st_size} B')
 if __name__=='__main__':main()

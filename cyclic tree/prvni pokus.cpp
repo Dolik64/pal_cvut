@@ -15,6 +15,9 @@ int main() {
     int n, m;
     cin >> n >> m;
 
+    //n vertice 
+    // m edges
+
     vector<pair<int, int>> pairs(m);
 
     for (int i = 0; i < m; ++i) {
@@ -22,8 +25,8 @@ int main() {
     }
 
     //je potreba zjistit kolik ma graf tech cyklickych hran
-    int validni_hrany = n - 1
-    int redundant = m - (n - 1)
+    int validni_hrany = n - 1;
+    int redundant = m - (n - 1);
     // graf ma 5 vrcholu a 4 hrany
     // 1. Načtení vstupu
     // 2. Zpracování dat

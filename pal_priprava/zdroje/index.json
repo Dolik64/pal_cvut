@@ -1,0 +1,292 @@
+[
+  {
+    "original": "prednasky/2011pal01.pdf",
+    "packaged": "zdroje/prednasky/2011pal01.pdf",
+    "sha256": "0b4ba7d37416e9cdb43ec616e3888969714632b1f6ff08907adda9c192ab6e55",
+    "topic": "Asymptotika, reprezentace grafů, BFS/DFS → karty 01–03"
+  },
+  {
+    "original": "prednasky/2011pal02.pdf",
+    "packaged": "zdroje/prednasky/2011pal02.pdf",
+    "sha256": "7ac394f4d7997374fc6fcbd681b67e25c77d52a3dbb1cfcab11546539f32b090",
+    "topic": "DFS, topologie, MST, DSU → 03, 05, 07"
+  },
+  {
+    "original": "prednasky/2011pal03a.pdf",
+    "packaged": "zdroje/prednasky/2011pal03a.pdf",
+    "sha256": "86153bfa4d7dd972bab748b56eb4ed61c55acbccf88373fa19e2f62abd8e32c0",
+    "topic": "Vyhledávání, BST, AVL, váhové vyvažování → 25, 27"
+  },
+  {
+    "original": "prednasky/2011pal03c.pdf",
+    "packaged": "zdroje/prednasky/2011pal03c.pdf",
+    "sha256": "acb6834eed1bdfc3bc417a74f067cad89517a201400234a88f1c6568febd0f8a",
+    "topic": "RB a B-stromy → 28–29"
+  },
+  {
+    "original": "prednasky/2012pal03.pdf",
+    "packaged": "zdroje/prednasky/2012pal03.pdf",
+    "sha256": "c98473cca9916668341210faee260f5d99e3184cdb2d2f1c0b1d2a1f74f76f88",
+    "topic": "SCC, Euler, Hamilton → 06, 08"
+  },
+  {
+    "original": "prednasky/automata101.pdf",
+    "packaged": "zdroje/prednasky/automata101.pdf",
+    "sha256": "d15c55ae2f9d4303d4434bcea968497e85f8b094f679f2303ab806b3ac3f67eb",
+    "topic": "Základy automatů, rozpoznávání řetězců → 11, 15"
+  },
+  {
+    "original": "prednasky/binary_heap_py.pdf",
+    "packaged": "zdroje/prednasky/binary_heap_py.pdf",
+    "sha256": "bc83528f6e88c82e2ceb3f91459f319ca8d315b90b5bc1753ec063e09f06f4a9",
+    "topic": "Binární halda a operace → 26"
+  },
+  {
+    "original": "prednasky/binomial_heap_py.pdf",
+    "packaged": "zdroje/prednasky/binomial_heap_py.pdf",
+    "sha256": "0d9e9c8821f6c7dce5369518c4b9e0097e2367c8106439b45149b260d98067ac",
+    "topic": "Binomiální halda, obrazové příklady → 26"
+  },
+  {
+    "original": "prednasky/combi_notes.pdf",
+    "packaged": "zdroje/prednasky/combi_notes.pdf",
+    "sha256": "db7f260778a4429d320c6cb2b0104655774a54ec964d6d2a231cc59380d957ac",
+    "topic": "Permutace, podmnožiny, rank/unrank, Gray → 19–21"
+  },
+  {
+    "original": "prednasky/heap_probem.pdf",
+    "packaged": "zdroje/prednasky/heap_probem.pdf",
+    "sha256": "05ca5b5db7f1140130733c64da169a7f0df20b820efc71f6bcb57bd2a708e43d",
+    "topic": "Změna priority, staré záznamy ve frontě → 04, 26"
+  },
+  {
+    "original": "prednasky/mst3.pdf",
+    "packaged": "zdroje/prednasky/mst3.pdf",
+    "sha256": "26162a1b321caacd1b0bf5ec073fe6a6526c0b9c8ff82ed784151792483cb6f6",
+    "topic": "Prim/Dijkstra, DSU, Kruskal, amortizace → 04, 07, 26"
+  },
+  {
+    "original": "prednasky/pal01_2025.pdf",
+    "packaged": "zdroje/prednasky/pal01_2025.pdf",
+    "sha256": "81f4f3872d0e5831d384ace62af3a87129a8290165818ace8262518066657c43",
+    "topic": "Asymptotika, BFS/DFS, DAG a nejdelší cesta → 01–03, 05"
+  },
+  {
+    "original": "prednasky/pal04.pdf",
+    "packaged": "zdroje/prednasky/pal04.pdf",
+    "sha256": "020dd5328ab060adb62bde3ec237193973083f676b02c05b3d880176faf08a48",
+    "topic": "Binární/d-ární/binomiální/Fibonacciho halda → 26"
+  },
+  {
+    "original": "prednasky/pal06.pdf",
+    "packaged": "zdroje/prednasky/pal06.pdf",
+    "sha256": "6265970103e41eb65eb6eee46340dfb7056a67a907bbac36b2bd285069747950",
+    "topic": "Podmnožiny, rank/unrank, Gray, permutace → 19–21"
+  },
+  {
+    "original": "prednasky/pal07.pdf",
+    "packaged": "zdroje/prednasky/pal07.pdf",
+    "sha256": "041a9623b162d729d56e379dc12510d50dbd23bfb909ba14047cb69e805dfe7b",
+    "topic": "Izomorfismus grafů, certifikáty stromů → 09–10"
+  },
+  {
+    "original": "prednasky/pal07_2015.pdf",
+    "packaged": "zdroje/prednasky/pal07_2015.pdf",
+    "sha256": "87a6a290fa4d4a218c4b59188ae9b4f2e24482b296ffd1e7e66d35a6919196b1",
+    "topic": "LCG, Lehmer, BBS, prvočísla, Miller–Rabin, rho → 22–24"
+  },
+  {
+    "original": "prednasky/pal09_2025.pdf",
+    "packaged": "zdroje/prednasky/pal09_2025.pdf",
+    "sha256": "8a69ce1f7e7b9e88a87c4072e03b0f076309e3e29d8b04c645c51dcdbbb60069",
+    "topic": "Slovníkové automaty, Aho, editace, Boyer–Moore → 15–18"
+  },
+  {
+    "original": "prednasky/paska08b.pdf",
+    "packaged": "zdroje/prednasky/paska08b.pdf",
+    "sha256": "ba1e6bc1a6e208f05932b8d6b30e9d0670217531190d61da77749a068ba4e465",
+    "topic": "DFA/NFA, determinizace, regex, epsilon, hledání → 11–14, 17"
+  },
+  {
+    "original": "prednasky/paska09.pdf",
+    "packaged": "zdroje/prednasky/paska09.pdf",
+    "sha256": "cb5a3b24a43e12ac282e618686070fb25df952916eabb39b487960f06f93eabb",
+    "topic": "Operace jazyků, Hamming/Levenshtein, bitové automaty → 12, 17–18"
+  },
+  {
+    "original": "prednasky/paska11_0.pdf",
+    "packaged": "zdroje/prednasky/paska11_0.pdf",
+    "sha256": "cbe2b0f7df7f8b7adcb410d93d8cfa5c94244f1072bf053bc20499303a3b8970",
+    "topic": "BST/AVL a rotace → 27"
+  },
+  {
+    "original": "prednasky/paska11a.pdf",
+    "packaged": "zdroje/prednasky/paska11a.pdf",
+    "sha256": "76c66cce8fcbcaaca3d103f120624c4c16f3d9ac7f54b2d2eb6c2d1275f2c8a2",
+    "topic": "Skip list a pořadové statistiky → 30"
+  },
+  {
+    "original": "prednasky/paska11b.pdf",
+    "packaged": "zdroje/prednasky/paska11b.pdf",
+    "sha256": "ef24c1a10e68935046afade48ff5c7435a8b2770dcb6eca2b9f605873c76c533",
+    "topic": "B/B+ stromy, varianty změn → 29"
+  },
+  {
+    "original": "prednasky/paska12b.pdf",
+    "packaged": "zdroje/prednasky/paska12b.pdf",
+    "sha256": "3129b794f20b6eb168336812b44394379fd39f4905312923bdc09919ed5a159e",
+    "topic": "Splay a 2–3–4 strom → 28–29"
+  },
+  {
+    "original": "prednasky/paska13.pdf",
+    "packaged": "zdroje/prednasky/paska13.pdf",
+    "sha256": "847259911343add17844a99ab3f7df898e26901cb8d99a8e56326f534e6d8227",
+    "topic": "K-d strom, minimum osy, mazání, nejbližší soused → 32"
+  },
+  {
+    "original": "prednasky/paska13trie.pdf",
+    "packaged": "zdroje/prednasky/paska13trie.pdf",
+    "sha256": "50415c7269b43d7f8f4db225d721565d2f3a458e3317a9ce25da0e67a780b12b",
+    "topic": "Binární trie a Patricia → 31"
+  },
+  {
+    "original": "cviceni/ata1.docx",
+    "packaged": "zdroje/cviceni/ata1.docx",
+    "sha256": "159f455bd5a428324a312afde7e4239e5657ccaf8952586d50a0329f5ef56f05",
+    "topic": "Jazyky, regex, konstrukce automatů a hranice regularity → 11–14",
+    "converted_pdf": "zdroje/cviceni/ata1.pdf",
+    "converted_sha256": "ff8b80af6845262799b3031c5c3e01e60524116d2c6f1d6cd7b1d91cca6d1cc6"
+  },
+  {
+    "original": "cviceni/ata2.docx",
+    "packaged": "zdroje/cviceni/ata2.docx",
+    "sha256": "4e9dd37ba20dcbb9330b5fb206cf4b2dca9d299fd1cfbc2a87e57fd91fb05585",
+    "topic": "Operace jazyků, konečnost, editovací automaty → 12–14, 17",
+    "converted_pdf": "zdroje/cviceni/ata2.pdf",
+    "converted_sha256": "af340c4fd74dff76b60fb1ce2050b1a8ecdfc17934a2534512188d55db60f9d7"
+  },
+  {
+    "original": "cviceni/ata3.docx",
+    "packaged": "zdroje/cviceni/ata3.docx",
+    "sha256": "d9b7f5e318ddfc949f43e09ec4fe097d440efbc45201207636ee0e6d4b6b57fd",
+    "topic": "Hamming/Levenshtein DP, slovník, bitový paralelismus → 16–18, 33",
+    "converted_pdf": "zdroje/cviceni/ata3.pdf",
+    "converted_sha256": "0ead25cdb41eb7e42f1ad9e0f4260f008354aa14351f48e89ab3cc933f5c9a76"
+  },
+  {
+    "original": "cviceni/cv01.docx",
+    "packaged": "zdroje/cviceni/cv01.docx",
+    "sha256": "b612a4069066a7a9ad769bce4d7fe1569bfeee1c8db087e3f321408fe951348b",
+    "topic": "Asymptotické odhady → diagnostika a kontrola složitosti",
+    "converted_pdf": "zdroje/cviceni/cv01.pdf",
+    "converted_sha256": "07ef914f7f28ab2a974d6ed2d4e103b6a20493ae028db0fa97302db1093f160e"
+  },
+  {
+    "original": "cviceni/cv01pomalu.docx",
+    "packaged": "zdroje/cviceni/cv01pomalu.docx",
+    "sha256": "4d5084261c2e0db97da93321b90e283ff102497c52d6d0c0822d4f0cb1c7a0fb",
+    "topic": "Asymptotika pomalu, cykly a počty operací → diagnostika",
+    "converted_pdf": "zdroje/cviceni/cv01pomalu.pdf",
+    "converted_sha256": "d8b8913b7fc4ee856c0c7b5272d57a78fe7fa192cd14e81808c8c84e7157cd8c"
+  },
+  {
+    "original": "cviceni/cv11_2015.docx",
+    "packaged": "zdroje/cviceni/cv11_2015.docx",
+    "sha256": "0656983c2c24a1451396e2613efdb1ebe41ceb85e21fa8a279d9f2a946d57360",
+    "topic": "Skip list, B-stromy → 29–30",
+    "converted_pdf": "zdroje/cviceni/cv11_2015.pdf",
+    "converted_sha256": "05e071441e5c06372522963b6475ba044c22bb5830113830e6b5d19138247bb6"
+  },
+  {
+    "original": "cviceni/cv13mb.docx",
+    "packaged": "zdroje/cviceni/cv13mb.docx",
+    "sha256": "f5b4b6e3f7d5c2cdb2e7c3e78bbee8ca9808361a284427c2511222fa64334f09",
+    "topic": "Tvar stromů, B/B+, k-d → 09, 29, 32",
+    "converted_pdf": "zdroje/cviceni/cv13mb.pdf",
+    "converted_sha256": "e3bfa3b56aefe71bdd12bfdbc59cf4ec7b29073dd5c8f4fef18426e74fd77e4a"
+  },
+  {
+    "original": "cviceni/cv13nyni.docx",
+    "packaged": "zdroje/cviceni/cv13nyni.docx",
+    "sha256": "3fe87d8c0939817c4603b3d9288d77be975e21ca062616f121659d7d8dde4ac6",
+    "topic": "Splay, RB, B/B+ → 28–29",
+    "converted_pdf": "zdroje/cviceni/cv13nyni.pdf",
+    "converted_sha256": "a12ce963f4f544d6683104a4a244696b4a5e86b862f06becf85b6bec0823c76a"
+  },
+  {
+    "original": "cviceni/cv14_2017.docx",
+    "packaged": "zdroje/cviceni/cv14_2017.docx",
+    "sha256": "e86a6160df21a2c3026f89818a0e87ee3544cc3fb4fb03385c10ae4181ce099c",
+    "topic": "Binární trie a Patricia → 31",
+    "converted_pdf": "zdroje/cviceni/cv14_2017.pdf",
+    "converted_sha256": "f86f3edf84e50c01a1dc64f5e120b87777e5f0baaf2814407430b715f008ebc2"
+  },
+  {
+    "original": "cviceni/cvbvsetsplay.docx",
+    "packaged": "zdroje/cviceni/cvbvsetsplay.docx",
+    "sha256": "8df747f53d756ae09b258f7b0073211cf36b031ed55dc72111d824a2339b3fe8",
+    "topic": "AVL a operace nad stromy → 27–28",
+    "converted_pdf": "zdroje/cviceni/cvbvsetsplay.pdf",
+    "converted_sha256": "d62329aa2d138a29a3495a2d37dc3463b08bbb9dc0591d6187f724b0a248bbd0"
+  },
+  {
+    "original": "cviceni/cviso-1.doc",
+    "packaged": "zdroje/cviceni/cviso-1.doc",
+    "sha256": "5869bdc2cc17696339cbd2d2bbaed032525e446030472c13edef3e6642eb199f",
+    "topic": "Izomorfismus, stromové certifikáty → 09–10",
+    "converted_pdf": "zdroje/cviceni/cviso-1.pdf",
+    "converted_sha256": "96eebb519b1894ded1b7b980c3a688c7eec70edb59e6ebf80e739cdd46d93221"
+  },
+  {
+    "original": "cviceni/cvorigfy.doc",
+    "packaged": "zdroje/cviceni/cvorigfy.doc",
+    "sha256": "4d5987075177b78af512c413a2bfdfa491d9ecf8a55a4603aab64e17b573b3b2",
+    "topic": "SCC, kondenzace, cesty, Euler/Hamilton → 05–06, 08",
+    "converted_pdf": "zdroje/cviceni/cvorigfy.pdf",
+    "converted_sha256": "6d5538fc10f7e5468ad05ffd2d73e80725ffabcaf8097c95b487f91a668c6dd2"
+  },
+  {
+    "original": "cviceni/cvrndprimes.docx",
+    "packaged": "zdroje/cviceni/cvrndprimes.docx",
+    "sha256": "7394ae0c30a0cbf3b5b46acc960da5c82ae630e417c74b24a51c396f2045f981",
+    "topic": "Náhodný výběr, LCG, síto, GCD, modulární mocnění → 22–24",
+    "converted_pdf": "zdroje/cviceni/cvrndprimes.pdf",
+    "converted_sha256": "e91dcf769a81fdd25d8d5adf4126787db0c9f925ecb7a04dff4d7f3a1b3d821b"
+  },
+  {
+    "original": "cviceni/fibonacci.pdf",
+    "packaged": "zdroje/cviceni/fibonacci.pdf",
+    "sha256": "c33995890bf47ea3ac2f46fa3800e89550d9385b9575ff9641dec8014c40a979",
+    "topic": "Fibonacciho halda, dlouhá obrázková animace → 26"
+  },
+  {
+    "original": "cviceni/haldy.docx",
+    "packaged": "zdroje/cviceni/haldy.docx",
+    "sha256": "142afe48f897fd6c24586abda6196c04e7e5bf7d1bda3fbb36a184edc138a73b",
+    "topic": "Operace a složitost hald → 26",
+    "converted_pdf": "zdroje/cviceni/haldy.pdf",
+    "converted_sha256": "6a36ee9e367222dd02fd81fe081abcb49ae84ad6342cab245081f3cebe810a57"
+  },
+  {
+    "original": "cviceni/kombi1.pdf",
+    "packaged": "zdroje/cviceni/kombi1.pdf",
+    "sha256": "99780c815f86edd80a88d74a1131dc7139d817e14dc11740daa35837bf016bb4",
+    "topic": "Rank/unrank a kombinatorické generování → 19–21"
+  },
+  {
+    "original": "cviceni/kostry.doc",
+    "packaged": "zdroje/cviceni/kostry.doc",
+    "sha256": "21f5181b24c620c1e9e980762155f7238d252395bd7bcabeeac2d685d202cb67",
+    "topic": "MST varianty, povinné hrany, změny vah → 07",
+    "converted_pdf": "zdroje/cviceni/kostry.pdf",
+    "converted_sha256": "bb11ee77eb3a0b0a0c23ba017ee6741780c67d4d14a34c27b57fda25d01e91c9"
+  },
+  {
+    "original": "cviceni/stromy0.docx",
+    "packaged": "zdroje/cviceni/stromy0.docx",
+    "sha256": "427c4f29446c6902392c60f4bbd1a87c78d45ff9a026894892239a9560d9f015",
+    "topic": "AVL mazání a rotace → 27",
+    "converted_pdf": "zdroje/cviceni/stromy0.pdf",
+    "converted_sha256": "a4cf215d27aea2d9c598da19c7f1500796421792f3a331026aea883f3cd59b71"
+  }
+]
