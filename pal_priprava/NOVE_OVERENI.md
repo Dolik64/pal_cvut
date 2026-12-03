@@ -25,3 +25,11 @@ Překlad používá `-Wall -Wextra -Werror`. Záznamy obsahují překladač, př
 Návody bez hotových modulů nejsou těmito C++ testy ověřeny jako implementace. Nejde o potvrzení neveřejných testů BRUTE ani o měření výkonu na školním počítači.
 
 Reprodukce: [kontrola programu](KONTROLA.md). Starší řešení a jejich oddělené výsledky: [původní ověření](OVERENI.md).
+
+## Offline příručka a přenos · 3. prosince 2026
+
+V místním prohlížeči s vypnutou sítí prošlo zobrazení 34 karet, hledání, filtry, všech sedm větví rozcestníku, přímé odkazy do kapitol, kopírování kódu a rozbalování tréninkových odpovědí. Kontrolována byla desktopová i mobilní šířka, světlé/tmavé zobrazení a čitelnost kapitol bez JavaScriptu. Konzole nehlásila chyby stránky.
+
+Samostatná kontrola porovnala všech 43 originálů a jejich zabalené kopie s kontrolními součty. Odkazy v Markdownu a HTML mají existující cíle. Staré C++ programy v `reseni/` se při rozšíření příručky nezměnily. ZIP obsahuje i původní DOC/DOCX a odvozená PDF pro čtení v prohlížeči.
+
+Pro opakování kontroly rozhraní je v `tools/test_html.cjs` volitelný vývojový test s Playwrightem. Tyto vývojové závislosti nejsou nutné pro použití příručky u zkoušky.

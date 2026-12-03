@@ -6,16 +6,21 @@ ROOT=Path(__file__).resolve().parents[1]
 def anchor(path):return 'file-'+re.sub(r'[^a-zA-Z0-9]+','-',path)
 def main():
     import markdown
-    docs=['README.md','DIAGNOSTIKA.md','ALGORITMY.md','KOMBINACE.md','SABLONY.md','KONTROLA.md','TRENINK.md','MAPA_PREDMETU.md','NOVE_OVERENI.md','KATALOG.md','NAVOD.md','OVERENI.md']
+    docs=['README.md','SKRIPTA.md','SKRIPTA_ZACNI.md','SKRIPTA_OPRAVY.md','SKRIPTA_OVERENI.md','DIAGNOSTIKA.md','ALGORITMY.md','KOMBINACE.md','SABLONY.md','KONTROLA.md','TRENINK.md','MAPA_PREDMETU.md','NOVE_OVERENI.md','KATALOG.md','NAVOD.md','OVERENI.md']
     algorithms=json.loads((ROOT/'algoritmy.json').read_text());tasks=json.loads((ROOT/'manifest.json').read_text())['tasks']
+    skripta=json.loads((ROOT/'skripta/manifest.json').read_text())['chapters']
     files=[ROOT/p for p in docs]
+    for chapter in skripta:
+        for folder,ext in [('navody','md'),('cpp','cpp'),('priklady','md')]:
+            files.append(ROOT/'skripta'/folder/f'{chapter["id"]}.{ext}')
+    script_by_id={c['id']:c for c in skripta}
     files += [ROOT/'algoritmy'/f'{c["id"]}.md' for c in algorithms]
     files += sorted((ROOT/'sablony').glob('*.hpp'))+sorted((ROOT/'sablony').glob('*.cpp'))
     for t in tasks:files += [ROOT/'karty'/f'{t["id"]}.md',ROOT/'reseni'/f'{t["id"]}.cpp',ROOT/'zadani'/f'{t["id"]}.txt']
     rendered={p.relative_to(ROOT).as_posix() for p in files};sections=[];search=[]
     by_path={'algoritmy/'+c['id']+'.md':c for c in algorithms}
     for p in files:
-        rel=p.relative_to(ROOT).as_posix();raw=p.read_text();title=raw.splitlines()[0].lstrip('# ') if p.suffix=='.md' else rel
+        rel=p.relative_to(ROOT).as_posix();raw=p.read_text();chapter=script_by_id.get(p.stem) if rel.startswith('skripta/') else None;title=raw.splitlines()[0].lstrip('# ') if p.suffix=='.md' else rel
         def rewrite(m):
             label,link=m.groups()
             if '://' in link or link.startswith('#'):return m.group()
@@ -24,13 +29,29 @@ def main():
             return f'[{label}]({target})'
         if p.suffix=='.md':body=markdown.markdown(re.sub(r'\[([^\]]+)\]\(([^)]+)\)',rewrite,raw),extensions=['tables','fenced_code'])
         else:body=f'<h1>{html.escape(rel)}</h1><p class="muted">Zdrojový kód / text přílohy. <a href="{html.escape(rel)}" download>Uložit soubor</a></p><pre><code>{html.escape(raw)}</code></pre>'
+        if chapter:
+            cid=chapter['id']
+            title=chapter['title']+(' — C++' if p.suffix=='.cpp' else ' — příklady' if '/priklady/' in rel else ' — vysvětlení')
+            if p.suffix=='.cpp':
+                body=body.replace(f'<h1>{html.escape(rel)}</h1>',f'<h1>{html.escape(title)}</h1><p>Samostatný C++17 program s českými komentáři. Ulož celý kód jako main.cpp; přelož jen jeden program najednou.</p>')
+            steps=[('navody','md','1 · Vysvětlení'),('cpp','cpp','2 · C++ program'),('priklady','md','3 · Vstupy a výsledky')]
+            buttons=''.join(f'<a class="btn" href="#{anchor("skripta/"+folder+"/"+cid+"."+ext)}">{label}</a>' for folder,ext,label in steps)
+            source=f'<a class="btn" href="zdroje/pal_skripta.pdf#page={chapter["pages"][0]}">Původní PDF · str. {chapter["pages"][0]}</a>'
+            body='<p><a href="#file-SKRIPTA-md">← Všech 16 úloh ze skript</a> · <a href="#file-SKRIPTA-ZACNI-md">Jak na to od začátku</a></p><nav class="actions" aria-label="Části kapitoly">'+buttons+source+'</nav>'+body
+            if '/navody/' in rel:
+                toc=[]
+                def heading(m):
+                    hid=anchor(rel)+'-cast-'+str(len(toc)+1);toc.append((hid,re.sub('<[^>]+>','',m[1])));return '<h2 id="'+hid+'">'+m[1]+'</h2>'
+                body=re.sub(r'<h2>(.*?)</h2>',heading,body)
+                if toc:body='<details><summary>Na této stránce — přeskočit na část</summary><ul>'+''.join('<li><a href="#'+i+'">'+t+'</a></li>' for i,t in toc)+'</ul></details>'+body
         body=re.sub(r'<table>(.*?)</table>',r'<div class="table-scroll"><table>\1</table></div>',body,flags=re.S)
         c=by_path.get(rel);group=c['group'] if c else ('Archiv úloh' if rel.split('/')[0] in ['karty','reseni','zadani'] else 'C++ moduly' if rel.startswith('sablony/') else 'Průvodce')
-        status=c['status'] if c else 'Archiv' if group=='Archiv úloh' else group
+        if chapter:group='Skripta – C++' if p.suffix=='.cpp' else 'Skripta – příklady' if '/priklady/' in rel else 'Skripta – návody'
+        status=c['status'] if c else 'C++17 · celý program' if chapter and p.suffix=='.cpp' else 'Krok za krokem' if chapter else 'Archiv' if group=='Archiv úloh' else group
         search.append({'target':anchor(rel),'title':title,'group':group,'status':status,'text':raw,'algorithm':bool(c)})
         sections.append(f'<section class="article" id="{anchor(rel)}"><a class="back" href="#top">← Zpět na rozcestník</a>{body}<p class="back"><a href="#top">← Rozcestník a vyhledávání</a></p></section>')
     groups=list(dict.fromkeys(c['group'] for c in algorithms))
-    options=''.join(f'<option>{html.escape(g)}</option>' for g in groups+['Průvodce','C++ moduly','Archiv úloh'])
+    options=''.join(f'<option>{html.escape(g)}</option>' for g in groups+['Skripta – návody','Skripta – C++','Skripta – příklady','Průvodce','C++ moduly','Archiv úloh'])
     header='''<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PAL · Od zadání k řešení</title><script>document.documentElement.classList.add('js')</script>
 <style>
@@ -41,9 +62,9 @@ def main():
 @media(max-width:680px){.shell{padding:0 16px}.searchbox,.grid{grid-template-columns:1fr}.hero{padding-top:25px}.tag.status{float:none;display:block;margin:4px 0}.bar nav{gap:12px}.article h1{font-size:26px}}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101e22;--paper:#17292d;--ink:#e0eee9;--muted:#adc3bc;--line:#3a5550;--green:#7bd6b8;--soft:#213c39}.btn.primary{color:#102d25}.card:hover{box-shadow:none}pre{background:#0b1c20}}
 @media print{body{background:white;color:black;font-size:11pt}.topbar,#index,footer,.back,.copy{display:none!important}.js .article,.article{display:block!important;border:0;break-before:page;margin:0;padding:0}.article h1{font-size:23pt}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:black;background:#eee;font-size:8pt}details{display:block}details>*{display:block!important}.table-scroll{overflow:visible}}
-</style></head><body><header class="topbar" id="top"><div class="shell bar"><a class="brand" href="#top">PAL<span>offline příručka · 02/12/2026</span></a><nav aria-label="Hlavní navigace"><a href="#file-DIAGNOSTIKA-md">Nové zadání</a><a href="#file-SABLONY-md">C++ moduly</a><a href="#file-MAPA-PREDMETU-md">Podklady</a><a href="#file-KATALOG-md">Archiv úloh</a></nav></div></header>
-<main class="shell"><div id="index"><div class="hero"><div class="eyebrow">Rozpoznej problém · vyber postup · uprav kód</div><h1>Z nového zadání<br>k fungujícímu řešení.</h1><p>34 algoritmických karet podle obsahu PAL. U každé najdeš podmínky použití, postup, příklad, místa k úpravě a typické chyby. Přednášky, návody i kódy jsou s tebou offline.</p><div class="actions"><a class="btn primary" href="#file-DIAGNOSTIKA-md">Začít diagnostiku →</a><a class="btn" href="#file-KOMBINACE-md">Jak spojit algoritmy</a><a class="btn" href="#file-TRENINK-md">Vyzkoušet rozpoznávání</a></div><p class="hint">6 C++ hlaviček · 43 zdrojových dokumentů · 17 starších zadání jako příklady. U karet rozlišujeme hotový modul a implementační recept.</p></div>
-<div class="chooser"><h2>Co po tobě zadání chce?</h2><label for="problem">Vyber hlavní požadovaný výsledek</label><select id="problem"><option value="">Nejprve vyber typ výsledku…</option value="path">Nejlevnější / nejkratší cestu</option><option value="network">Propojit síť nebo rozdělit na skupiny</option><option value="word">Slovo splňující pravidla</option><option value="text">Výskyty v textu</option><option value="shape">Porovnat tvar sítí / stromů</option><option value="number">Pořadí, kombinace nebo periodu</option><option value="structure">Provádět operace datové struktury</option></select><p id="choice" aria-live="polite">Rozcestník nabízí podmíněné možnosti. Rozhodnutí ověř na přesném znění zadání.</p></div>
+</style></head><body><header class="topbar" id="top"><div class="shell bar"><a class="brand" href="#top">PAL<span>offline příručka · 03/12/2026</span></a><nav aria-label="Hlavní navigace"><a href="#file-SKRIPTA-md">Skripta v C++</a><a href="#file-DIAGNOSTIKA-md">Nové zadání</a><a href="#file-SABLONY-md">C++ moduly</a><a href="#file-MAPA-PREDMETU-md">Podklady</a><a href="#file-KATALOG-md">Archiv úloh</a></nav></div></header>
+<main class="shell"><div id="index"><div class="hero"><div class="eyebrow">Rozpoznej problém · vyber postup · uprav kód</div><h1>Z nového zadání<br>k fungujícímu řešení.</h1><p>34 algoritmických karet podle obsahu PAL. U každé najdeš podmínky použití, postup, příklad, místa k úpravě a typické chyby. Přednášky, návody i kódy jsou s tebou offline.</p><div class="actions"><a class="btn primary" href="#file-DIAGNOSTIKA-md">Začít diagnostiku →</a><a class="btn" href="#file-SKRIPTA-md">Nové: skripta krok za krokem →</a><a class="btn" href="#file-KOMBINACE-md">Jak spojit algoritmy</a><a class="btn" href="#file-TRENINK-md">Vyzkoušet rozpoznávání</a></div><p class="hint">16 úloh ze skript v C++ · 6 obecných C++ hlaviček · 44 zdrojových dokumentů · 17 úloh v původním archivu. U karet rozlišujeme hotový modul a implementační recept.</p></div>
+<div class="chooser"><h2>Co po tobě zadání chce?</h2><label for="problem">Vyber hlavní požadovaný výsledek</label><select id="problem"><option value="">Nejprve vyber typ výsledku…</option><option value="path">Nejlevnější / nejkratší cestu</option><option value="network">Propojit síť nebo rozdělit na skupiny</option><option value="word">Slovo splňující pravidla</option><option value="text">Výskyty v textu</option><option value="shape">Porovnat tvar sítí / stromů</option><option value="number">Pořadí, kombinace nebo periodu</option><option value="structure">Provádět operace datové struktury</option></select><p id="choice" aria-live="polite">Rozcestník nabízí podmíněné možnosti. Rozhodnutí ověř na přesném znění zadání.</p></div>
 <div class="searchbox"><div><label for="query">Hledat v návodech, kódech i archivu</label><input id="query" type="search" placeholder="Např. záporné váhy, epsilon, rotace, perioda…" autocomplete="off"></div><div><label for="group">Oblast</label><select id="group"><option value="">Všechny oblasti</option>'''+options+'''</select></div></div><p id="result-count" class="hint" aria-live="polite"></p><div id="results" class="grid"></div><noscript><p class="noscript">JavaScript je vypnutý: níže jsou všechny kapitoly, použij Ctrl+F. <a href="#file-ALGORITMY-md">Obsah karet</a></p></noscript></div>
 '''
     data=json.dumps(search,ensure_ascii=False).replace('<','\\u003c')
@@ -64,10 +85,10 @@ function render(){const q=norm(query.value.trim()),terms=q.split(/\\s+/).filter(
  a.append(tag,status,h,p);results.append(a)}
  if(!found.length){const p=document.createElement('p');p.textContent='Nic nenalezeno. Zkus obecnější pojem nebo zruš omezení oblasti.';results.append(p)}
 }
-function show(){const id=decodeURIComponent(location.hash.slice(1));const target=document.getElementById(id);const article=target?.classList.contains('article')?target:null;
+function show(){const id=decodeURIComponent(location.hash.slice(1));const target=document.getElementById(id);const article=target?.closest('.article')||null;
  document.getElementById('index').hidden=!!article;document.querySelectorAll('.article').forEach(x=>x.classList.toggle('active',x===article));
- if(article){document.title=article.querySelector('h1,h2')?.textContent+' · PAL';window.scrollTo(0,0)}else{document.title='PAL · Od zadání k řešení';render()}}
-window.addEventListener('hashchange',show);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){show();window.scrollTo(0,0)}});
+ if(article){document.title=article.querySelector('h1,h2')?.textContent+' · PAL';if(target!==article)target.scrollIntoView();else window.scrollTo(0,0)}else{document.title='PAL · Od zadání k řešení';render()}}
+window.addEventListener('hashchange',show);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){show()}});
 query.addEventListener('input',render);group.addEventListener('change',render);
 const link=(id,text)=>'<a href="#file-algoritmy-'+id+'-md">'+text+'</a>';
 const choices={

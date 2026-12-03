@@ -1,0 +1,69 @@
+[
+  {
+    "id": "01_nahradni_propojeni",
+    "title": "Náhradní propojení",
+    "chapter": 1,
+    "pages": [4, 10],
+    "category": "Grafy · minimální kostra",
+    "summary": "Najdi nejlevnější síť a všechny povolené kabely, které ji znovu spojí po poruše.",
+    "changes": [
+      "Java na straně 7 používá nedeklarované swap a na straně 8 může při Primově algoritmu započítat jeden vrchol dvakrát.",
+      "Kruskalova kostra a druhé DSU přímo reprezentují skupiny budov po odstranění poruchové hrany."
+    ],
+    "samples": 3
+  },
+  {
+    "id": "02_laserove_dalnice",
+    "title": "Laserové dálnice",
+    "chapter": 2,
+    "pages": [11, 17],
+    "category": "Grafy · BFS a minimální kostra",
+    "summary": "Z BFS zjisti vrstvy a vyber nejlevnější síť s nerostoucím indexem při cestě do hlavního města.",
+    "changes": [
+      "Na straně 11 je v závorce obrácený směr monotónnosti. K hlavnímu městu index neroste.",
+      "Kruskal řadí dvojice vrstva a cena přímo. Text na straně 13 opomíjí, že násobek při kódování priority musí být větší než nejvyšší cena. Java tento detail už dodržuje.",
+      "Jednodušší seznam hran nahrazuje Java graf s odkazem na nedeklarovaný člen E."
+    ],
+    "samples": 3
+  },
+  {
+    "id": "03_gravitacni_vlny",
+    "title": "Nová síť pro pozorování gravitačních vln",
+    "chapter": 3,
+    "pages": [18, 24],
+    "category": "Grafy · kostra s prioritou skupin",
+    "summary": "Maximalizuj počet kabelů jedné délky, pak minimalizuj celkovou délku kostry.",
+    "changes": [
+      "Počítá všechny skupiny stejně dlouhých hran a správně řeší i jediný detektor.",
+      "Zrychlení vyhodnocení skupin. Jedna obyčejná minimální kostra se pro každou skupinu zmenší na její významné uzly, takže odpadá kvadratické procházení všech hran."
+    ],
+    "samples": 3
+  },
+  {
+    "id": "04_modre_promenady",
+    "title": "Modré promenády",
+    "chapter": 4,
+    "pages": [25, 31],
+    "category": "Grafy · SCC, BFS a DP",
+    "summary": "Najdi nejkratší procházku mezi těmi, které navštíví nejvíc různých modrých vrcholů.",
+    "changes": [
+      "Iterativní Kosarajův algoritmus nahrazuje rekurzivní Tarjanův rozklad kvůli dlouhým řetězcům.",
+      "BFS v obou směrech a dynamické programování následují jako samostatné pojmenované kroky."
+    ],
+    "samples": 3
+  },
+  {
+    "id": "05_horizon",
+    "title": "Město Horizon",
+    "chapter": 5,
+    "pages": [32, 33],
+    "category": "Grafy · SCC, dostupnost a DP",
+    "summary": "Vyber místo dostupné všem archeologům a společnou trasu s co nejvíce různými místy až do naleziště.",
+    "changes": [
+      "Kapitola obsahuje návrh algoritmu bez Java kódu. Program C++17 je nově doplněná implementace.",
+      "Strana 33 v odhadu času pomíjí počet zdrojů. Tato verze šíří dostupnost z až 64 skupin najednou v jedné bitové masce.",
+      "Iterativní rozklad a úsporná pole sousedů umožňují zpracovat i dlouhé a velké grafy."
+    ],
+    "samples": 3
+  }
+]

@@ -1,6 +1,8 @@
 # PAL: od nového zadání k řešení
 
-Balíček nyní obsahuje **34 algoritmických karet, diagnostiku nových úloh, 6 C++ hlaviček, čtyři rozbory kombinací a 10 diagnostických cvičení**. Vychází z 43 dodaných přednášek/cvičení. Původních 17 řešených zadání zůstává jako archiv příkladů.
+**Nově: [Skripta krok za krokem v C++](SKRIPTA.md)** — všech 16 úloh z dodaných skript, vysvětlení bez předpokládané znalosti pojmů, samostatné programy s českými komentáři a ukázkové vstupy. Začni [návodem k prvnímu spuštění](SKRIPTA_ZACNI.md). [Přehled oprav](SKRIPTA_OPRAVY.md) rozlišuje opravené nepřesnosti a nově doplněná řešení.
+
+Balíček nyní obsahuje **34 algoritmických karet, diagnostiku nových úloh, 6 C++ hlaviček, čtyři rozbory kombinací a 10 diagnostických cvičení**. Vychází ze 43 dodaných přednášek/cvičení a nově přidaných skript (celkem 44 dokumentů). Původních 17 řešených zadání zůstává jako archiv příkladů.
 
 Otevři [START.html](START.html). Vyhledávání a navigace fungují offline, zdrojové PDF jsou přiložené ve složce `zdroje`. Pro přenos rozbal celý `PAL_priprava_flash.zip`; samotný HTML obsahuje návody a kódy, ale odkazy na PDF potřebují také složku zdrojů.
 

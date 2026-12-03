@@ -1,6 +1,6 @@
 # Mapa dodaného předmětu a původ materiálů
 
-Zpracovaný soubor podkladů má **43 dokumentů: 25 přednáškových PDF a 18 materiálů ke cvičení**. Příručka propojuje jejich témata s 34 algoritmickými kartami. Starší a novější verze podkladů nejsou automaticky aktuální oficiální sylabus ani pokyny ke zkoušce.
+Zpracovaný soubor podkladů má **44 dokumentů: 25 přednáškových PDF, 18 materiálů ke cvičení a nová 85stránková skripta**. Příručka propojuje přednášková témata s 34 algoritmickými kartami. Nová [skripta krok za krokem](SKRIPTA.md) navíc obsahují všech 16 rozebraných úloh v C++ s českými komentáři. Starší a novější verze podkladů nejsou automaticky aktuální oficiální sylabus ani pokyny ke zkoušce.
 
 V každé kartě jsou konkrétní zdroje a stránky. Číslo stránky znamená fyzickou stránku PDF od 1, ne vždy číslo vytištěné na slidu (některé prezentace je mají posunuté). DOC/DOCX mají přiloženou odvozenou PDF podobu pro pohodlné čtení offline; její zalomení se může lišit od původního Wordu. Originály zůstávají vedle PDF. Kontrolní součty a původ jsou v `zdroje/index.json`.
 
@@ -67,3 +67,5 @@ KMP, obecné modelování stavů a intervalové plánování jsou doplnění pro
 | [kombi1.pdf](zdroje/cviceni/kombi1.pdf) | cviceni | Rank/unrank a kombinatorické generování → 19–21 |
 | [kostry.doc](zdroje/cviceni/kostry.pdf) | cviceni | MST varianty, povinné hrany, změny vah → 07 |
 | [stromy0.docx](zdroje/cviceni/stromy0.pdf) | cviceni | AVL mazání a rotace → 27 |
+
+| [pal_skripta.pdf](zdroje/pal_skripta.pdf) | Dodatečný zdroj | 16 úloh s rozbory, zpracovaných do samostatné sekce [Skripta v C++](SKRIPTA.md) |
