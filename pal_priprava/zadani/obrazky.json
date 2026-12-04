@@ -1,0 +1,167 @@
+{
+  "description": "Původní snímky od uživatele; soubory pouze přesunuty, bez úprav obrazu.",
+  "images": [
+    {
+      "task": "snow_calamity",
+      "title": "Snow calamity",
+      "path": "zadani/snow_calamity/Screenshot_2026-12-01_16-13-57.png",
+      "original_name": "Screenshot_2026-12-01_16-13-57.png",
+      "sha256": "3d4468c9f18a351b2e8eb144aa413ca7f81ef62ec0b234cbfd7740be94aedc0e",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "swimming_pools",
+      "title": "Swimming Pools Delivery Company Quandaries",
+      "path": "zadani/swimming_pools/Screenshot_2026-12-01_16-14-28.png",
+      "original_name": "Screenshot_2026-12-01_16-14-28.png",
+      "sha256": "f7efab98774521f68587348bc6a38822939ccf09722e8e16830ea13840bb41fd",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "network_transfer",
+      "title": "Network Software Transfer",
+      "path": "zadani/network_transfer/Screenshot_2026-12-01_16-14-36.png",
+      "original_name": "Screenshot_2026-12-01_16-14-36.png",
+      "sha256": "d6a6e2fe77f67d13feeda473dfe8c9aa6f62c1146db2334cc6edf6ca86dbf7ad",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "lehmer",
+      "title": "Counting Lehmer generators",
+      "path": "zadani/lehmer/Screenshot_2026-12-01_16-14-50.png",
+      "original_name": "Screenshot_2026-12-01_16-14-50.png",
+      "sha256": "6724eeefd06edb990124156fcae8f72aad1f45653e41df6580820288427309e3",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "lexicographic_word",
+      "title": "Lexicographically Smallest Word",
+      "path": "zadani/lexicographic_word/Screenshot_2026-12-01_16-14-59.png",
+      "original_name": "Screenshot_2026-12-01_16-14-59.png",
+      "sha256": "462e56614120417d77615c76a5a386e28077e559fdba99119c1410b72a5234a1",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "chain_cutting",
+      "title": "Optimal Chain Cutting",
+      "path": "zadani/chain_cutting/Screenshot_2026-12-01_16-15-07.png",
+      "original_name": "Screenshot_2026-12-01_16-15-07.png",
+      "sha256": "8e2145d0e74e6d5e0acc3ecec9c833e0291dcce52c78a7fe03072a2767fb6468",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "utility_pipes",
+      "title": "Utility Pipes",
+      "path": "zadani/utility_pipes/Screenshot_2026-12-01_16-15-13.png",
+      "original_name": "Screenshot_2026-12-01_16-15-13.png",
+      "sha256": "7e25f0a99cc6d964148084e6a89ed7a08c3c8925a17f34c194a25e544d851b44",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "conveyors",
+      "title": "Conveyor Reconfigurations",
+      "path": "zadani/conveyors/Screenshot_2026-12-01_16-15-18.png",
+      "original_name": "Screenshot_2026-12-01_16-15-18.png",
+      "sha256": "54ab9e8385f781226abf343e643b2d46617670b068562d4aa153d3c7fd7ab0db",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "smugglers",
+      "title": "Smugglers vs Detectives",
+      "path": "zadani/smugglers/Screenshot_2026-12-01_16-15-27.png",
+      "original_name": "Screenshot_2026-12-01_16-15-27.png",
+      "sha256": "356a7e3fa67a7df8868a595fbc5f0d83bddeb52b2a5f9f1b29130802456d9896",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "incomplete_automaton",
+      "title": "Incomplete Automaton",
+      "path": "zadani/incomplete_automaton/Screenshot_2026-12-01_16-15-35.png",
+      "original_name": "Screenshot_2026-12-01_16-15-35.png",
+      "sha256": "f9a0553fea10f436ceddd559774552fb21a210ccfed9071b748d2c7ae660da21",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "counting_lcg",
+      "title": "Counting linear congruential generators",
+      "path": "zadani/counting_lcg/Screenshot_2026-12-01_16-15-43.png",
+      "original_name": "Screenshot_2026-12-01_16-15-43.png",
+      "sha256": "94fb4cc556a7ae0548630533211310ee852e0abd8ea9890bc7ee8c78d0bccd41",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "nonoverlap",
+      "title": "Non-overlapping matches",
+      "path": "zadani/nonoverlap/Screenshot_2026-12-01_16-15-50.png",
+      "original_name": "Screenshot_2026-12-01_16-15-50.png",
+      "sha256": "74c0ef2cb4a80fe918be9cf3ef3aa44a53e747debfbff63415c433d9c1269a03",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "laser_highways",
+      "title": "Laser Highways System",
+      "path": "zadani/laser_highways/Screenshot_2026-12-01_16-16-02.png",
+      "original_name": "Screenshot_2026-12-01_16-16-02.png",
+      "sha256": "62d9c202871b6a117e254c1d71d80cee6b07df33858a3529c6e5197778a2ac90",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "minibus",
+      "title": "Connection-Safe Minibus Trips",
+      "path": "zadani/minibus/Screenshot_2026-12-01_16-16-08.png",
+      "original_name": "Screenshot_2026-12-01_16-16-08.png",
+      "sha256": "b0845e75fb23b8e61e190af6c16c4a1b5bd55bb014d9f79e91759745d61f3530",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "border_networks",
+      "title": "Equivalence of Border Networks",
+      "path": "zadani/border_networks/Screenshot_2026-12-01_16-16-14.png",
+      "original_name": "Screenshot_2026-12-01_16-16-14.png",
+      "sha256": "33c32a992c30c4b678a614516c263234f43c8aa5aedfe1442857e535ca1d7a98",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "words_prefix",
+      "title": "Words with given prefix",
+      "path": "zadani/words_prefix/Screenshot_2026-12-01_16-16-20.png",
+      "original_name": "Screenshot_2026-12-01_16-16-20.png",
+      "sha256": "ba8751100169cfc81250a2b796c0bfc6cd6aac42ae7a8feb6169ade699f02151",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "matching_pairs",
+      "title": "Matching Pairs",
+      "path": "zadani/matching_pairs/Screenshot_2026-12-01_16-16-27.png",
+      "original_name": "Screenshot_2026-12-01_16-16-27.png",
+      "sha256": "4851a7ec6faac1132ea14d31a23054bca96e20aef9a3ac029ab4b76cc14eee19",
+      "width": 2880,
+      "height": 1620
+    },
+    {
+      "task": "combined_lcg",
+      "title": "Combined Linear Congruential Generators of Pseudorandom Numbers",
+      "path": "zadani/combined_lcg/Screenshot_2026-12-01_16-16-32.png",
+      "original_name": "Screenshot_2026-12-01_16-16-32.png",
+      "sha256": "34b214c0d7afbe13f431a33ccefe54185a7467d3eea51a75045819aa8938c98b",
+      "width": 2880,
+      "height": 1620
+    }
+  ]
+}

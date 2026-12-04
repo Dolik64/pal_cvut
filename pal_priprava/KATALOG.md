@@ -5,6 +5,8 @@ Stav **C++** znamená samostatnou implementaci algoritmu a návod. U Chain Cutti
 je přiložena pouze přesná **malá reference**, nikoliv řešení plných limitů.
 Původní zadání a jeho příklady jsou dostupné offline z odkazů v tabulce.
 
+[Prohlédnout původní zadání s nákresy](START.html#obrazky-zadani) — 18 snímků včetně nově přidané Snow calamity.
+
 ## Rozcestník
 
 | Skupina | Úloha | Rozpoznávací znak | Základ postupu | Stav |

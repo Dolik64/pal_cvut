@@ -21,6 +21,34 @@ const fs = require('fs');
   assert(await page.locator('#results .card .tag:not(.status)').evaluateAll(xs=>xs.every(x=>x.textContent==='Automaty')),'filter group');
   await page.locator('#query').fill('nenalezitelnyslovnirobot');assert(await page.locator('#results .card').count()===0,'no hits');
   await page.locator('#query').fill('');await page.locator('#group').selectOption('');
+  await page.locator('.hero a[href="#obrazky-zadani"]').click();
+  assert(await page.locator('.visual-gallery .visual-card').count()===18,'18 original screenshots');
+  for(const img of await page.locator('.visual-gallery img').all()){
+   await img.scrollIntoViewIfNeeded();await img.evaluate(im=>im.decode());
+   assert(await img.evaluate(im=>im.naturalWidth===2880),'gallery preview loaded');
+  }
+  await page.evaluate(()=>window.scrollTo(0,0));
+  if(shots)await page.screenshot({path:path.join(shots,'obrazky-prehled.png')});
+  const imageLinks=await page.locator('.visual-gallery .visual-card').evaluateAll(as=>as.map(a=>a.hash));
+  for(const hash of imageLinks){
+   await page.goto(file+hash);
+   const img=page.locator('.article.active .statement-image img').first();
+   await img.scrollIntoViewIfNeeded();
+   await img.evaluate(im=>im.decode());
+   assert(await img.evaluate(im=>im.naturalWidth===2880&&im.naturalHeight===1620),'original image loaded '+hash);
+  }
+  await page.goto(file+'#file-karty-swimming-pools-md');
+  await page.locator('.article.active a[href="#obrazky-swimming-pools"]').click();
+  const zoom=page.locator('.article.active .image-zoom');await zoom.click();
+  assert(await zoom.getAttribute('aria-pressed')==='true','native image zoom');
+  assert(await page.locator('.article.active .image-viewport').evaluate(v=>v.scrollWidth>v.clientWidth),'native image can pan');
+  await zoom.click();
+  assert(await zoom.getAttribute('aria-pressed')==='false','fit image');
+  if(shots)await page.screenshot({path:path.join(shots,'obrazky-zadani.png')});
+  await page.goto(file);await page.locator('#group').selectOption('Obrázky zadání');
+  assert(await page.locator('#results .card').count()===18,'image search category');
+  await page.locator('#query').fill('snow');assert(await page.locator('#results .card').count()===1,'new task searchable');
+  await page.locator('#query').fill('');await page.locator('#group').selectOption('');
   for(const opt of ['path','network','word','text','shape','number','structure']) {
    await page.locator('#problem').selectOption(opt);
    const missing=await page.locator('#choice a').evaluateAll(as=>as.filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash));
@@ -65,6 +93,11 @@ const fs = require('fs');
   await page.setViewportSize({width:390,height:844});await page.goto(file);
   if(shots)await page.screenshot({path:path.join(shots,'mobile.png')});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile overflow');
+  await page.goto(file+'#obrazky-swimming-pools');
+  await page.locator('.article.active .image-zoom').click();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'zoom stays inside mobile viewport');
+  if(shots)await page.screenshot({path:path.join(shots,'obrazky-mobil.png')});
+  await page.goto(file);
   await page.locator('a.btn.primary').click();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'article overflow');
   await page.goto(file+'#file-skripta-navody-12-obousmerna-slova-md');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'script guide overflow');
@@ -73,6 +106,8 @@ const fs = require('fs');
   const nojs=await browser.newContext({javaScriptEnabled:false,offline:true});const p=await nojs.newPage();await p.goto(file);
   assert(await p.locator('#file-DIAGNOSTIKA-md').isVisible(),'noJS readable');
   assert(await p.locator('#file-skripta-navody-12-obousmerna-slova-md').isVisible(),'script noJS readable');
+  assert(await p.locator('#obrazky-swimming-pools .statement-image img').isVisible(),'images available without JS');
+  assert(await p.locator('#obrazky-swimming-pools .image-zoom').isHidden(),'no inert zoom button without JS');
   assert(errors.length===0,'JS errors '+errors.join());
   console.log('OK: offline file, 34 cards, 16 script chapters, search, filters, 7 chooser branches, deep links, nested headings, code copy, samples, practice, mobile, no JS; no page errors');
  } finally {await browser.close()}

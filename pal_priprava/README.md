@@ -4,7 +4,9 @@
 
 Balíček nyní obsahuje **34 algoritmických karet, diagnostiku nových úloh, 6 C++ hlaviček, čtyři rozbory kombinací a 10 diagnostických cvičení**. Vychází ze 43 dodaných přednášek/cvičení a nově přidaných skript (celkem 44 dokumentů). Původních 17 řešených zadání zůstává jako archiv příkladů.
 
-Otevři [START.html](START.html). Vyhledávání a navigace fungují offline, zdrojové PDF jsou přiložené ve složce `zdroje`. Pro přenos rozbal celý `PAL_priprava_flash.zip`; samotný HTML obsahuje návody a kódy, ale odkazy na PDF potřebují také složku zdrojů.
+Otevři [START.html](START.html). Vyhledávání a navigace fungují offline, zdrojové PDF jsou přiložené ve složce `zdroje`. Pro přenos rozbal celý `PAL_priprava_flash.zip`; samotný HTML obsahuje návody a kódy, ale odkazy na PDF potřebují také složku zdrojů a obrázky složku `zadani`.
+
+[Zadání v původní podobě](START.html#obrazky-zadani) — 18 nezměněných snímků s nákresy, náhledy a zvětšením. U 17 archivních úloh vede odkaz také přímo z návodu, kódu a textu zadání. Snow calamity je nově přidané obrazové zadání bez samostatného řešení.
 
 ## Doporučená cesta
 
