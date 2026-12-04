@@ -164,13 +164,13 @@ a paměťového limitu není potvrzeno. Podrobnosti jsou v <a href="#file-OVEREN
 <h2>Spuštění</h2>
 <p>Příkazy spouštěj ve složce tohoto balíčku. Pro jeden program stačí překladač;
 Python je potřeba pouze pro automatické testy. Není nutné nic stahovat.</p>
-<pre class="syntax-code"><code class="language-bash">g++ -std=c++17 -O2 -Wall -Wextra reseni/minibus.cpp -o minibus
-./minibus &lt; tests/minibus/sample1.in
+<pre class="syntax-code"><code class="language-bash"><span class="syn-name">g++</span> <span class="syn-name">-std</span><span class="syn-control">=</span><span class="syn-name">c++17</span> <span class="syn-name">-O2</span> <span class="syn-name">-Wall</span> <span class="syn-name">-Wextra</span> <span class="syn-name">reseni/minibus.cpp</span> <span class="syn-name">-o</span> <span class="syn-name">minibus</span>
+<span class="syn-name">./minibus</span> <span class="syn-control">&lt;</span> <span class="syn-name">tests/minibus/sample1.in</span>
 </code></pre>
 <p>Očekávaný výsledek tohoto příkladu je <code>7</code>. Celý balíček ověříš:</p>
-<pre class="syntax-code"><code class="language-bash">python3 tools/test.py
-python3 tools/random_tests.py
-python3 tools/random_more.py
+<pre class="syntax-code"><code class="language-bash"><span class="syn-name">python3</span> <span class="syn-name">tools/test.py</span>
+<span class="syn-name">python3</span> <span class="syn-name">tools/random_tests.py</span>
+<span class="syn-name">python3</span> <span class="syn-name">tools/random_more.py</span>
 </code></pre>
 <p>Jeden program: <code>python3 tools/test.py minibus</code>. Kontrola paměti a nedefinovaného
 chování: <code>python3 tools/test.py --sanitize</code> (vyžaduje překladač s ASan a UBSan).
@@ -363,8 +363,8 @@ konkrétního zadání u zkoušky.</p><p class="back"><a href="#top">← Rozcest
 <li>Ve stejné složce přelož program a spusť ho níže uvedenými příkazy. To jsou příkazy pro terminál, ne řádky, které patří do C++.</li>
 <li>Porovnej odpověď s očekávaným výsledkem. Než začneš program měnit, musí původní příklad fungovat.</li>
 </ol>
-<pre class="syntax-code"><code class="language-bash">g++ -std=c++17 -O2 -Wall -Wextra main.cpp -o program
-./program &lt; vstup.txt
+<pre class="syntax-code"><code class="language-bash"><span class="syn-name">g++</span> <span class="syn-name">-std</span><span class="syn-control">=</span><span class="syn-name">c++17</span> <span class="syn-name">-O2</span> <span class="syn-name">-Wall</span> <span class="syn-name">-Wextra</span> <span class="syn-name">main.cpp</span> <span class="syn-name">-o</span> <span class="syn-name">program</span>
+<span class="syn-name">./program</span> <span class="syn-control">&lt;</span> <span class="syn-name">vstup.txt</span>
 </code></pre>
 <p>Tyto příkazy jsou pro Linux a podobné prostředí s dostupným g++. Pokud používáš IDE, otevři v projektu jen jeden hlavní <code>.cpp</code> a nastav C++17. Všech šestnáct programů má vlastní <code>main</code>; nelze je přeložit jako jeden společný program příkazem přes všechny <code>.cpp</code> najednou.</p>
 <p><strong>Co znamená chyba <code>g++: command not found</code>:</strong> počítač nezná tento překladač. Neměň kvůli tomu algoritmus. Použij překladač/IDE připravený na školním počítači. Žádný z programů nepotřebuje Javu ani stahování knihovny za běhu. Některé číselné programy používají 128bitový mezivýpočet dostupný v GCC/Clang; jejich karta to výslovně uvádí.</p>
@@ -644,9 +644,9 @@ konkrétního zadání u zkoušky.</p><p class="back"><a href="#top">← Rozcest
 <p>Obě prošly. <a href="overeni/skripta_stress.json">Záznam měření</a> obsahuje tvar vstupu, výsledek, místní čas a otisk kódu. Nejde o všechny nejhorší případy ani o měření školního počítače. Například hledání přečíslování v kapitole 8 má stále faktoriální horní mez; větší změny limitů nelze posoudit jen podle úspěchu ukázek.</p>
 <h2>Jak ověření zopakovat</h2>
 <p>V terminálu přejdi do složky <code>pal_priprava</code>. Potřebuješ Python 3 a g++; pro běžné čtení HTML potřeba nejsou.</p>
-<pre class="syntax-code"><code class="language-bash">python3 tools/test_skripta.py --random
-python3 tools/test_skripta.py --sanitize --random
-python3 tools/stress_skripta.py
+<pre class="syntax-code"><code class="language-bash"><span class="syn-name">python3</span> <span class="syn-name">tools/test_skripta.py</span> <span class="syn-name">--random</span>
+<span class="syn-name">python3</span> <span class="syn-name">tools/test_skripta.py</span> <span class="syn-name">--sanitize</span> <span class="syn-name">--random</span>
+<span class="syn-name">python3</span> <span class="syn-name">tools/stress_skripta.py</span>
 </code></pre>
 <p>První příkaz přeloží všech 16 programů zvlášť, spustí příklady a tři nezávislé testovací sady. Druhý zopakuje kontrolu s nástroji pro odhalování chyb paměti a nedefinovaného chování. Třetí používá programy přeložené prvním příkazem. Kontrola úniků paměti je u sanitizovaného běhu vypnutá kvůli prostředí; neslibujeme proto ověření úniků paměti.</p>
 <p>Strojové záznamy: <a href="overeni/skripta.json">běžný překlad</a>, <a href="overeni/skripta_sanitize.json">sanitizovaný překlad</a>. Obsahují skutečný čas běhu podle místního systémového času, verzi překladače, seznam příkladů, výstupy testů a SHA-256 otisky programů, vstupů a referencí. Pokud kód později změníš, starý záznam už novou verzi nepotvrzuje.</p>
@@ -1185,11 +1185,11 @@ Tri testy: minimum / nelze / zakerna shoda:
 <li>Přelož a vyzkoušej ruční příklad. Hlavičky zahrnuj nad <code>main</code>, nikoli uvnitř něj.</li>
 <li>Před odevzdáním vytvoř jediný soubor pomocí nástroje níže, pokud systém přijímá pouze <code>main.cpp</code>.</li>
 </ol>
-<pre class="syntax-code"><code class="language-bash">g++ -std=c++17 -O2 -Wall -Wextra sablony/start.cpp -o program
-<span class="syn-function">printf</span> <span class="syn-string">&#x27;4 3 1 4\n1 2\n2 3\n3 4\n&#x27;</span> | ./program
+<pre class="syntax-code"><code class="language-bash"><span class="syn-name">g++</span> <span class="syn-name">-std</span><span class="syn-control">=</span><span class="syn-name">c++17</span> <span class="syn-name">-O2</span> <span class="syn-name">-Wall</span> <span class="syn-name">-Wextra</span> <span class="syn-name">sablony/start.cpp</span> <span class="syn-name">-o</span> <span class="syn-name">program</span>
+<span class="syn-function">printf</span> <span class="syn-string">&#x27;4 3 1 4\n1 2\n2 3\n3 4\n&#x27;</span> <span class="syn-control">|</span> <span class="syn-name">./program</span>
 <span class="syn-comment"># Vysledek je 3.
-</span>python3 tools/jeden_soubor.py sablony/start.cpp main.cpp
-g++ -std=c++17 -O2 -Wall -Wextra main.cpp -o odevzdani
+</span><span class="syn-name">python3</span> <span class="syn-name">tools/jeden_soubor.py</span> <span class="syn-name">sablony/start.cpp</span> <span class="syn-name">main.cpp</span>
+<span class="syn-name">g++</span> <span class="syn-name">-std</span><span class="syn-control">=</span><span class="syn-name">c++17</span> <span class="syn-name">-O2</span> <span class="syn-name">-Wall</span> <span class="syn-name">-Wextra</span> <span class="syn-name">main.cpp</span> <span class="syn-name">-o</span> <span class="syn-name">odevzdani</span>
 </code></pre>
 <p>Nástroj vkládá lokální <code>#include "..."</code> přímo do výstupu, řeší každou hlavičku jednou a ponechá standardní includes. Při již existujícím cíli odmítne přepsání; zvol jiné jméno. Lze také ručně zkopírovat obsah potřebné hlavičky nad main a odstranit její lokální include a pragma once.</p>
 <h2>Co je v které hlavičce</h2>
@@ -1388,16 +1388,16 @@ g++ -std=c++17 -O2 -Wall -Wextra main.cpp -o odevzdani
 <p>Pro malá data vytvoř <strong>nezávislou referenci</strong>: všechny cesty do malé délky, všechny permutace, všechny substringy či všechny podmnožiny hran. Porovnávej mnoho malých náhodných instancí. Pokud selžou, vypiš seed a vstup a zmenšuj ho, dokud uvidíš důvod. Dva algoritmy se stejným chybným modelem mohou souhlasit, takže stále potřebuješ ruční příklady.</p>
 <h2>Překlad a kontrola paměti</h2>
 <p>Z pracovní složky:</p>
-<pre class="syntax-code"><code class="language-bash">g++ -std=c++17 -O2 -Wall -Wextra main.cpp -o program
-./program &lt; vstup.txt &gt; skutecnost.txt
-diff -u ocekavano.txt skutecnost.txt
+<pre class="syntax-code"><code class="language-bash"><span class="syn-name">g++</span> <span class="syn-name">-std</span><span class="syn-control">=</span><span class="syn-name">c++17</span> <span class="syn-name">-O2</span> <span class="syn-name">-Wall</span> <span class="syn-name">-Wextra</span> <span class="syn-name">main.cpp</span> <span class="syn-name">-o</span> <span class="syn-name">program</span>
+<span class="syn-name">./program</span> <span class="syn-control">&lt;</span> <span class="syn-name">vstup.txt</span> <span class="syn-control">&gt;</span> <span class="syn-name">skutecnost.txt</span>
+<span class="syn-name">diff</span> <span class="syn-name">-u</span> <span class="syn-name">ocekavano.txt</span> <span class="syn-name">skutecnost.txt</span>
 </code></pre>
 <p>Při vývoji, pokud překladač prostředí podporuje sanitizery:</p>
-<pre class="syntax-code"><code class="language-bash">g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer main.cpp -o kontrola
-./kontrola &lt; vstup.txt
+<pre class="syntax-code"><code class="language-bash"><span class="syn-name">g++</span> <span class="syn-name">-std</span><span class="syn-control">=</span><span class="syn-name">c++17</span> <span class="syn-name">-O1</span> <span class="syn-name">-g</span> <span class="syn-name">-fsanitize</span><span class="syn-control">=</span><span class="syn-name">address,undefined</span> <span class="syn-name">-fno-omit-frame-pointer</span> <span class="syn-name">main.cpp</span> <span class="syn-name">-o</span> <span class="syn-name">kontrola</span>
+<span class="syn-name">./kontrola</span> <span class="syn-control">&lt;</span> <span class="syn-name">vstup.txt</span>
 </code></pre>
 <p>Sanitizery zpomalují a zvyšují paměť. Pro měření limitů použij optimalizovaný program bez nich. Pro Linux, pokud je příkaz dostupný:</p>
-<pre class="syntax-code"><code class="language-bash">/usr/bin/time -v ./program &lt; velky_vstup.txt &gt; vystup.txt
+<pre class="syntax-code"><code class="language-bash"><span class="syn-name">/usr/bin/time</span> <span class="syn-name">-v</span> <span class="syn-name">./program</span> <span class="syn-control">&lt;</span> <span class="syn-name">velky_vstup.txt</span> <span class="syn-control">&gt;</span> <span class="syn-name">vystup.txt</span>
 </code></pre>
 <p>Sleduj uplynulý čas a maximum resident set size. Výsledek na domácím PC nepřenášej jako záruku na školní počítač. Nejdřív změř třídu vstupů, která je pro tvůj algoritmus skutečně nepříznivá.</p>
 <h2>Kontrola formátu</h2>
@@ -2015,9 +2015,9 @@ musí být ostatní komponenty nejprve nedosažitelné, nikoli rovnocenné start
 Podrobnosti jsou na jednotlivých kartách.</p>
 <h2>Kompilace a testování</h2>
 <p>Ve složce balíčku můžeš pro vlastní kopii použít:</p>
-<pre class="syntax-code"><code class="language-bash">g++ -std=c++17 -O2 -Wall -Wextra main.cpp -o main
-./main &lt; vstup.in &gt; skutecny.out
-diff -w ocekavany.out skutecny.out
+<pre class="syntax-code"><code class="language-bash"><span class="syn-name">g++</span> <span class="syn-name">-std</span><span class="syn-control">=</span><span class="syn-name">c++17</span> <span class="syn-name">-O2</span> <span class="syn-name">-Wall</span> <span class="syn-name">-Wextra</span> <span class="syn-name">main.cpp</span> <span class="syn-name">-o</span> <span class="syn-name">main</span>
+<span class="syn-name">./main</span> <span class="syn-control">&lt;</span> <span class="syn-name">vstup.in</span> <span class="syn-control">&gt;</span> <span class="syn-name">skutecny.out</span>
+<span class="syn-name">diff</span> <span class="syn-name">-w</span> <span class="syn-name">ocekavany.out</span> <span class="syn-name">skutecny.out</span>
 </code></pre>
 <p>Kompilace musí skončit úspěšně; po chybě nespouštěj starý binární soubor,
 který zůstal z minulého překladu. Ladicí výpisy patří na <code>cerr</code>, výsledek
@@ -2239,12 +2239,12 @@ automatových testů jsou ve strojovém protokolu.</p>
   a otázku sémantiky operací potřebnou pro další optimalizaci.</li>
 </ul>
 <h2>Opakování kontrol</h2>
-<pre class="syntax-code"><code class="language-bash">python3 tools/test.py
-python3 tools/random_tests.py
-python3 tools/random_more.py
-python3 tools/test.py --sanitize
-python3 tools/random_tests.py --sanitize --count <span class="syn-number">30</span>
-python3 tools/random_more.py --sanitize --count <span class="syn-number">20</span>
+<pre class="syntax-code"><code class="language-bash"><span class="syn-name">python3</span> <span class="syn-name">tools/test.py</span>
+<span class="syn-name">python3</span> <span class="syn-name">tools/random_tests.py</span>
+<span class="syn-name">python3</span> <span class="syn-name">tools/random_more.py</span>
+<span class="syn-name">python3</span> <span class="syn-name">tools/test.py</span> <span class="syn-name">--sanitize</span>
+<span class="syn-name">python3</span> <span class="syn-name">tools/random_tests.py</span> <span class="syn-name">--sanitize</span> <span class="syn-name">--count</span> <span class="syn-number">30</span>
+<span class="syn-name">python3</span> <span class="syn-name">tools/random_more.py</span> <span class="syn-name">--sanitize</span> <span class="syn-name">--count</span> <span class="syn-number">20</span>
 </code></pre>
 <p>Velké testy jsou samostatně: <code>python3 tools/stress.py</code> a
 <code>python3 tools/stress_more.py</code>. Vytvářejí dočasné soubory, jeden z nich má

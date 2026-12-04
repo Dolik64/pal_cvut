@@ -3,7 +3,7 @@ import html
 import re
 
 from pygments.lexers import get_lexer_by_name
-from pygments.token import Comment, Keyword, Name, Number, String
+from pygments.token import Comment, Keyword, Name, Number, String, Text, Operator
 
 
 CSS = '''
@@ -48,6 +48,12 @@ def color_blocks(body):
                 kind = 'number'
             elif token in Name:
                 kind = 'name'
+            elif language in {'bash', 'sh'}:
+                # Bash lexer oznacuje i nazvy prikazu a argumenty jako Text.
+                if token in Operator or value in {'<', '>', '|', '>>', '&&', '||'}:
+                    kind = 'control'
+                elif token == Text and value.strip():
+                    kind = 'name'
             text = html.escape(value)
             parts.append(f'<span class="syn-{kind}">{text}</span>' if kind else text)
         assert ''.join(recovered) == source, 'Zvyrazneni nesmi zmenit text kodu'
