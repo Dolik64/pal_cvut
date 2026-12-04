@@ -1,6 +1,6 @@
 // Volitelny vyvojovy test: Node + Playwright + mistni Chrome (pro cteni prirucky nejsou potreba).
 const { chromium } = require(process.env.PAL_PLAYWRIGHT || 'playwright');
-const {pathToFileURL} = require('url');
+const {pathToFileURL,fileURLToPath} = require('url');
 const path = require('path');
 const fs = require('fs');
 (async()=> {
@@ -63,6 +63,19 @@ const fs = require('fs');
   await page.waitForSelector('#file-sablony-retezce-hpp.active');
   await page.locator('#file-sablony-retezce-hpp button.copy').click();
   await page.waitForFunction(()=>/Zkopírováno|Text označen/.test(document.querySelector('#file-sablony-retezce-hpp button.copy').textContent));
+  await page.goto(file+'#file-sablony-grafy-hpp');
+  const graphCode=page.locator('#file-sablony-grafy-hpp pre.syntax-code');
+  const colors=await graphCode.locator('span').evaluateAll(xs=>[...new Set(xs.map(x=>getComputedStyle(x).color))]);
+  assert(colors.length>=5,'syntax has distinct token colors');
+  const graphText=await graphCode.textContent();
+  assert(graphText===fs.readFileSync(path.join(path.dirname(fileURLToPath(file)),'sablony/grafy.hpp'),'utf8'),'highlighted source text unchanged');
+  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copiedForTest=text}}}));
+  await page.locator('#file-sablony-grafy-hpp button.copy').click();
+  assert(await page.evaluate(()=>window.copiedForTest)===graphText,'copy returns plain source without markup');
+  if(shots)await page.screenshot({path:path.join(shots,'barevny-kod.png')});
+  await page.goto(file+'#file-SKRIPTA-ZACNI-md');
+  assert(await page.locator('#file-SKRIPTA-ZACNI-md .syntax-code .language-cpp .syn-comment').count()>0,'C++ snippets colored');
+  assert(await page.locator('#file-SKRIPTA-ZACNI-md .syntax-code .language-bash span').count()>0,'shell commands colored');
   await page.goto(file+'#file-TRENINK-md');await page.locator('#file-TRENINK-md summary').first().click();
   assert(await page.locator('#file-TRENINK-md details').first().getAttribute('open')!==null,'practice');
   // Novy oddil skript: tri kroky kazde kapitoly a odkazy uvnitr navodu.
@@ -106,6 +119,7 @@ const fs = require('fs');
   const nojs=await browser.newContext({javaScriptEnabled:false,offline:true});const p=await nojs.newPage();await p.goto(file);
   assert(await p.locator('#file-DIAGNOSTIKA-md').isVisible(),'noJS readable');
   assert(await p.locator('#file-skripta-navody-12-obousmerna-slova-md').isVisible(),'script noJS readable');
+  assert(await p.locator('#file-sablony-grafy-hpp .syntax-code .syn-comment').count()>0,'syntax works without JS');
   assert(await p.locator('#obrazky-swimming-pools .statement-image img').isVisible(),'images available without JS');
   assert(await p.locator('#obrazky-swimming-pools .image-zoom').isHidden(),'no inert zoom button without JS');
   assert(errors.length===0,'JS errors '+errors.join());

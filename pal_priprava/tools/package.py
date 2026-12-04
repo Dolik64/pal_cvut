@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Offline HTML + ZIP. Export vyzaduje Markdown; cteni vysledku nema zavislosti."""
+"""Offline HTML + ZIP. Export vyzaduje Markdown a Pygments; cteni nema zavislosti."""
 import html,json,posixpath,re,zipfile
 from pathlib import Path
 from obrazky import image_sections, image_target
+from barvy_kodu import color_blocks, CSS as CODE_CSS
 ROOT=Path(__file__).resolve().parents[1]
 def anchor(path):return 'file-'+re.sub(r'[^a-zA-Z0-9]+','-',path)
 def main():
@@ -30,7 +31,10 @@ def main():
             if target in rendered:return f'[{label}](#{anchor(target)})'
             return f'[{label}]({target})'
         if p.suffix=='.md':body=markdown.markdown(re.sub(r'\[([^\]]+)\]\(([^)]+)\)',rewrite,raw),extensions=['tables','fenced_code'])
-        else:body=f'<h1>{html.escape(rel)}</h1><p class="muted">Zdrojový kód / text přílohy. <a href="{html.escape(rel)}" download>Uložit soubor</a></p><pre><code>{html.escape(raw)}</code></pre>'
+        else:
+            language=' class="language-cpp"' if p.suffix in {'.cpp','.hpp'} else ''
+            body=f'<h1>{html.escape(rel)}</h1><p class="muted">Zdrojový kód / text přílohy. <a href="{html.escape(rel)}" download>Uložit soubor</a></p><pre><code{language}>{html.escape(raw)}</code></pre>'
+        body=color_blocks(body)
         if chapter:
             cid=chapter['id']
             title=chapter['title']+(' — C++' if p.suffix=='.cpp' else ' — příklady' if '/priklady/' in rel else ' — vysvětlení')
@@ -73,6 +77,7 @@ def main():
 <div class="chooser"><h2>Co po tobě zadání chce?</h2><label for="problem">Vyber hlavní požadovaný výsledek</label><select id="problem"><option value="">Nejprve vyber typ výsledku…</option><option value="path">Nejlevnější / nejkratší cestu</option><option value="network">Propojit síť nebo rozdělit na skupiny</option><option value="word">Slovo splňující pravidla</option><option value="text">Výskyty v textu</option><option value="shape">Porovnat tvar sítí / stromů</option><option value="number">Pořadí, kombinace nebo periodu</option><option value="structure">Provádět operace datové struktury</option></select><p id="choice" aria-live="polite">Rozcestník nabízí podmíněné možnosti. Rozhodnutí ověř na přesném znění zadání.</p></div>
 <div class="searchbox"><div><label for="query">Hledat v návodech, kódech i archivu</label><input id="query" type="search" placeholder="Např. záporné váhy, epsilon, rotace, perioda…" autocomplete="off"></div><div><label for="group">Oblast</label><select id="group"><option value="">Všechny oblasti</option>'''+options+'''</select></div></div><p id="result-count" class="hint" aria-live="polite"></p><div id="results" class="grid"></div><noscript><p class="noscript">JavaScript je vypnutý: níže jsou všechny kapitoly, použij Ctrl+F. <a href="#file-ALGORITMY-md">Obsah karet</a></p></noscript></div>
 '''
+    header=header.replace('</style>',CODE_CSS+'</style>',1)
     data=json.dumps(search,ensure_ascii=False).replace('<','\\u003c')
     script='''
 const entries=JSON.parse(document.getElementById('search-data').textContent);
