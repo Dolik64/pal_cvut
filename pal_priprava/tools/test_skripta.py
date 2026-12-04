@@ -52,7 +52,7 @@ def main():
     report={'run_at':datetime.now().astimezone().isoformat(),'sanitizers':args.sanitize,'leak_detection':False if args.sanitize else None,
             'compiler':subprocess.check_output([compiler,'--version'],text=True).splitlines()[0],'flags':flags,
             'tasks':len(chapters),'case_count':len(records),'cases':records,'random_oracles':random,'seconds_without_compile':round(time.monotonic()-start,3),
-            'pdf_sha256':hashlib.sha256((ROOT.parent/'pal_skripta.pdf').read_bytes()).hexdigest(),
+            'pdf_sha256':hashlib.sha256((ROOT/'zdroje/pal_skripta.pdf').read_bytes()).hexdigest(),
             'sha256':{str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(inputs)}}
     name='skripta_sanitize.json' if args.sanitize else 'skripta.json'
     if args.only:name='skripta_'+args.only+('_sanitize' if args.sanitize else '')+'.json'

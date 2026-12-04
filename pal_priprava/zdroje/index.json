@@ -288,5 +288,11 @@
     "topic": "AVL mazání a rotace → 27",
     "converted_pdf": "zdroje/cviceni/stromy0.pdf",
     "converted_sha256": "a4cf215d27aea2d9c598da19c7f1500796421792f3a331026aea883f3cd59b71"
+  },
+  {
+    "original": "pal_skripta.pdf",
+    "packaged": "zdroje/pal_skripta.pdf",
+    "sha256": "f4b076f1436c6f05d8896150f9fe8ffa7141cdce7606a7e1dfacd2da67e40b3e",
+    "topic": "16 praktických úloh — český průvodce, C++ a příklady v sekci Skripta"
   }
 ]

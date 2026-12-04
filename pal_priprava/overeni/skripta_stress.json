@@ -1,0 +1,21 @@
+{
+  "scope": "Místní měření těchto dvou tvarů, nikoli školní hardware ani všechny nejhorší případy.",
+  "results": [
+    {
+      "task": "03_gravitacni_vlny",
+      "description": "N=30000, M=59997, 14999 kandidátních skupin",
+      "expected": 450154999,
+      "seconds": 0.017,
+      "result": "PASS",
+      "source_sha256": "00d121c422ead110a7afd8e6f4417b500391f161da9de1f2aa6910f331b808d5"
+    },
+    {
+      "task": "05_horizon",
+      "description": "Milion vrcholů v řetězu, 1000 různých startů, bez rekurzivního DFS",
+      "expected": 999001,
+      "seconds": 0.145,
+      "result": "PASS",
+      "source_sha256": "b3aa12f7a93c90fa56079d35edde7f57da616be1ae82934bef2966b9711ece67"
+    }
+  ]
+}

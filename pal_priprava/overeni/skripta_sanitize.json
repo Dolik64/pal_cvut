@@ -1,0 +1,365 @@
+{
+  "run_at": "2026-12-04T15:27:55.718668+01:00",
+  "sanitizers": true,
+  "leak_detection": false,
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "flags": [
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer"
+  ],
+  "tasks": 16,
+  "case_count": 44,
+  "cases": [
+    {
+      "task": "01_nahradni_propojeni",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "01_nahradni_propojeni",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "01_nahradni_propojeni",
+      "case": "sample3.in",
+      "result": "PASS"
+    },
+    {
+      "task": "02_laserove_dalnice",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "02_laserove_dalnice",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "02_laserove_dalnice",
+      "case": "sample3.in",
+      "result": "PASS"
+    },
+    {
+      "task": "03_gravitacni_vlny",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "03_gravitacni_vlny",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "03_gravitacni_vlny",
+      "case": "sample3.in",
+      "result": "PASS"
+    },
+    {
+      "task": "04_modre_promenady",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "04_modre_promenady",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "04_modre_promenady",
+      "case": "sample3.in",
+      "result": "PASS"
+    },
+    {
+      "task": "05_horizon",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "05_horizon",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "05_horizon",
+      "case": "sample3.in",
+      "result": "PASS"
+    },
+    {
+      "task": "06_molekuly",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "06_molekuly",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "07_propojene_site",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "07_propojene_site",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "08_castecne_site",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "08_castecne_site",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "08_castecne_site",
+      "case": "sample3.in",
+      "result": "PASS"
+    },
+    {
+      "task": "09_nakladni_vlaky",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "09_nakladni_vlaky",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "09_nakladni_vlaky",
+      "case": "sample3.in",
+      "result": "PASS"
+    },
+    {
+      "task": "10_hamming_slovnik",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "10_hamming_slovnik",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "10_hamming_slovnik",
+      "case": "sample3.in",
+      "result": "PASS"
+    },
+    {
+      "task": "11_slovni_hra",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "11_slovni_hra",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "11_slovni_hra",
+      "case": "sample3.in",
+      "result": "PASS"
+    },
+    {
+      "task": "12_obousmerna_slova",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "12_obousmerna_slova",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "12_obousmerna_slova",
+      "case": "sample3.in",
+      "result": "PASS"
+    },
+    {
+      "task": "13_zarodecna_slova",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "13_zarodecna_slova",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "14_urceni_lcg",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "14_urceni_lcg",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "14_urceni_lcg",
+      "case": "sample3.in",
+      "result": "PASS"
+    },
+    {
+      "task": "14_urceni_lcg",
+      "case": "sample4.in",
+      "result": "PASS"
+    },
+    {
+      "task": "15_hledani_lcg",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "15_hledani_lcg",
+      "case": "sample2.in",
+      "result": "PASS"
+    },
+    {
+      "task": "16_lehmer",
+      "case": "sample1.in",
+      "result": "PASS"
+    },
+    {
+      "task": "16_lehmer",
+      "case": "sample2.in",
+      "result": "PASS"
+    }
+  ],
+  "random_oracles": [
+    {
+      "script": "skripta/tests/check_grafy.py",
+      "result": "01_nahradni_propojeni: 121 independent cases OK\n02_laserove_dalnice: 122 independent cases OK\n03_gravitacni_vlny: 122 independent cases OK\n04_modre_promenady: 121 independent cases OK\n05_horizon: 122 independent cases OK"
+    },
+    {
+      "script": "skripta/tests/check_site_text.py",
+      "result": "Kapitoly 6–11: 459 ověřených vstupů."
+    },
+    {
+      "script": "skripta/tests/check_automaty_cisla.py",
+      "result": "12_obousmerna_slova: 80 OK\n13_zarodecna_slova: 42 OK\n14_urceni_lcg: 37 OK\n15_hledani_lcg: 79 OK\n16_lehmer: 46 OK"
+    }
+  ],
+  "seconds_without_compile": 7.756,
+  "pdf_sha256": "f4b076f1436c6f05d8896150f9fe8ffa7141cdce7606a7e1dfacd2da67e40b3e",
+  "sha256": {
+    "skripta/cpp/01_nahradni_propojeni.cpp": "450d0c14f1d2869401ff7f5c047eed338520fc241a00508c57a91784c5526509",
+    "skripta/cpp/02_laserove_dalnice.cpp": "6e0c77287829a3658124ccc3dc0f11aebf311131fa80cc569c1b5b984144d203",
+    "skripta/cpp/03_gravitacni_vlny.cpp": "00d121c422ead110a7afd8e6f4417b500391f161da9de1f2aa6910f331b808d5",
+    "skripta/cpp/04_modre_promenady.cpp": "2d17127a3355d2a6b2c5e4ab32fdef9c6e59d87a4923a7ddb5be4ce8b8303b96",
+    "skripta/cpp/05_horizon.cpp": "b3aa12f7a93c90fa56079d35edde7f57da616be1ae82934bef2966b9711ece67",
+    "skripta/cpp/06_molekuly.cpp": "c4bd724c25d4b22945cf7f863015dc0995b6f0039fe0d89651213e701ee7e0c3",
+    "skripta/cpp/07_propojene_site.cpp": "8122d67f9653f6a5a1da874b4ef08e35563a898bb3e7d562ed7602662d1ada2f",
+    "skripta/cpp/08_castecne_site.cpp": "acb61e1eef80b24dc3f47754ebc40fce48b4ef600ee631f3647105be179f5ac9",
+    "skripta/cpp/09_nakladni_vlaky.cpp": "c7e8da5bb8c3e8f914e9b2741d264f58678497a4a7e42dbc53f0e2436d59962e",
+    "skripta/cpp/10_hamming_slovnik.cpp": "de40ffd65e4b6b1d76efa5f56451ff003550b488d03ecd1169d42e9daeb3fae0",
+    "skripta/cpp/11_slovni_hra.cpp": "91ecfcf11e2056779f6c1f9ed735614077d92ce5efbfeb13b28e119fba2be933",
+    "skripta/cpp/12_obousmerna_slova.cpp": "248e5f31cb549365845a3608669cefe01d922ef81e71ff6272dc999d1c914b50",
+    "skripta/cpp/13_zarodecna_slova.cpp": "f582d7397ac2b195661ee289b395786e653772dfe513e1aab01c436544bb745f",
+    "skripta/cpp/14_urceni_lcg.cpp": "aa654e56fe71c0c6e80809b70283aeeaee80ffbd114fd85861ab1ab852c080b6",
+    "skripta/cpp/15_hledani_lcg.cpp": "66f6479821677005fc82f23c315a61df3fda5615a81c5369410644a1b768966a",
+    "skripta/cpp/16_lehmer.cpp": "7b1412bc31d4ed05f302bb3425f110ba900e75cd4002ad0c4717229050099f8c",
+    "skripta/tests/01_nahradni_propojeni/sample1.in": "f099f1e8e5e77ae0f784004aceb2feb48609a339e9aa72e0b2ffc383616a69a1",
+    "skripta/tests/01_nahradni_propojeni/sample1.out": "a3ec31bbc06c439fd51f30a60b129175e2f590fecd0d84c83bf2e6dd164a29d3",
+    "skripta/tests/01_nahradni_propojeni/sample2.in": "63f14dc52114189e759e7a65df14c57a8ff50d4289a7e1af5c54398d40c77c46",
+    "skripta/tests/01_nahradni_propojeni/sample2.out": "136b8d3f301bd6b8ccf14a880ce24502e562e956b5a3e217daea267654cb2204",
+    "skripta/tests/01_nahradni_propojeni/sample3.in": "eacab38c17db48166e82475d1312451fb1bf051718e6a85c44ccf23a50f3b9bc",
+    "skripta/tests/01_nahradni_propojeni/sample3.out": "8e846e622f057c5e37335a76dbacea0082cef9cb84467961c7e368540f3f9406",
+    "skripta/tests/02_laserove_dalnice/sample1.in": "cb5629a1ac6ef61b3ffe11293e5b3335dbf4f2b57dff1a9d3065048872cd3752",
+    "skripta/tests/02_laserove_dalnice/sample1.out": "a0712feefe5a1f6d8376363fb8530f5b668989067683e5e475d385e4bc063257",
+    "skripta/tests/02_laserove_dalnice/sample2.in": "fe544bef2b1f3aeb2dad77d0c42947d584932f108408d15110a4cbdb943103ae",
+    "skripta/tests/02_laserove_dalnice/sample2.out": "97b912eb4a61df5f806ca6239dde3e1a4f51ad20aced1642cbb83dc510a5fa6b",
+    "skripta/tests/02_laserove_dalnice/sample3.in": "637caab0583470feb1fc73127b40ee31d36b9514e863de2d659e62fc90a41888",
+    "skripta/tests/02_laserove_dalnice/sample3.out": "98ef8a73c127ede2e6548dabea6eeec13a2cdff5a905f8e68f194c5c2fb036a7",
+    "skripta/tests/03_gravitacni_vlny/sample1.in": "ba1f1ff2ea7afbbbd6c2f84ada58bd4e65cf8de47a2feecaebadf1b5b36dc09c",
+    "skripta/tests/03_gravitacni_vlny/sample1.out": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+    "skripta/tests/03_gravitacni_vlny/sample2.in": "ff4aa55a12de627a0d65308e6dfebded78d7813bc71f9d2f4f3876a495b1806a",
+    "skripta/tests/03_gravitacni_vlny/sample2.out": "10159baf262b43a92d95db59dae1f72c645127301661e0a3ce4e38b295a97c58",
+    "skripta/tests/03_gravitacni_vlny/sample3.in": "a9cd3f1f4087806f38b920fd8d6f923e22b9ded8b8bb17b7ec1975effe23d6d8",
+    "skripta/tests/03_gravitacni_vlny/sample3.out": "a9742eb8ee320e006666aef25ae9aeed948247f3125c9cafa7cf97b7e7467dd5",
+    "skripta/tests/04_modre_promenady/sample1.in": "5ad398af734e25ff3d1748632cd614d979a3cbdf947b97ea7527d40d755c6023",
+    "skripta/tests/04_modre_promenady/sample1.out": "c3ae8e12d0891aa8d4363f1c26baa0226806566f16fce94852d176e7976cfa8c",
+    "skripta/tests/04_modre_promenady/sample2.in": "d7992f416fdcf500a953cac0e81765e346c25732c30cb6385b28287e1838c0bc",
+    "skripta/tests/04_modre_promenady/sample2.out": "6b74c7e5fbea8bcdfe93d855499c0478aefbebbc09e7608b580dfdb3ce6771fd",
+    "skripta/tests/04_modre_promenady/sample3.in": "8fc20b49b4c8362aa441f2dfc85eca42b164ce49a46b458542e210965c13287a",
+    "skripta/tests/04_modre_promenady/sample3.out": "77c185504ee5b5306f538b5a41fa91b6fd2e085789ec5ebe3ff09faec3af7671",
+    "skripta/tests/05_horizon/sample1.in": "e423cfc8467e135dd7f5537b97da2236fd135ebd11a072e8e6a2724ae8768506",
+    "skripta/tests/05_horizon/sample1.out": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+    "skripta/tests/05_horizon/sample2.in": "34b1b887bdf81e962f4440c49727f5dffe242feedddbbe60e7be1feee907f0c1",
+    "skripta/tests/05_horizon/sample2.out": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+    "skripta/tests/05_horizon/sample3.in": "0bc7b48216d548f98185ca4c583b91841ce1a447607f2602fd0edc3067df7192",
+    "skripta/tests/05_horizon/sample3.out": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8",
+    "skripta/tests/06_molekuly/sample1.in": "802c87b853ad56c921dbbf8b5ba3081fc3472a9f32f6c7e802c9db3d791dc94f",
+    "skripta/tests/06_molekuly/sample1.out": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "skripta/tests/06_molekuly/sample2.in": "63e3851be9542d1739acdf89d2329075407231b11fc75b7ce0c5385df4c7ac6c",
+    "skripta/tests/06_molekuly/sample2.out": "6e3efc811d40b03baab295f398ccc5f3a0b8c8c98c77fcd857540eea09e69f33",
+    "skripta/tests/07_propojene_site/sample1.in": "7d0f9a326c447c4034f884ce3c314be6192da93c91d30eef02bbfc5078d5db76",
+    "skripta/tests/07_propojene_site/sample1.out": "968c76efed47eb02a2a77c542c9128dfd4e9c7066629920b2d8c3231081e7623",
+    "skripta/tests/07_propojene_site/sample2.in": "a47f065c7008eba876d0bb51fd6e96231a247d16b7e7c4cb20ed5955c9eb52a4",
+    "skripta/tests/07_propojene_site/sample2.out": "337b794ce718a09a620090d53541c3b4640a64133bbee2188444810cd3169f81",
+    "skripta/tests/08_castecne_site/sample1.in": "675e03c4d08e524805eaeff4c9ec33be1e7d06e3e7bdf2a30751987515c67399",
+    "skripta/tests/08_castecne_site/sample1.out": "e4909d665d4f87007d95d997e47f8ad06e5c0d957a9eec1756ec276e6868d77e",
+    "skripta/tests/08_castecne_site/sample2.in": "f35ee3545e46eee19a7039a81344484cadc94e4889892b1805b0c7a234792e6d",
+    "skripta/tests/08_castecne_site/sample2.out": "0b6693b0fa788f42f92edb0721ac4da7e1b22ea0c796913a2c5e83b6271cfaf5",
+    "skripta/tests/08_castecne_site/sample3.in": "3b59a3766a2352fee132259f0ec57e5ead912b1d3b9478db0e6f6d7547a41710",
+    "skripta/tests/08_castecne_site/sample3.out": "337b794ce718a09a620090d53541c3b4640a64133bbee2188444810cd3169f81",
+    "skripta/tests/09_nakladni_vlaky/sample1.in": "a48f48c8554b27cb13df6cf7b01f826a36f6fdbbd7c4ce7af4476ae0b3e44dd6",
+    "skripta/tests/09_nakladni_vlaky/sample1.out": "6f4a6f4375b02be1270609b2e558413b67c3cd69bf6549943ec1300177a9465f",
+    "skripta/tests/09_nakladni_vlaky/sample2.in": "c89f78dda6758bcb40e61ca65c4d54a7f05ac1ef771bfe9ca0a385c5311a7dbc",
+    "skripta/tests/09_nakladni_vlaky/sample2.out": "337b794ce718a09a620090d53541c3b4640a64133bbee2188444810cd3169f81",
+    "skripta/tests/09_nakladni_vlaky/sample3.in": "43817fe7852c8a6da2328696d8bbe6178c78a9982b0e70f51cde9dfd6913bdf9",
+    "skripta/tests/09_nakladni_vlaky/sample3.out": "d72c57152ae4b093781df419b6e0cd708cee4eb2672a5c9b27363a0f03d335e1",
+    "skripta/tests/10_hamming_slovnik/sample1.in": "f6e7eb8a0a032202959804ad67dbc34d02e2fc4c5c7029df8a3ca6960951f216",
+    "skripta/tests/10_hamming_slovnik/sample1.out": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "skripta/tests/10_hamming_slovnik/sample2.in": "a3c38e025bbef0fd573c12f5b9a315958dc8ec071a6e28056053fd8beeed42be",
+    "skripta/tests/10_hamming_slovnik/sample2.out": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+    "skripta/tests/10_hamming_slovnik/sample3.in": "fc450977dcb232e4082296c0952ddfcfc2b1befa5a60f7832b683048b6660d1a",
+    "skripta/tests/10_hamming_slovnik/sample3.out": "1a252402972f6057fa53cc172b52b9ffca698e18311facd0f3b06ecaaef79e17",
+    "skripta/tests/11_slovni_hra/sample1.in": "95f9d850fb782f82f885746f1eed2300742c653fddf0269a2caee32172d89221",
+    "skripta/tests/11_slovni_hra/sample1.out": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+    "skripta/tests/11_slovni_hra/sample2.in": "806e2f0935bcaa9f4807353a7cc2ccd7591ae1e6e8f5b094249943cdd146f781",
+    "skripta/tests/11_slovni_hra/sample2.out": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+    "skripta/tests/11_slovni_hra/sample3.in": "6e795185a2f524c6ba9874c5bf2ed0bff7cedc086e1b846e9fe2137b0318c009",
+    "skripta/tests/11_slovni_hra/sample3.out": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+    "skripta/tests/12_obousmerna_slova/sample1.in": "fa36f5d69fda325c496591596af9254cff0f0717eba0e514283986ed9bdd4a01",
+    "skripta/tests/12_obousmerna_slova/sample1.out": "fc4b5fd6816f75a7c81fc8eaa9499d6a299bd803397166e8c4cf9280b801d62c",
+    "skripta/tests/12_obousmerna_slova/sample2.in": "49a37d89151d575a5fcb809235211fb95d97effef55a56bcb102a0c9f11c757f",
+    "skripta/tests/12_obousmerna_slova/sample2.out": "a44ceea75bbfd5079928c3db400ab3913bacc2848e1f55ed9fd265b477da7c69",
+    "skripta/tests/12_obousmerna_slova/sample3.in": "a1a77ff1ef958c41546878bb5048208b91343ac22462795c36c8484fbfff049c",
+    "skripta/tests/12_obousmerna_slova/sample3.out": "13245433cb5005bb7eb72084f7d0d3978cd1c12aa8a8d7d82f9be2d639c6c08c",
+    "skripta/tests/13_zarodecna_slova/sample1.in": "519985dc5dfdd294030b349efd6da1c5cecc74dc1f387227d2d5909ac7a13c02",
+    "skripta/tests/13_zarodecna_slova/sample1.out": "41fe1d36bd3e837db2a28c537871ab4b003aff856a3b9a75bab53c6beda21dc9",
+    "skripta/tests/13_zarodecna_slova/sample2.in": "200befd112cf3fc680ca4b9c14ea2b22d7a4244ece8a61e005f354c9259ba70c",
+    "skripta/tests/13_zarodecna_slova/sample2.out": "59525d89974444b945f26b91dd088f971ba017737013a6401b72417cc1a149de",
+    "skripta/tests/14_urceni_lcg/sample1.in": "3c0e046bbf36cae6376d0e32f6bf5dab30a0a36f362b0fe3f3ed1c02b518e07b",
+    "skripta/tests/14_urceni_lcg/sample1.out": "4800fa2303578f03f94a5afa1943c7f3087ca026b86b9d83efe480b586824d14",
+    "skripta/tests/14_urceni_lcg/sample2.in": "91e3b54782985aa2be015a67dc764b2d6c99a71a3c122f245951ea2d1a9515f9",
+    "skripta/tests/14_urceni_lcg/sample2.out": "c4e66d4bf80745d9d1dcea9e93d72a96aee09a8bdb804eae13cf9eca04e38cda",
+    "skripta/tests/14_urceni_lcg/sample3.in": "9e9ae21051deeedb6fd2b4cd338bb1d4e2884b9533c3630d1560f368644c7d5a",
+    "skripta/tests/14_urceni_lcg/sample3.out": "616f8bdd4b7938cda7249ca61a86c309ab63b01cf5bbae4f41c2009d6288e703",
+    "skripta/tests/14_urceni_lcg/sample4.in": "54d8df4c86349028af0fd1354800c4ec6557d90033dc5be13eb1f507a75e788f",
+    "skripta/tests/14_urceni_lcg/sample4.out": "d4347d2018f96756db7972837c9f7952dba299f0937c386900ab5c7ea646c465",
+    "skripta/tests/15_hledani_lcg/sample1.in": "2b495253fe6c2fed63809a9245c35b0ca0398cec45f4dfdc7884b2383fc8f77e",
+    "skripta/tests/15_hledani_lcg/sample1.out": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "skripta/tests/15_hledani_lcg/sample2.in": "50ba395b6ffac82258618d5d00ba21a4bd9f4ea45fc2f8279a12f743c3e159c4",
+    "skripta/tests/15_hledani_lcg/sample2.out": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "skripta/tests/16_lehmer/sample1.in": "17bc183fab4adf943a67de79a75e7bdb975578f47571fd825449eec4e65ffb97",
+    "skripta/tests/16_lehmer/sample1.out": "1dc008d228c479a1728c002e3b40df8ccf8dc403fe358057c73c896b9885480e",
+    "skripta/tests/16_lehmer/sample2.in": "9a53346681e4c2bb0a59beddfc8e9faecc1b5e74fe5b4b9dad881b94742b5f88",
+    "skripta/tests/16_lehmer/sample2.out": "82001c16a68129ec5cc4b6872b731382b3fca6743cb12e347c4abc53461c01d4",
+    "skripta/tests/check_automaty_cisla.py": "e731e0548f2b84af57bbb9c14a6ff0b2095debc0122f03ca7f1835e272177ff6",
+    "skripta/tests/check_grafy.py": "5561dca90572f712f029b4ecda6f80eb3dd130d5570251b19a934d3ec136ca3e",
+    "skripta/tests/check_site_text.py": "4e97dc893da2c74bbe32ce544fcd5623e90f6e1789a63b34877ae1225c05186d"
+  }
+}

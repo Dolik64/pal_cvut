@@ -67,5 +67,4 @@ KMP, obecné modelování stavů a intervalové plánování jsou doplnění pro
 | [kombi1.pdf](zdroje/cviceni/kombi1.pdf) | cviceni | Rank/unrank a kombinatorické generování → 19–21 |
 | [kostry.doc](zdroje/cviceni/kostry.pdf) | cviceni | MST varianty, povinné hrany, změny vah → 07 |
 | [stromy0.docx](zdroje/cviceni/stromy0.pdf) | cviceni | AVL mazání a rotace → 27 |
-
 | [pal_skripta.pdf](zdroje/pal_skripta.pdf) | Dodatečný zdroj | 16 úloh s rozbory, zpracovaných do samostatné sekce [Skripta v C++](SKRIPTA.md) |

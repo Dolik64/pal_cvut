@@ -1,0 +1,271 @@
+{
+  "source": "zdroje/pal_skripta.pdf",
+  "source_title": "Programovací úlohy v Pokročilé Algoritmizaci",
+  "authors": [
+    "Marko Berezovský",
+    "Daniel Průša"
+  ],
+  "source_date": "2026-10-14",
+  "samples": 44,
+  "chapters": [
+    {
+      "id": "01_nahradni_propojeni",
+      "title": "Náhradní propojení",
+      "chapter": 1,
+      "pages": [
+        4,
+        10
+      ],
+      "category": "Grafy · minimální kostra",
+      "summary": "Najdi nejlevnější síť a všechny povolené kabely, které ji znovu spojí po poruše.",
+      "changes": [
+        "Java na straně 7 používá nedeklarované swap a na straně 8 může při Primově algoritmu započítat jeden vrchol dvakrát.",
+        "Kruskalova kostra a druhé DSU přímo reprezentují skupiny budov po odstranění poruchové hrany."
+      ],
+      "samples": 3
+    },
+    {
+      "id": "02_laserove_dalnice",
+      "title": "Laserové dálnice",
+      "chapter": 2,
+      "pages": [
+        11,
+        17
+      ],
+      "category": "Grafy · BFS a minimální kostra",
+      "summary": "Z BFS zjisti vrstvy a vyber nejlevnější síť s nerostoucím indexem při cestě do hlavního města.",
+      "changes": [
+        "Na straně 11 je v závorce obrácený směr monotónnosti. K hlavnímu městu index neroste.",
+        "Kruskal řadí dvojice vrstva a cena přímo. Text na straně 13 opomíjí, že násobek při kódování priority musí být větší než nejvyšší cena. Java tento detail už dodržuje.",
+        "Jednodušší seznam hran nahrazuje Java graf s odkazem na nedeklarovaný člen E."
+      ],
+      "samples": 3
+    },
+    {
+      "id": "03_gravitacni_vlny",
+      "title": "Nová síť pro pozorování gravitačních vln",
+      "chapter": 3,
+      "pages": [
+        18,
+        24
+      ],
+      "category": "Grafy · kostra s prioritou skupin",
+      "summary": "Maximalizuj počet kabelů jedné délky, pak minimalizuj celkovou délku kostry.",
+      "changes": [
+        "Počítá všechny skupiny stejně dlouhých hran a správně řeší i jediný detektor.",
+        "Zrychlení vyhodnocení skupin. Jedna obyčejná minimální kostra se pro každou skupinu zmenší na její významné uzly, takže odpadá kvadratické procházení všech hran."
+      ],
+      "samples": 3
+    },
+    {
+      "id": "04_modre_promenady",
+      "title": "Modré promenády",
+      "chapter": 4,
+      "pages": [
+        25,
+        31
+      ],
+      "category": "Grafy · SCC, BFS a DP",
+      "summary": "Najdi nejkratší procházku mezi těmi, které navštíví nejvíc různých modrých vrcholů.",
+      "changes": [
+        "Iterativní Kosarajův algoritmus nahrazuje rekurzivní Tarjanův rozklad kvůli dlouhým řetězcům.",
+        "BFS v obou směrech a dynamické programování následují jako samostatné pojmenované kroky."
+      ],
+      "samples": 3
+    },
+    {
+      "id": "05_horizon",
+      "title": "Město Horizon",
+      "chapter": 5,
+      "pages": [
+        32,
+        33
+      ],
+      "category": "Grafy · SCC, dostupnost a DP",
+      "summary": "Vyber místo dostupné všem archeologům a společnou trasu s co nejvíce různými místy až do naleziště.",
+      "changes": [
+        "Kapitola obsahuje návrh algoritmu bez Java kódu. Program C++17 je nově doplněná implementace.",
+        "Strana 33 v odhadu času pomíjí počet zdrojů. Tato verze šíří dostupnost z až 64 skupin najednou v jedné bitové masce.",
+        "Iterativní rozklad a úsporná pole sousedů umožňují zpracovat i dlouhé a velké grafy."
+      ],
+      "samples": 3
+    },
+    {
+      "id": "06_molekuly",
+      "title": "Identifikace molekul podle struktury",
+      "chapter": 6,
+      "pages": [
+        34,
+        38
+      ],
+      "category": "Grafy · izomorfismus stromů",
+      "summary": "Nahraď každý cyklus označeným listem a seskup molekuly podle vzniklých stromů.",
+      "changes": [
+        "Java na straně 37 ponechá list2 prázdné (null), pokud zkrácený strom rovnou obsahuje jen dva vrcholy. Tuto situaci dávají dva přímo spojené trojúhelníky.",
+        "Cykly a středy zpracovává iterativně. Podpisy kratších podstromů mají pomocná čísla, takže se celý závorkový zápis sestaví až jednou."
+      ],
+      "samples": 2
+    },
+    {
+      "id": "07_propojene_site",
+      "title": "Propojené sítě",
+      "chapter": 7,
+      "pages": [
+        39,
+        42
+      ],
+      "category": "Grafy · odřezání listů a typy stromů",
+      "summary": "Odděl páteř od lokálních sítí a roztřiď stromy podle tvaru od hlavního serveru.",
+      "changes": [
+        "Každý podstrom dostává číslo z jednoho společného slovníku místo znovu kopírovaných řetězců.",
+        "Časový odhad v návodu uvádí cenu řazení dětí zvlášť. Stupeň uzlu může být velký, což v lineárním odhadu na straně 41 chybí."
+      ],
+      "samples": 2
+    },
+    {
+      "id": "08_castecne_site",
+      "title": "Částečně specifikované sítě",
+      "chapter": 8,
+      "pages": [
+        43,
+        47
+      ],
+      "category": "Grafy · izomorfismus a backtracking",
+      "summary": "Vyzkoušej přečíslování serverů tak, aby všechny požadavky na kabely vyhověly plánu.",
+      "changes": [
+        "Zkouší nejdříve server s nejmenší množinou kandidátů. Po každé volbě zmenší zbývající množiny bitovými průniky.",
+        "Větev odmítne i tehdy, když servery dohromady nemohou dostat různé cíle. Vyhovující zobrazení stále musí zachovat tunely a pevné typy kabelů."
+      ],
+      "samples": 3
+    },
+    {
+      "id": "09_nakladni_vlaky",
+      "title": "Výprava nákladních vlaků",
+      "chapter": 9,
+      "pages": [
+        48,
+        52
+      ],
+      "category": "Řetězce · Levenshteinova vzdálenost a DP",
+      "summary": "Najdi nejmenší a největší počet vlaků, pokud lze každou soupravu upravit na cílovou formaci.",
+      "changes": [
+        "Jeden výpočet editační vzdálenosti pokryje všechny délky pro daný začátek soupravy.",
+        "Pás možných cen používá jen dva řádky tabulky. Přípustná pokračování se ihned promítají do minima a maxima pro délky pokrytých prefixů."
+      ],
+      "samples": 3
+    },
+    {
+      "id": "10_hamming_slovnik",
+      "title": "Hammingova vzdálenost vůči slovníku",
+      "chapter": 10,
+      "pages": [
+        53,
+        56
+      ],
+      "category": "Řetězce · Hammingova vzdálenost a DP",
+      "summary": "Rozděl text na úseky stejné délky jako slova slovníku a vzájemně oddělené krátké výjimky.",
+      "changes": [
+        "Původní odhad na straně 54 popisuje jen závěrečné DP. Předpočet v Javě ještě porovnává slova s pozicemi a ukládá matici cen.",
+        "Převod vynechá duplicitní slova a bere vzdálenost v osmiznakových blocích při samotném výpočtu ceny."
+      ],
+      "samples": 3
+    },
+    {
+      "id": "11_slovni_hra",
+      "title": "Slovní hra",
+      "chapter": 11,
+      "pages": [
+        57,
+        61
+      ],
+      "category": "Řetězce · editační vzdálenost a BFS",
+      "summary": "Pro každou dosažitelnou dvojici slov počítej nejkratší počet tahů a hledej největší z nich.",
+      "changes": [
+        "Pro krátká slova použije bitový výpočet Levenshteinovy vzdálenosti. Husté řádky grafu ukládá po blocích bitů.",
+        "BFS počítá přímo tahy. Text na straně 59 mluví o odečtení jedničky; v Javě je nutné proto, že pomocné pole obsahuje všechna slova cesty včetně počátečního."
+      ],
+      "samples": 3
+    },
+    {
+      "id": "12_obousmerna_slova",
+      "title": "Krátká obousměrná slova",
+      "chapter": 12,
+      "pages": [
+        62,
+        63
+      ],
+      "category": "Automaty · průnik s obráceným automatem",
+      "summary": "Najdi nejkratší slovo, které automat přijímá v obou směrech, při shodě první podle abecedy.",
+      "changes": [
+        "Kapitola obsahuje rozbor bez Java kódu. Program C++17 je nově doplněná implementace.",
+        "Strana 63 přehlíží, že u nedeterministického automatu může více stavů odpovídat témuž prefixu. Celé vrstvy zpětného BFS se zpracují v pořadí podle slov.",
+        "Explicitní průnik může mít až N⁴ hran po jediném znaku. Program je nevytváří a při hledání sdílí práci na stejných skupinách předchůdců."
+      ],
+      "samples": 3
+    },
+    {
+      "id": "13_zarodecna_slova",
+      "title": "Zárodečná slova",
+      "chapter": 13,
+      "pages": [
+        64,
+        69
+      ],
+      "category": "Automaty · nejkratší slovo v průniku",
+      "summary": "Najdi nejkratší společné slovo dvou automatů s nejmenším abecedním pořadím.",
+      "changes": [
+        "Odhad počtu hran na straně 65 opomíjí násobení možností pro stejný znak ve dvou nedeterministických automatech.",
+        "Zpětný BFS generuje jen potřebné dvojice a místo celých řetězců uchovává odkazy pro složení výsledku."
+      ],
+      "samples": 2
+    },
+    {
+      "id": "14_urceni_lcg",
+      "title": "Určení LCG z posloupnosti vygenerovaných čísel",
+      "chapter": 14,
+      "pages": [
+        70,
+        75
+      ],
+      "category": "Čísla · lineární kongruence",
+      "summary": "Z po sobě jdoucích výstupů jednoznačně obnov parametry generátoru s plnou periodou.",
+      "changes": [
+        "Invertovatelnost každého rozdílu pro správný modul plyne z plné periody, takže odhad na straně 72 není potřeba.",
+        "Společný dělitel výrazů ze sousedních rozdílů předem filtruje faktory. Program vynucuje M > max(x), končí po jediném správném řešení a pro mezivýsledky používá 128bitová čísla."
+      ],
+      "samples": 4
+    },
+    {
+      "id": "15_hledani_lcg",
+      "title": "Hledání lineárních kongruentních generátorů",
+      "chapter": 15,
+      "pages": [
+        76,
+        80
+      ],
+      "category": "Čísla · rozklady modulu a plná perioda",
+      "summary": "Spočítej moduly s předepsaným počtem různých prvočinitelů, které umožňují zadaný krok LCG.",
+      "changes": [
+        "Z podmínek plné periody se odvodí filtr prvočísel a podmínka na exponenty, proto není třeba samostatně počítat A a C pro každý modul.",
+        "Pro poslední prvočinitel s exponentem 1 započítá dvěma binárními hledáními celý vyhovující interval. Pro F = 1 stačí síto do odmocniny z Mmax."
+      ],
+      "samples": 2
+    },
+    {
+      "id": "16_lehmer",
+      "title": "Počítání Lehmerových generátorů",
+      "chapter": 16,
+      "pages": [
+        81,
+        85
+      ],
+      "category": "Čísla · prvočíselnost a primitivní kořeny",
+      "summary": "Pro vhodná prvočísla M najdi nejmenší primitivní kořen a urči jejich počet a největší nalezený kořen.",
+      "changes": [
+        "Java na straně 84 vrací nulová počítadla, protože nikdy nespouští generování. C++ doplňuje průchod všemi povolenými součiny M−1.",
+        "Součin různých prvočinitelů používá 64 bitů a modulární násobení 128 bitů. Primitivní kořen lze ověřit zároveň s prvočíselností, zbývající kandidáty prověří deterministický test."
+      ],
+      "samples": 2
+    }
+  ]
+}

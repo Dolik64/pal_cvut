@@ -1,0 +1,80 @@
+[
+  {
+    "id": "06_molekuly",
+    "title": "Identifikace molekul podle struktury",
+    "chapter": 6,
+    "pages": [34, 38],
+    "category": "Grafy · izomorfismus stromů",
+    "summary": "Nahraď každý cyklus označeným listem a seskup molekuly podle vzniklých stromů.",
+    "changes": [
+      "Java na straně 37 ponechá list2 prázdné (null), pokud zkrácený strom rovnou obsahuje jen dva vrcholy. Tuto situaci dávají dva přímo spojené trojúhelníky.",
+      "Cykly a středy zpracovává iterativně. Podpisy kratších podstromů mají pomocná čísla, takže se celý závorkový zápis sestaví až jednou."
+    ],
+    "samples": 2
+  },
+  {
+    "id": "07_propojene_site",
+    "title": "Propojené sítě",
+    "chapter": 7,
+    "pages": [39, 42],
+    "category": "Grafy · odřezání listů a typy stromů",
+    "summary": "Odděl páteř od lokálních sítí a roztřiď stromy podle tvaru od hlavního serveru.",
+    "changes": [
+      "Každý podstrom dostává číslo z jednoho společného slovníku místo znovu kopírovaných řetězců.",
+      "Časový odhad v návodu uvádí cenu řazení dětí zvlášť. Stupeň uzlu může být velký, což v lineárním odhadu na straně 41 chybí."
+    ],
+    "samples": 2
+  },
+  {
+    "id": "08_castecne_site",
+    "title": "Částečně specifikované sítě",
+    "chapter": 8,
+    "pages": [43, 47],
+    "category": "Grafy · izomorfismus a backtracking",
+    "summary": "Vyzkoušej přečíslování serverů tak, aby všechny požadavky na kabely vyhověly plánu.",
+    "changes": [
+      "Zkouší nejdříve server s nejmenší množinou kandidátů. Po každé volbě zmenší zbývající množiny bitovými průniky.",
+      "Větev odmítne i tehdy, když servery dohromady nemohou dostat různé cíle. Vyhovující zobrazení stále musí zachovat tunely a pevné typy kabelů."
+    ],
+    "samples": 3
+  },
+  {
+    "id": "09_nakladni_vlaky",
+    "title": "Výprava nákladních vlaků",
+    "chapter": 9,
+    "pages": [48, 52],
+    "category": "Řetězce · Levenshteinova vzdálenost a DP",
+    "summary": "Najdi nejmenší a největší počet vlaků, pokud lze každou soupravu upravit na cílovou formaci.",
+    "changes": [
+      "Jeden výpočet editační vzdálenosti pokryje všechny délky pro daný začátek soupravy.",
+      "Pás možných cen používá jen dva řádky tabulky. Přípustná pokračování se ihned promítají do minima a maxima pro délky pokrytých prefixů."
+    ],
+    "samples": 3
+  },
+  {
+    "id": "10_hamming_slovnik",
+    "title": "Hammingova vzdálenost vůči slovníku",
+    "chapter": 10,
+    "pages": [53, 56],
+    "category": "Řetězce · Hammingova vzdálenost a DP",
+    "summary": "Rozděl text na úseky stejné délky jako slova slovníku a vzájemně oddělené krátké výjimky.",
+    "changes": [
+      "Původní odhad na straně 54 popisuje jen závěrečné DP. Předpočet v Javě ještě porovnává slova s pozicemi a ukládá matici cen.",
+      "Převod vynechá duplicitní slova a bere vzdálenost v osmiznakových blocích při samotném výpočtu ceny."
+    ],
+    "samples": 3
+  },
+  {
+    "id": "11_slovni_hra",
+    "title": "Slovní hra",
+    "chapter": 11,
+    "pages": [57, 61],
+    "category": "Řetězce · editační vzdálenost a BFS",
+    "summary": "Pro každou dosažitelnou dvojici slov počítej nejkratší počet tahů a hledej největší z nich.",
+    "changes": [
+      "Pro krátká slova použije bitový výpočet Levenshteinovy vzdálenosti. Husté řádky grafu ukládá po blocích bitů.",
+      "BFS počítá přímo tahy. Text na straně 59 mluví o odečtení jedničky; v Javě je nutné proto, že pomocné pole obsahuje všechna slova cesty včetně počátečního."
+    ],
+    "samples": 3
+  }
+]

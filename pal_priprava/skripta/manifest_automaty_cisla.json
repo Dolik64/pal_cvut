@@ -1,0 +1,68 @@
+[
+  {
+    "id": "12_obousmerna_slova",
+    "title": "Krátká obousměrná slova",
+    "chapter": 12,
+    "pages": [62, 63],
+    "category": "Automaty · průnik s obráceným automatem",
+    "summary": "Najdi nejkratší slovo, které automat přijímá v obou směrech, při shodě první podle abecedy.",
+    "changes": [
+      "Kapitola obsahuje rozbor bez Java kódu. Program C++17 je nově doplněná implementace.",
+      "Strana 63 přehlíží, že u nedeterministického automatu může více stavů odpovídat témuž prefixu. Celé vrstvy zpětného BFS se zpracují v pořadí podle slov.",
+      "Explicitní průnik může mít až N⁴ hran po jediném znaku. Program je nevytváří a při hledání sdílí práci na stejných skupinách předchůdců."
+    ],
+    "samples": 3
+  },
+  {
+    "id": "13_zarodecna_slova",
+    "title": "Zárodečná slova",
+    "chapter": 13,
+    "pages": [64, 69],
+    "category": "Automaty · nejkratší slovo v průniku",
+    "summary": "Najdi nejkratší společné slovo dvou automatů s nejmenším abecedním pořadím.",
+    "changes": [
+      "Odhad počtu hran na straně 65 opomíjí násobení možností pro stejný znak ve dvou nedeterministických automatech.",
+      "Zpětný BFS generuje jen potřebné dvojice a místo celých řetězců uchovává odkazy pro složení výsledku."
+    ],
+    "samples": 2
+  },
+  {
+    "id": "14_urceni_lcg",
+    "title": "Určení LCG z posloupnosti vygenerovaných čísel",
+    "chapter": 14,
+    "pages": [70, 75],
+    "category": "Čísla · lineární kongruence",
+    "summary": "Z po sobě jdoucích výstupů jednoznačně obnov parametry generátoru s plnou periodou.",
+    "changes": [
+      "Invertovatelnost každého rozdílu pro správný modul plyne z plné periody, takže odhad na straně 72 není potřeba.",
+      "Společný dělitel výrazů ze sousedních rozdílů předem filtruje faktory. Program vynucuje M > max(x), končí po jediném správném řešení a pro mezivýsledky používá 128bitová čísla."
+    ],
+    "samples": 4
+  },
+  {
+    "id": "15_hledani_lcg",
+    "title": "Hledání lineárních kongruentních generátorů",
+    "chapter": 15,
+    "pages": [76, 80],
+    "category": "Čísla · rozklady modulu a plná perioda",
+    "summary": "Spočítej moduly s předepsaným počtem různých prvočinitelů, které umožňují zadaný krok LCG.",
+    "changes": [
+      "Z podmínek plné periody se odvodí filtr prvočísel a podmínka na exponenty, proto není třeba samostatně počítat A a C pro každý modul.",
+      "Pro poslední prvočinitel s exponentem 1 započítá dvěma binárními hledáními celý vyhovující interval. Pro F = 1 stačí síto do odmocniny z Mmax."
+    ],
+    "samples": 2
+  },
+  {
+    "id": "16_lehmer",
+    "title": "Počítání Lehmerových generátorů",
+    "chapter": 16,
+    "pages": [81, 85],
+    "category": "Čísla · prvočíselnost a primitivní kořeny",
+    "summary": "Pro vhodná prvočísla M najdi nejmenší primitivní kořen a urči jejich počet a největší nalezený kořen.",
+    "changes": [
+      "Java na straně 84 vrací nulová počítadla, protože nikdy nespouští generování. C++ doplňuje průchod všemi povolenými součiny M−1.",
+      "Součin různých prvočinitelů používá 64 bitů a modulární násobení 128 bitů. Primitivní kořen lze ověřit zároveň s prvočíselností, zbývající kandidáty prověří deterministický test."
+    ],
+    "samples": 2
+  }
+]

@@ -8,7 +8,7 @@ Z grafu automatu chceš konkrétní slovo, zjistit nekonečný jazyk nebo maxim�
 
 ## Postup krok za krokem
 
-1. Nejkratší slovo: BFS ze startu, ukládej rodiče a znak. Přechody procházej v pořadí abecedy, první objevená nejkratší cesta je lexikograficky nejmenší mezi nejkratšími.
+1. Nejkratší slovo v **DFA**: BFS ze startu, ukládej rodiče a znak. Přechody procházej v pořadí abecedy, první objevená nejkratší cesta je lexikograficky nejmenší mezi nejkratšími. **U NFA toto řazení uvnitř jednotlivých stavů nestačí**: jeden prefix může mít více větví. Hotové řešení pomocí zpětných vrstev najdeš u [obousměrných slov](../skripta/navody/12_obousmerna_slova.md).
 2. Pro konečnost označ stavy dosažitelné ze startu a stavy, z nichž lze dojít do F (průchod obrácených hran).
 3. Ponech průnik těchto množin. Cyklus v něm znamená nekonečně mnoho slov, pokud každá hrana spotřebuje znak.
 4. Není-li cyklus, na tomto DAG spočítej nejdelší vzdálenost k F a rekonstruuj slovo.

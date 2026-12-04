@@ -273,8 +273,7 @@ def slovni_hra(kontrola, rng):
                 slova[i] = ''.join(znaky)
         kontrola.over('11_slovni_hra', [f'{limit} {pocet}', *slova], str(vypocitej(slova, limit)))
 
-    slova = ['a' * 10 + str(i % 3).replace('0', 'a').replace('1', 'b').replace('2', 'c')
-             for i in range(67)]
+    slova = ['a' * 10 + 'abc'[i % 3] for i in range(67)]
     slova.extend(['z' * 14, 'z' * 15, 'z' * 16])
     kontrola.over('11_slovni_hra', [f'1 {len(slova)}', *slova], str(vypocitej(slova, 1)))
 
