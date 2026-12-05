@@ -1,6 +1,24 @@
 # 07 · DSU, Kruskal, Prim a Borůvka
 
-**Grafy · C++ modul**
+## A. Rozpoznej úlohu
+
+Propojuješ celý neorientovaný graf za minimální součet cen vybraných hran. Hotový program používá Kruskalův algoritmus s DSU.
+
+## B. Připrav seznam hran
+
+Vytvoř `std::vector<Edge> edges;` a každou neorientovanou hranu vlož jednou voláním `edges.push_back({u, v, w});`. Čísluj vrcholy 0 až n−1, cenu načti jako `long long`.
+
+## C. Zkopíruj do main.cpp
+
+<!-- CPP: postupy/mst.cpp -->
+
+## D. Uprav main a výstup
+
+1. Nahraď `int n = 3;` a ukázkové `push_back` načtením `n` a hran. Zavolej `Forest r = kruskal(n, edges);`.
+2. `r.weight` je součet vybraných cen, v ukázce 5. Když pro neprázdný graf `r.components == 1`, máš kostru. Při více komponentách `r.weight` popisuje les. Rozhodni podle zadání, jestli v tom případě vypsat výsledek nebo nemožnost propojení.
+3. Když se mají vypisovat hrany, procházej `r.edges` a čti `edges[i]`. Indexy odkazují do původního seznamu. Pro maximální kostru změň `e[a].w < e[b].w` ve třídění na `e[a].w > e[b].w`.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

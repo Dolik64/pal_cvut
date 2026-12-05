@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def anchor(path):return 'file-'+re.sub(r'[^a-zA-Z0-9]+','-',path)
 def main():
     import markdown
-    docs=['README.md','SKRIPTA.md','SKRIPTA_ZACNI.md','SKRIPTA_OPRAVY.md','SKRIPTA_OVERENI.md','DIAGNOSTIKA.md','ALGORITMY.md','KOMBINACE.md','SABLONY.md','KONTROLA.md','TRENINK.md','MAPA_PREDMETU.md','NOVE_OVERENI.md','KATALOG.md','NAVOD.md','OVERENI.md']
+    docs=['README.md','SKRIPTA.md','SKRIPTA_ZACNI.md','SKRIPTA_OPRAVY.md','SKRIPTA_OVERENI.md','DIAGNOSTIKA.md','ALGORITMY.md','KOMBINACE.md','SABLONY.md','KONTROLA.md','TRENINK.md','MAPA_PREDMETU.md','NOVE_OVERENI.md','POSTUPY_OVERENI.md','KATALOG.md','NAVOD.md','OVERENI.md']
     algorithms=json.loads((ROOT/'algoritmy.json').read_text());tasks=json.loads((ROOT/'manifest.json').read_text())['tasks']
     skripta=json.loads((ROOT/'skripta/manifest.json').read_text())['chapters']
     visual_sections, visual_search, visual_tasks=image_sections(ROOT,tasks,anchor)
@@ -24,17 +24,38 @@ def main():
     by_path={'algoritmy/'+c['id']+'.md':c for c in algorithms}
     for p in files:
         rel=p.relative_to(ROOT).as_posix();raw=p.read_text();chapter=script_by_id.get(p.stem) if rel.startswith('skripta/') else None;title=raw.splitlines()[0].lstrip('# ') if p.suffix=='.md' else rel
+        def inline_cpp(m):
+            path=m[1];source=ROOT/path
+            assert source.is_file() and source.suffix=='.cpp' and source.parent==ROOT/'postupy',path
+            download=posixpath.relpath(path,posixpath.dirname(rel))
+            return '\n[Uložit tento samostatný program]('+download+')\n\n```cpp\n'+source.read_text().rstrip()+'\n```\n'
+        raw=re.sub(r'<!-- CPP: (postupy/[a-zA-Z0-9_]+\.cpp) -->',inline_cpp,raw)
         def rewrite(m):
             label,link=m.groups()
             if '://' in link or link.startswith('#'):return m.group()
             target=posixpath.normpath(posixpath.join(posixpath.dirname(rel),link))
             if target in rendered:return f'[{label}](#{anchor(target)})'
             return f'[{label}]({target})'
-        if p.suffix=='.md':body=markdown.markdown(re.sub(r'\[([^\]]+)\]\(([^)]+)\)',rewrite,raw),extensions=['tables','fenced_code'])
+        if p.suffix=='.md':
+            # C++ lambda [&] (...) vypada jako Markdown odkaz. Kod nikdy neprepisuj.
+            pieces=re.split(r'(```[\s\S]*?```|`[^`\n]+`)',raw)
+            linked=''.join(part if i%2 else re.sub(r'\[([^\]]+)\]\(([^)]+)\)',rewrite,part) for i,part in enumerate(pieces))
+            body=markdown.markdown(linked,extensions=['tables','fenced_code'])
         else:
             language=' class="language-cpp"' if p.suffix in {'.cpp','.hpp'} else ''
             body=f'<h1>{html.escape(rel)}</h1><p class="muted">Zdrojový kód / text přílohy. <a href="{html.escape(rel)}" download>Uložit soubor</a></p><pre><code{language}>{html.escape(raw)}</code></pre>'
         body=color_blocks(body)
+        if rel.startswith('algoritmy/'):
+            if '<h2>Podrobnosti a reference</h2>' in body:
+                body=body.replace('<h2>Podrobnosti a reference</h2>','<details><summary>Podrobnosti, další varianty a podklady</summary>',1)+'</details>'
+            code_count=[0]
+            def code_anchor(m):
+                code_count[0]+=1
+                return '<pre class="syntax-code" id="'+anchor(rel)+'-kod-'+str(code_count[0])+'">'
+            body=re.sub(r'<pre class="syntax-code">',code_anchor,body)
+            if code_count[0]:
+                jump=''.join(f'<a class="btn" href="#{anchor(rel)}-kod-{i}">Kód {i} na této stránce ↓</a>' for i in range(1,code_count[0]+1))
+                body='<p><a href="#file-DIAGNOSTIKA-md">← Výběr postupu pro nové zadání</a></p><nav class="actions" aria-label="Přímý přístup ke kódu">'+jump+'</nav><p class="hint">Každý celý program má vlastní main a malou ukázku. Kopíruj jednu variantu; vstup a výstup uprav podle kroků B a D.</p>'+body
         if chapter:
             cid=chapter['id']
             title=chapter['title']+(' — C++' if p.suffix=='.cpp' else ' — příklady' if '/priklady/' in rel else ' — vysvětlení')
@@ -104,7 +125,7 @@ query.addEventListener('input',render);group.addEventListener('change',render);
 const link=(id,text)=>'<a href="#file-algoritmy-'+id+'-md">'+text+'</a>';
 const choices={
 path:'Všechny kroky stejně drahé → '+link('bfs','BFS')+'. Ceny jen 0/1 nebo nezáporné → '+link('cesty','0–1 BFS / Dijkstra')+'. Záporné ceny na DAG → '+link('dag','topologické DP')+'. Omezení historie → '+link('model','rozšířený stav')+'.',
-network:'Nejlevnější propojení všech uzlů neorientovaného grafu → '+link('mst','kostra')+'. Vzájemná dosažitelnost v orientovaném grafu → '+link('scc','SCC')+'. Samotná dosažitelnost → '+link('bfs','BFS')+'.',
+network:'Nejlevnější propojení všech uzlů neorientovaného grafu → '+link('mst','Kruskal + DSU (minimální kostra)')+'. Vzájemná dosažitelnost v orientovaném grafu → '+link('scc','SCC')+'. Samotná dosažitelnost → '+link('bfs','BFS')+'.',
 word:'Jedno pravidlo → '+link('automaty','DFA/NFA')+'. Více pravidel zároveň → '+link('produkt','produkt')+'. Nejkratší slovo, konečnost či maximum délky → '+link('slova','hledání v automatu')+'.',
 text:'Jeden přesný vzor → '+link('presne','KMP / Boyer–Moore')+'. Slovník → '+link('aho','Aho–Corasick')+'. Chyby → '+link('editace','Hamming / Levenshtein')+'. Výběr bez překryvu → '+link('intervaly','intervaly')+'.',
 shape:'Neobarvený strom → '+link('strom-iso','centra a kanonické typy')+'. Obecný malý graf nebo podgraf → '+link('graf-iso','backtracking s invarianty')+'. Ověř, zda záleží na kořeni, pořadí a barvách.',

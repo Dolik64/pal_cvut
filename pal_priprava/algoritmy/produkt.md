@@ -1,37 +1,26 @@
 # 12 · Produkt automatů a více podmínek najednou
 
-**Automaty · C++ modul**
+## A — Rozhodni variantu
 
-## Kdy tuto kartu otevřít
+- Chci slovo v obou jazycích → použij `product(a, b, '&')`.
+- Chci slovo alespoň v jednom jazyce → použij `product(a, b, '|')`.
+- Chci slovo v A, které B odmítá → použij `product(a, b, '-')`. Pro rozdíl opačným směrem prohoď argumenty.
+- Chci zjistit, zda jsou dva jazyky různé → hledej slovo v A bez B a potom v B bez A. Nalezené slovo je svědek rozdílu. Pro skutečně nejkratší svědectví porovnej výsledky podle délky a při shodě podle indexů znaků.
 
-Slovo musí zároveň splnit dvě pravidla, ležet v průniku jazyků nebo v jednom jazyce a ne ve druhém. Stejná konstrukce funguje pro graf × automat.
+## B — Připrav vstup
 
-## Postup krok za krokem
+Pro oba DFA zvol stejnou seřazenou abecedu, například `"ab"`. Připrav `a.go` a `b.go` jako tabulky `n × sigma` a `m × sigma` s výchozí hodnotou `-1`. Pro přechod z `u` do `v` po znaku `c` vyplň `go[u][c] = v;`. Zadej start a vytvoř pro každý stav příznak `final[u]`, kde 1 označuje přijímající stav.
 
-1. Převeď obě pravidla na DFA se stejnou abecedou; u neúplných DFA doplň past.
-2. Stav je dvojice (u,v), start (sA,sB).
-3. Přechod po c je (deltaA[u][c],deltaB[v][c]).
-4. Průnik: oba stavy přijímají; sjednocení: aspoň jeden; A\B: A přijímá a B ne.
-5. Pro nejkratší svědectví spusť BFS na produktu. Pro neexistenci stačí nedosažitelnost koncového stavu.
+Máš-li NFA, nejprve jej [determinizuj](automaty.md). Chybějící přechody obou DFA doplní program do nepřijímajících pastí. Díky tomu může například v režimu sjednocení první automat už odmítat, zatímco druhý sleduje zbytek slova.
 
-## Malý příklad
+## C — Zkopíruj tento program
 
-„Sudý počet a“ × „obsahuje b“: 2×2=4 stavy. Start (sudý,neobsahuje), přijímající (sudý,obsahuje). Nejkratší slovo je b.
+<!-- CPP: postupy/produkt.cpp -->
 
-## Co přesně upravit pro nové zadání
+## D — Zavolej, uprav a vypiš
 
-`product(a,b,'&')`, režimy `|` a `-`; následuje `shortest_word`. Pro nejkratší cestu v síti se značkami použij dvojici (vrchol sítě, stav pravidla), hrany generuj podle značky. Cena hrany sítě určuje BFS/Dijkstru.
+V `main` dosaď skutečné tabulky, abecedu a režim. `DFA combined = product(a, b, '&');` vytvoří automat s přechody a příznaky. `auto slovo = shortest_word(combined);` vrátí minimum podle délky a při shodě podle abecedy. Pokud `!slovo`, žádné takové slovo neexistuje. Když `slovo->empty()`, je svědkem epsilon. Hodnoty ve výsledku převeď přes `abeceda[c]`. Ukázka „sudý počet a a zároveň obsahuje b“ vypíše `b`.
 
-## Čas a paměť
+V produktu je stav dvojice `(u,v)`: po stejném znaku posuň oba automaty a z jejich příznaků spočítej nový příznak. Program sestavuje všechny dvojice, takže potřebuje `O(n·m·(1+sigma))` času a paměti. Při velkém součinu generuj dvojice až při jejich objevení. U grafu s označenými hranami má dvojice tvar `(vrchol, stav DFA)`; pro jednotkovou cenu použij BFS, pro nezáporné různé ceny Dijkstrův algoritmus.
 
-Dodaná implementace vytvoří celý produkt: O(NA·NB·|Σ|) času i tabulky. Při velkém součinu generuj dosažitelné dvojice za běhu; algoritmus sám nezachrání příliš velký počet stavů.
-
-## Kdy se tento postup pokazí
-
-Doplněk NFA nevzniká prohozením koncových stavů. Nejdřív deterministický ÚPLNÝ automat. Liší-li se abecedy, sjednoť jejich významy, ne jen počty sloupců.
-
-## Podklady a návaznosti
-
-[paska09, s. 4–13](../zdroje/prednasky/paska09.pdf#page=4); [ata2, úlohy 1–2](../zdroje/cviceni/ata2.pdf#page=1); [Lexicographic Word](../karty/lexicographic_word.md).
-
-[Otevřít C++ modul](../sablony/automaty.hpp). Použití a zabalení do jediného souboru: [návod](../SABLONY.md).
+[Lexicographic Word](../karty/lexicographic_word.md) · [Materiály k produktu](../zdroje/prednasky/paska09.pdf#page=4)

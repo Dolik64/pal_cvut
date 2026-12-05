@@ -1,5 +1,33 @@
 # 17 · Hamming, Levenshtein a hledání s chybami
 
+## A · Vyber variantu
+
+Pevná délka okna a povolené jen záměny znaků znamenají Hammingovu vzdálenost. Pro vložení, odstranění a záměnu použij editovací vzdálenost. Pokud hledáš nejlepší shodu podřetězce u každého konce, zapni parametr `substring`.
+
+## B · Připrav vstup
+
+Připrav `std::string pattern, text` a pro hledání hranici `int k`. Zkontroluj, zda se smí zaměňovat znaky a zda zadání chce pozice začátků, konců nebo jen vzdálenost.
+
+## C · Zkopíruj kód
+
+Celý soubor lze rovnou přeložit v C++17. Pro odevzdání nahraď ukázkový `main` načtením skutečného vstupu a výpisem podle zadání.
+
+<!-- CPP: postupy/editace.cpp -->
+
+## D · Zavolej funkci a uprav výstup
+
+`edit_row(pattern, text, false, true).back()` je cena mezi celými řetězci. `edit_row(pattern, text, true, true)[end]` je nejnižší cena mezi vzorem a podřetězcem končícím na hranici `end`. Je-li cena nejvýše `k`, vytiskni tuto hranici podle požadované konvence. Čtvrtý argument `false` vypíná záměny. `hamming_matches(text, pattern, k)` vrací začátky oken od nuly. Pro všechny začátky proměnně dlouhých shod je třeba doplnit algoritmus. Ukázka tiskne postupně globální cenu, konec přesné shody a začátek Hammingovy shody.
+
+Ukázkový program vytiskne
+
+```text
+2
+5
+0
+```
+
+## Podrobnosti a reference
+
 **Řetězce · C++ modul**
 
 ## Kdy tuto kartu otevřít

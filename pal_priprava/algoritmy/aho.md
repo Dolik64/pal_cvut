@@ -1,5 +1,36 @@
 # 16 · Trie a Aho–Corasick pro slovník
 
+## A · Vyber variantu
+
+Použij Aho–Corasick, pokud máš víc neprázdných vzorů a hledáš přesné výskyty v textu. Jeden vzor zvládne i [KMP](presne.md). Ukázka vrací všechny výskyty, včetně překryvů a duplicitních vzorů.
+
+## B · Připrav vstup
+
+Načti text a vzory do `std::string text` a `std::vector<std::string> patterns`. Pro tuto verzi použij jen `a` až `z`. Každému vzoru dej ID jeho indexu ve vektoru.
+
+## C · Zkopíruj kód
+
+Celý soubor lze rovnou přeložit v C++17. Pro odevzdání nahraď ukázkový `main` načtením skutečného vstupu a výpisem podle zadání.
+
+<!-- CPP: postupy/aho.cpp -->
+
+## D · Zavolej funkci a uprav výstup
+
+Vlož každý vzor přes `aho.add(patterns[id], id)`, pak jednou zavolej `aho.build()` a projdi `aho.matches(text)`. Z dvojice `[end, id]` spočítej `start = end + 1 - int(patterns[id].size())`. Ukázka tiskne `start end+1 id`, takže souřadnice popisují interval `[start, end+1)`. Pro výstup seřazený podle začátku nejprve ulož trojice a seřaď je.
+
+Ukázkový program vytiskne
+
+```text
+0 1 0
+1 2 0
+0 3 1
+2 3 0
+1 4 1
+3 4 0
+```
+
+## Podrobnosti a reference
+
 **Řetězce · C++ modul**
 
 ## Kdy tuto kartu otevřít

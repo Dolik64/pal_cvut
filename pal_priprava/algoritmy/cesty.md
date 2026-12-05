@@ -1,6 +1,30 @@
 # 04 · Dijkstra a 0–1 BFS
 
-**Grafy · C++ modul**
+## A. Rozpoznej úlohu
+
+Hledáš nejmenší součet cen podél cesty. Vyber Dijkstru pro nezáporné celočíselné váhy nebo rychlejší 0–1 BFS, když všechny hrany mají cenu 0 nebo 1. Pro stejně drahé kroky stačí [BFS](bfs.md). Pro záporné hrany v DAG použij [topologické DP](dag.md).
+
+## B. Připrav vážený seznam sousedů
+
+Vytvoř `WGraph g(n);`. Pro každou orientovanou hranu `u → v` váhy `w` napiš `g[u].push_back({v, w});`. U neorientované hrany přidej také `g[v].push_back({u, w});`. Váhy načítej do `long long`, vrcholy převeď na 0 až n−1 včetně startu i cíle.
+
+## C. Zkopíruj jednu variantu do main.cpp
+
+### Dijkstra pro nezáporné váhy
+
+<!-- CPP: postupy/cesty_dijkstra.cpp -->
+
+### 0–1 BFS pro ceny 0 nebo 1
+
+<!-- CPP: postupy/cesty_01.cpp -->
+
+## D. Uprav main a výstup
+
+1. Nahraď `WGraph g(4)`, tři ukázkové hrany a hodnoty `start` a `cil` vlastním vstupem.
+2. Zavolej `dijkstra(g, {start})` nebo `zero_one_bfs(g, start)` podle zkopírovaného programu. Pro Dijkstru s více zdroji předej místo `{start}` vektor všech zdrojů. Tato varianta 0–1 BFS bere jeden start.
+3. `r.d[cil]` je cena cesty a `INF` značí nedosažitelnost. `restore_path(r, cil)` vrací vrcholy v pořadí cesty. Dijkstra v ukázce vypíše cenu 2 a cestu `0 2 1`, 0–1 BFS vypíše cenu 0 a stejnou cestu. Pro původní číslování 1 až n vypisuj `u + 1`.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

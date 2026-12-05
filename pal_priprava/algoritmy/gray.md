@@ -1,5 +1,38 @@
 # 21 · Grayův kód a přírůstkové vyhodnocení
 
+## A · Vyber variantu
+
+Použij převod do Grayova kódu, pokud zadání chce Grayovo pořadí nebo při průchodu podmnožin stačí aktualizovat právě jeden prvek. Inverzní převod použij pro pořadí známé masky.
+
+## B · Připrav vstup
+
+`gray(rank)` i `gray_rank(mask)` přijímají `std::uint64_t`. Pro průchod všech masek potřebuješ `0 <= n < 64` a prakticky mnohem menší `n`, protože výčet má `2^n` kroků. Váha prvku s indexem 0 odpovídá nejnižšímu bitu.
+
+## C · Zkopíruj kód
+
+Celý soubor lze rovnou přeložit v C++17. Pro odevzdání nahraď ukázkový `main` načtením skutečného vstupu a výpisem podle zadání.
+
+<!-- CPP: postupy/gray.cpp -->
+
+## D · Zavolej funkci a uprav výstup
+
+`auto mask = gray(rank);` vytvoří masku a `gray_rank(mask)` jí vrátí pořadí od nuly. `old ^ mask` mezi sousedy určí změněný bit. Podle toho, zda je v nové masce jednička, prvek přidej nebo odeber. Ukázka tiskne masku, průběžný součet a obnovené pořadí. Při větších vahách použij typ součtu, který pojme celý rozsah.
+
+Ukázkový program vytiskne
+
+```text
+000 0 0
+001 5 1
+011 15 2
+010 10 3
+110 30 4
+111 35 5
+101 25 6
+100 20 7
+```
+
+## Podrobnosti a reference
+
 **Kombinatorika · C++ modul**
 
 ## Kdy tuto kartu otevřít

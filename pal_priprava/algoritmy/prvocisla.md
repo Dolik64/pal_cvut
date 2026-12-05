@@ -1,5 +1,37 @@
 # 22 · Síto, faktorizace a modulární aritmetika
 
+## A · Vyber variantu
+
+Pro všechna prvočísla do rozumné horní meze použij síto, pro rozklad jednotlivého menšího čísla dělení a pro mocninu modulo `m` binární exponentiaci. Pro velké 64bitové součiny prvočísel může být dělení příliš pomalé.
+
+## B · Připrav vstup
+
+Síto čeká nezápornou mez `int n` a potřebuje paměť úměrnou `n`. Rozklad čeká `u64 n >= 1`. Pro mocninu dej nezáporné `a, e` a kladné `m` v typu `u64`. Kód mezisoučinu používá `__uint128_t` z GCC a Clangu.
+
+## C · Zkopíruj kód
+
+Celý soubor lze rovnou přeložit v C++17. Pro odevzdání nahraď ukázkový `main` načtením skutečného vstupu a výpisem podle zadání.
+
+<!-- CPP: postupy/prvocisla.cpp -->
+
+## D · Zavolej funkci a uprav výstup
+
+`sieve(n)` vrátí prvočísla do `n` včetně. `factor(n)` vrátí dvojice prvočíslo a exponent, pro `n = 1` prázdný vektor. `pow_mod(a, e, m)` vrátí zbytek po dělení `a^e` modulem `m`. Ukázka tiskne čtyři prvočísla do 10, dva řádky rozkladu 72 a výsledek mocniny na posledním řádku.
+
+Ukázkový program vytiskne
+
+```text
+2
+3
+5
+7
+2 3
+3 2
+8
+```
+
+## Podrobnosti a reference
+
 **Čísla · C++ modul**
 
 ## Kdy tuto kartu otevřít

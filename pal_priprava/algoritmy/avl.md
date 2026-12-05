@@ -1,6 +1,22 @@
 # 27 · BST, AVL a váhové vyvažování
 
-**Datové struktury · Postup / pseudokód**
+## A — Vyber správnou variantu
+
+Zadání výslovně chce AVL strom a operace vložit/hledat. Připravená verze ignoruje duplicity a neimplementuje mazání. Potřebuješ-li pouze množinu bez předepsaného tvaru, použij jednodušší STL `set`.
+
+## B — Připrav data
+
+Vytvoř `AVL strom`. Klíče jsou `int`; načti je v pořadí operací zadání. Výška prázdného stromu je 0, samotného listu 1.
+
+## C — Zkopíruj celý program
+
+<!-- CPP: postupy/avl.cpp -->
+
+## D — Zavolej funkci a uprav výstup
+
+Pro každý klíč volej `strom.vloz(x)`, dotaz je `strom.obsahuje(x)`, výška `strom.vyskaStromu()`. Ukázka vypíše `1 0 2`. Rotace jsou uvnitř, nemusíš je volat ručně. Pokud zadání předepisuje jiné chování duplicit nebo mazání, tento program není hotové řešení těch operací.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

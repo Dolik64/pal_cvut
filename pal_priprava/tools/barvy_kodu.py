@@ -8,7 +8,7 @@ from pygments.token import Comment, Keyword, Name, Number, String, Text, Operato
 
 CSS = '''
 /* Barvy inspirovane tmavym motivem editoru; zdrojovy text zustava stejny. */
-pre.syntax-code{background:#1e1e1e;color:#d4d4d4;tab-size:4}
+pre.syntax-code{background:#1e1e1e;color:#d4d4d4;tab-size:4;scroll-margin-top:100px}
 .syntax-code .syn-comment{color:#8eaf78}
 .syntax-code .syn-keyword{color:#569cd6}
 .syntax-code .syn-control,.syntax-code .syn-preproc{color:#c586c0}

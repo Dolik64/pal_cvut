@@ -1,6 +1,24 @@
 # 09 · Izomorfismus stromů, centra a certifikát
 
-**Stromy a izomorfismus · C++ modul**
+## A. Rozpoznej úlohu
+
+Porovnáváš úplný tvar dvou jednoduchých neorientovaných stromů, jejichž vrcholy nemají barvy a kořen není předepsán.
+
+## B. Připrav dva seznamy sousedů
+
+Vytvoř `Graph a(na), b(nb);`. V každém stromu čísluj vrcholy od nuly. Pro každou hranu jednou použij `pridej(a, u, v);` nebo `pridej(b, u, v);`. Funkce přidá oba směry.
+
+## C. Zkopíruj do main.cpp
+
+<!-- CPP: postupy/strom_iso.cpp -->
+
+## D. Uprav main a výstup
+
+1. Nahraď `Graph a(4), b(4);` skutečnými velikostmi, ukázková volání `pridej` načtením hran obou stromů a `ANO` či `NE` požadovaným formátem.
+2. `tree_isomorphic(a, b)` vrací logickou hodnotu. Ukázka vrací pravdu, obě struktury jsou čtyřvrcholové cesty.
+3. Pro dva platné stromy s předepsanými kořeny zkontroluj shodnou velikost a obě volání `rooted_type(a, koren_a, dict)` a `rooted_type(b, koren_b, dict)` porovnej se společným `std::map<std::vector<int>, int> dict;`. Při zadaném pořadí dětí potřebuješ seznam dětí v pořadí daném vstupem a vynecháš řazení `children`.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

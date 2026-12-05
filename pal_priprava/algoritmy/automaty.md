@@ -1,37 +1,27 @@
 # 11 · DFA, NFA, epsilon a determinizace
 
-**Automaty · C++ modul**
+## A — Rozhodni variantu
 
-## Kdy tuto kartu otevřít
+- **DFA** má pro každý stav a znak nejvýše jeden možný cíl. Pro pouhé rozhodnutí o přijetí použij `accepts(d, word)`.
+- **NFA** má pro jeden znak libovolný počet cílů. Může mít také epsilon hrany, které nespotřebují znak. Pro přijetí jednoho slova použij přímo `accepts(a, word)`. Funkce po každém znaku udržuje všechny aktivní stavy a přidá i stavy dosažitelné epsilon hranami.
+- **Podmnožinová konstrukce** se hodí, když potřebuješ úplný DFA, například pro doplněk. Použij `DFA d = determinize(a);` a počítej s až `2^n` dosažitelnými množinami.
 
-Zpracováváš řetězec s konečnou pamětí: poslední znaky, zbytek po dělení, počet výskytů do omezení. NFA může mít několik aktivních stavů současně.
+## B — Připrav vstup
 
-## Postup krok za krokem
+Slovo předávej jako `vector<int>`, kde každé číslo označuje sloupec abecedy. Pro abecedu `ab` má slovo `ab` kód `{0, 1}`. Slovo se znakem mimo tuto abecedu odmítni před voláním funkce. Pro epsilon použij prázdný vektor.
 
-1. Stanov význam stavu, abecedu, start a přijímající stavy. Kódování znaků musí být jednotné.
-2. DFA: každý znak přejde právě do jednoho stavu. Chybějící přechod znamená odmítnutí nebo přechod do nepřijímající pasti.
-3. NFA: udržuj množinu aktivních stavů. Začni epsilon-uzávěrem startu.
-4. Po znaku sjednoť cíle odpovídajících přechodů ze všech aktivních stavů a znovu spočítej epsilon-uzávěr.
-5. Determinizace dělá z každé takové množiny jeden DFA stav; generuj jen množiny dosažitelné ze startu.
+- DFA inicializuj jako `DFA d{s, vector<vector<int>>(n, vector<int>(sigma, -1)), vector<char>(n)};`. Pro hranu z `u` po znaku `c` do `v` vyplň `d.go[u][c] = v;`. Hodnota `-1` značí chybějící přechod.
+- Jak ukazuje blok `main`, u NFA vytvoř `a.go` s `n` řádky a `sigma` prázdnými vektory cílů na řádek, `a.eps` s `n` prázdnými vektory a `a.final` s `n` nulami. Zapiš `a.start = s;`, pro označenou hranu `a.go[u][c].push_back(v);`, pro epsilon hranu `a.eps[u].push_back(v);`.
+- U obou nastav položku `final[u]` na 1 pro každý přijímající stav. Kódy znaků jsou od 0 do `sigma-1`, stavy od 0 do `n-1`.
 
-## Malý příklad
+## C — Zkopíruj tento program
 
-Start má epsilon hranu do koncového stavu: přijímá i prázdné slovo. NFA se dvěma různými cestami označenými „ab“ přijímá jedno slovo „ab“, nikoli dvě.
+<!-- CPP: postupy/automaty.cpp -->
 
-## Co přesně upravit pro nové zadání
+## D — Zavolej, uprav a vypiš
 
-`NFA.go[u][c]`, `eps[u]`, `final[u]`; `accepts(a,word)`. Pro hledání podřetězců přidávej před každým znakem nový start (nebo použij startovní smyčku), pro rozpoznání celého vstupu to nedělej. U pevné malé množiny stavů lze množinu reprezentovat bitsetem.
+Nahraď vstupní data v `main` vlastním načítáním. Zavolej `bool ok = accepts(a, word);` a vypiš odpověď přesně podle zadání. Ukázkový NFA přijímá `ab`, ale odmítá epsilon. Obě volání pro `ab` vrátí 1, kontrola epsilon vrátí 0.
 
-## Čas a paměť
+Je-li potřeba doplněk NFA, zavolej `DFA d = determinize(a);` a poté `for (char &f : d.final) f = !f;`. Determinizace vytvoří při dosažení prázdné množiny stav pasti s vlastními smyčkami. U neúplného DFA doplň past před převrácením příznaků, například funkcí `complete` na [kartě produktu](produkt.md).
 
-Simulace délky L: O(L·(N+E)), pokud v kroku procházíš všechny relevantní hrany. Determinizace až 2^N stavů; předem nemáš zaručený malý výsledek.
-
-## Kdy se tento postup pokazí
-
-Epsilon-uzávěr musí zahrnovat i původní stavy a nesmí se zacyklit. Při odstranění epsilon přechodů přenes i přijímající stavy: stav přijímá, pokud jeho uzávěr protíná F. Ne každý jazyk je regulární: neomezené shodné počty 0,1,2 do pevného DFA obecně nepatří.
-
-## Podklady a návaznosti
-
-[automata101, s. 5–29](../zdroje/prednasky/automata101.pdf#page=5); [paska08b, s. 4–21, 39–41](../zdroje/prednasky/paska08b.pdf#page=4); [ata1, úlohy 8–9](../zdroje/cviceni/ata1.pdf#page=1).
-
-[Otevřít C++ modul](../sablony/automaty.hpp). Použití a zabalení do jediného souboru: [návod](../SABLONY.md).
+[Základy automatů](../zdroje/prednasky/automata101.pdf#page=5) · [Nejkratší slovo a konečnost](slova.md)

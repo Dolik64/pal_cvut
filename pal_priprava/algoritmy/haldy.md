@@ -1,6 +1,22 @@
 # 26 · Binární, d-ární, binomiální a Fibonacciho halda
 
-**Datové struktury · Postup / pseudokód**
+## A — Vyber správnou variantu
+
+Potřebuješ opakovaně vybrat prvek s nejnižší cenou; při zlepšení ceny smíš ponechat starý záznam ve frontě. Připravená je min-fronta STL s ignorováním starých nabídek, nikoli vlastní Fibonacciho či binomiální halda.
+
+## B — Připrav data
+
+Připrav počet prvků a jejich ID 0 až n−1. Vytvoř `nejlepsi(n,LLONG_MAX)` a `MinFronta fronta`. Dvojice má pořadí **cena, ID**.
+
+## C — Zkopíruj celý program
+
+<!-- CPP: postupy/haldy.cpp -->
+
+## D — Zavolej funkci a uprav výstup
+
+Pro zlepšení zavolej `nabidni(id,cena)`. V cyklu nejprve vezmi `top()`, potom `pop()` a zkontroluj starý záznam. Teprve za kontrolou zpracuj prvek. Main vypíše `0 2` a `1 4`. Shodné ceny řadí podle ID. Pokud chceš povolit opakovanou práci při stejné ceně, současný filtr ji záměrně zahazuje a musíš změnit význam stavu.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

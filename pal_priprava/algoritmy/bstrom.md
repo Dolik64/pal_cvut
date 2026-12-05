@@ -1,6 +1,22 @@
 # 29 · B-strom, B+ a 2–3–4 strom
 
-**Datové struktury · Postup / pseudokód**
+## A — Vyber správnou variantu
+
+Zadání chce B-strom s vložením a hledáním. Připravené je rozdělování plných uzlů před sestupem. Není to B+ strom ani mazání z B-stromu. Pokud zadání předepisuje dělení až po přeplnění, může vzniknout jiný tvar.
+
+## B — Připrav data
+
+Vytvoř `BStrom strom(t)`, kde t≥2 je **minimální stupeň**: kromě kořene má uzel t−1 až 2t−1 klíčů. Pro 2–3–4 strom použij t=2. Nezaměň t za maximální počet dětí.
+
+## C — Zkopíruj celý program
+
+<!-- CPP: postupy/bstrom.cpp -->
+
+## D — Zavolej funkci a uprav výstup
+
+`strom.vloz(x)` ignoruje duplicity, `strom.obsahuje(x)` vrací bool. Ukázka vypíše `1 0`. Pro pevné t jsou operace O(log n), pro proměnné t započti posuny až O(t) klíčů v každém uzlu. Jinou konvenci řádu stromu nejprve převeď na t; není-li možné splnit požadovaný počet klíčů, toto dělení nepoužívej.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

@@ -1,6 +1,22 @@
 # 25 · Binární hledání, řazené pole a slovník
 
-**Datové struktury · Postup / pseudokód**
+## A — Vyber správnou variantu
+
+Členství a počet hodnot v intervalu ve statickém poli. Pokud za běhu vkládáš nebo mažeš, použij místo tohoto pole `set`/`multiset`; vkládání doprostřed vectoru není logaritmické.
+
+## B — Připrav data
+
+Načti čísla do `vector<int> hodnoty`. Zavolej `priprav(hodnoty)` právě jednou před dotazy. Pole potom neměň.
+
+## C — Zkopíruj celý program
+
+<!-- CPP: postupy/hledani.cpp -->
+
+## D — Zavolej funkci a uprav výstup
+
+`pocetVIntervalu(hodnoty,L,R)` vrátí počet položek včetně duplicit a obou krajů. `obsahuje(hodnoty,x)` vrátí true/false. Změň jen vstupní hodnoty a dotazy v main. Výstup ukázky je `3` a na dalším řádku `0`.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

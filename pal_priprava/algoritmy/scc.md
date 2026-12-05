@@ -1,6 +1,24 @@
 # 06 · Silné komponenty a kondenzace
 
-**Grafy · C++ modul**
+## A. Rozpoznej úlohu
+
+V orientovaném grafu hledáš skupiny vrcholů dosažitelných navzájem. Případně potřebuješ nahradit každou silnou komponentu jedním vrcholem a zpracovat vzniklý DAG.
+
+## B. Připrav seznam sousedů
+
+Použij `Graph g(n);` a `g[u].push_back(v);` jednou za každou orientovanou hranu `u → v`. Čísluj 0 až n−1. Otočený graf si funkce vytvoří sama.
+
+## C. Zkopíruj do main.cpp
+
+<!-- CPP: postupy/scc.cpp -->
+
+## D. Uprav main a výstup
+
+1. Nahraď `Graph g(4)` a pět `push_back` svou velikostí a hranami. Zavolej `SCC c = scc(g);`.
+2. `c.count` je počet komponent. Test `c.id[u] == c.id[v]` rozhodne, zda jsou dva vrcholy ve stejné komponentě. Pro velikosti vytvoř `std::vector<int> size(c.count);` a proveď `for (int id : c.id) ++size[id];`.
+3. `c.dag[i]` jsou různé cílové komponenty dosažitelné přímo z komponenty `i`. Ukázka vypíše 2 komponenty, přiřazení `0 0 1 1` a hranu `0 -> 1`. Čísla komponent se mohou při změně pořadí hran změnit.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

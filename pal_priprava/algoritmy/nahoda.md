@@ -1,5 +1,31 @@
 # 24 · Cykly, náhodný výběr, Miller–Rabin a rho
 
+## A · Vyber variantu
+
+Spusť Floydův algoritmus, když je další stav jednoznačně určen a chceš délku předperiody a periody trajektorie od konkrétního seedu. Fisher–Yates, Miller–Rabin a Pollardovo rho jsou jen v referenci níže.
+
+## B · Připrav vstup
+
+Připrav počáteční stav `u64 seed` a funkci nebo lambdu `next`, která bere a vrací jeden `u64`. Je-li stav složený z více hodnot, musí jejich uložení do čísla zachovat rozdíly mezi všemi stavy. Trajektorie musí vstoupit do cyklu.
+
+## C · Zkopíruj kód
+
+Celý soubor lze rovnou přeložit v C++17. Pro odevzdání nahraď ukázkový `main` načtením skutečného vstupu a výpisem podle zadání.
+
+<!-- CPP: postupy/nahoda.cpp -->
+
+## D · Zavolej funkci a uprav výstup
+
+`auto [prefix, period] = cycle(seed, next);` vrací počet kroků do prvního stavu cyklu a počet kroků k oběhnutí cyklu. Pro samotnou periodu vytiskni `period`. Ukázková trajektorie je `0 → 1 → 2 → 3 → 2`.
+
+Ukázkový program vytiskne
+
+```text
+2 2
+```
+
+## Podrobnosti a reference
+
 **Čísla · C++ modul**
 
 ## Kdy tuto kartu otevřít

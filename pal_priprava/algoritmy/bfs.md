@@ -1,6 +1,24 @@
 # 02 · BFS, více zdrojů a dosažitelnost
 
-**Grafy · C++ modul**
+## A. Rozpoznej úlohu
+
+Všechny kroky stojí stejně a hledáš minimální počet hran, nejbližší z několika zdrojů nebo všechny dosažitelné vrcholy.
+
+## B. Připrav seznam sousedů
+
+V `main` vytvoř `Graph g(n);`. Pro hranu `u → v` napiš `g[u].push_back(v);`, u neorientované přidej také `g[v].push_back(u);`. Vrcholy jsou 0 až n−1. U vstupu 1 až n po načtení udělej `--u; --v;`.
+
+## C. Zkopíruj do main.cpp
+
+<!-- CPP: postupy/bfs.cpp -->
+
+## D. Uprav main a výstup
+
+1. Nahraď `Graph g(5)` a ukázkový cyklus načtením velikosti a hran. Změň `sources{0, 3}` na načtené zdroje, pro jeden zdroj použij `sources{s}`.
+2. Zavolej `Paths r = bfs(g, sources);`. `r.d[cil]` je počet hran, `INF` značí nedosažitelnost. Pokud potřebuješ jen dosažitelnost, u každého vrcholu zkontroluj `r.d[u] != INF`.
+3. `restore_path(r, cil)` vrací vrcholy od jednoho nejbližšího zdroje k cíli. Ukázka vypíše vzdálenost 1 a cestu `3 2`. Při výstupu 1 až n vypisuj `u + 1`.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

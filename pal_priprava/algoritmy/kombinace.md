@@ -1,5 +1,36 @@
 # 19 · Podmnožiny, permutace a prohledávání
 
+## A · Vyber variantu
+
+Pro výběry bez pořadí vyjmenuj všechny `k`-podmnožiny indexů. Pro všechna pořadí celého seznamu vyjmenuj jeho permutace. Pro hledání jediného objektu podle pořadí použij [rank a unrank](rank.md).
+
+## B · Připrav vstup
+
+Pro podmnožiny načti počet prvků `n` a velikost výběru `k`, kde `0 <= k <= n`. Pro permutace předej `std::vector<int> values`. Jestliže stejně hodnotné prvky zadání rozlišuje, permutuj jejich různé indexy a hodnoty z nich teprve přečti.
+
+## C · Zkopíruj kód
+
+Celý soubor lze rovnou přeložit v C++17. Pro odevzdání nahraď ukázkový `main` načtením skutečného vstupu a výpisem podle zadání.
+
+<!-- CPP: postupy/kombinace.cpp -->
+
+## D · Zavolej funkci a uprav výstup
+
+`for_subsets(n, k, visit)` postupně předává `visit` rostoucí seznamy indexů. `for_permutations(values, visit)` předává různé permutace hodnot v lexikografickém pořadí. V těle `visit` kandidáta vypiš nebo vyhodnoť. Pro všechny velikosti zavolej `for_subsets` pro každé `k` od 0 do `n`, pokud pořadí po velikostech vyhovuje zadání. Ukázka tiskne nejprve tři podmnožiny a potom tři permutace.
+
+Ukázkový program vytiskne
+
+```text
+0 1
+0 2
+1 2
+1 1 2
+1 2 1
+2 1 1
+```
+
+## Podrobnosti a reference
+
 **Kombinatorika · Postup / pseudokód**
 
 ## Kdy tuto kartu otevřít

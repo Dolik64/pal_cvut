@@ -1,6 +1,22 @@
 # 28 · Červenočerný strom a splay
 
-**Datové struktury · Postup / pseudokód**
+## A — Vyber správnou variantu
+
+Připravená varianta je **splay**, ne red-black strom: po přístupu přesune nalezený nebo poslední navštívený uzel do kořene. Pokud zadání vyžaduje barvy a přesné RB rotace, tuto variantu nepoužij.
+
+## B — Připrav data
+
+Vytvoř `Splay strom`. Klíče jsou `int`, duplicita zůstává jediným prvkem. Pořadí operací ovlivňuje tvar; nesmíš je přeházet.
+
+## C — Zkopíruj celý program
+
+<!-- CPP: postupy/rb_splay.cpp -->
+
+## D — Zavolej funkci a uprav výstup
+
+`strom.vloz(x)` vloží a přenese klíč do kořene. `strom.obsahuje(x)` vrací bool a také mění tvar stromu. `strom.klicKorene()` je optional, prázdný strom vrátí nullopt. Ukázka vypíše `1 1`. Mazání není implementováno. Jedna operace může být lineární, logaritmická cena je amortizovaná přes posloupnost.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

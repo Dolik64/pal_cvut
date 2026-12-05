@@ -1,5 +1,32 @@
 # 18 · Bitové automaty a Shift-And
 
+## A · Vyber variantu
+
+Vyber tuto implementaci Shift-And pro přesné hledání jednoho vzoru dlouhého 1 až 64 bajtů. Pro delší vzor použij [KMP](presne.md). Rozšíření o Hammingovu vzdálenost je popsáno v referenci níže.
+
+## B · Připrav vstup
+
+Připrav `std::string text, pattern`; funkce používá všech 256 možných hodnot bajtu. Vzor délky 0 nebo nad 64 odmítne.
+
+## C · Zkopíruj kód
+
+Celý soubor lze rovnou přeložit v C++17. Pro odevzdání nahraď ukázkový `main` načtením skutečného vstupu a výpisem podle zadání.
+
+<!-- CPP: postupy/bity.cpp -->
+
+## D · Zavolej funkci a uprav výstup
+
+`auto starts = shift_and(text, pattern);` vrátí vzestupně začátky od nuly a zahrne překryvy. Pro výpis od jedné přičti 1, pro počet použij `starts.size()`. Ukázka hledá `aba` v `ababa`.
+
+Ukázkový program vytiskne
+
+```text
+0
+2
+```
+
+## Podrobnosti a reference
+
 **Řetězce · Postup / pseudokód**
 
 ## Kdy tuto kartu otevřít

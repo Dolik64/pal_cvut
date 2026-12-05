@@ -1,6 +1,22 @@
 # 30 · Skip list a pořadové statistiky
 
-**Datové struktury · Postup / pseudokód**
+## A — Vyber správnou variantu
+
+Zadání žádá skip list pro vložení a členství. Připravené jsou náhodné výšky s pravděpodobností 1/2 a maximálně 32 úrovněmi. Pořadové statistiky, mazání a předepsané konkrétní výšky nejsou implementované.
+
+## B — Připrav data
+
+Vytvoř `SkipList seznam`. Klíče jsou `int`, duplicity ignorujeme. Pevné semínko v kódu slouží k opakovatelnosti; pokud zadání zadává výšky, nahraď jejich losování přesně těmito hodnotami.
+
+## C — Zkopíruj celý program
+
+<!-- CPP: postupy/skip.cpp -->
+
+## D — Zavolej funkci a uprav výstup
+
+Používej `seznam.vloz(x)` a `seznam.obsahuje(x)`. Ukázka vypíše `1 0`. Pro běžné velikosti výrazně pod 2³² má hledání očekávanou logaritmickou cenu, nejhůře může projít všechny prvky. Tato jednoduchá varianta rezervuje 32 odkazů na každý uzel; paměť si předem spočítej.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

@@ -1,6 +1,22 @@
 # 31 · Binární trie a Patricia
 
-**Datové struktury · Postup / pseudokód**
+## A — Vyber správnou variantu
+
+Připravená je **nezkomprimovaná bitová trie** pro 32bitová nezáporná čísla. Pro členství po bitech je přímo použitelná. Pokud zadání vyžaduje komprimované hrany a přesný tvar Patricie, tento kód daný požadavek nesplňuje.
+
+## B — Připrav data
+
+Vytvoř `BitovaTrie trie` a načítej `uint32_t` v rozsahu 0 až 2³²−1. Nejvyšší bit se zpracovává první. Každý klíč má přesně 32 bitů včetně počátečních nul.
+
+## C — Zkopíruj celý program
+
+<!-- CPP: postupy/patricia.cpp -->
+
+## D — Zavolej funkci a uprav výstup
+
+`trie.vloz(x)` přidá klíč, `trie.obsahuje(x)` vrací bool. Ukázka vypíše `1 0`. Duplicity nemění výsledek, mazání zde není. Operace mají 32 kroků, nejvýše vznikne 32 nových uzlů na jeden různý klíč. U velkého počtu klíčů může být vhodnější komprimovaná Patricia nebo hashovací množina.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

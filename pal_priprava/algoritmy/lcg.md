@@ -1,5 +1,32 @@
 # 23 · LCG, Lehmer, perioda a primitivní kořen
 
+## A · Vyber variantu
+
+Pro otázku, zda smíšený LCG má plnou periodu `m`, použij Hullovu–Dobellovu podmínku. Pro skutečnou periodu Lehmerova generátoru s prvočíselným modulem a nenulovým počátečním stavem použij multiplikativní řád.
+
+## B · Připrav vstup
+
+Pro první variantu načti nezáporné `a, c` a kladné `m` v typu `u64`. Pro druhou ověř podmínky zadání: `p` je prvočíslo, `0 < a < p` a počáteční stav je nenulový modulo `p`. Při nulovém počátečním stavu zůstane násobicí LCG v nule a perioda je 1.
+
+## C · Zkopíruj kód
+
+Celý soubor lze rovnou přeložit v C++17. Pro odevzdání nahraď ukázkový `main` načtením skutečného vstupu a výpisem podle zadání.
+
+<!-- CPP: postupy/lcg.cpp -->
+
+## D · Zavolej funkci a uprav výstup
+
+`full_period_lcg(a, c, m)` vrací `true` právě pro plnou periodu, samotnou kratší periodu nepočítá. `prime_order(a, p)` vrací délku periody nenulového Lehmerova generátoru. Při požadavku na primitivní kořen porovnej výsledek s `p - 1`. Ukázka tiskne `1` pro plnou periodu prvního generátoru a `4` pro periodu Lehmerova generátoru.
+
+Ukázkový program vytiskne
+
+```text
+1
+4
+```
+
+## Podrobnosti a reference
+
 **Čísla · C++ modul**
 
 ## Kdy tuto kartu otevřít

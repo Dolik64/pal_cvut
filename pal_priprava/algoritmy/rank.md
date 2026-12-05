@@ -1,5 +1,33 @@
 # 20 · Rank a unrank bez vypisování předchůdců
 
+## A · Vyber variantu
+
+Potřebuješ zjistit pořadí daného objektu nebo objekt podle jeho pořadí v lexikografickém výčtu. Vyber dvojici funkcí podle toho, zda jde o permutaci nebo rostoucí seznam pevné velikosti.
+
+## B · Připrav vstup
+
+Permutaci převeď na různá čísla `0..n-1` a použij `n <= 20`. Podmnožinu zapiš vzestupně jako indexy `0..n-1` a použij `n <= 60`. Pořadí zadané od jedné nejprve sniž o 1.
+
+## C · Zkopíruj kód
+
+Celý soubor lze rovnou přeložit v C++17. Pro odevzdání nahraď ukázkový `main` načtením skutečného vstupu a výpisem podle zadání.
+
+<!-- CPP: postupy/rank.cpp -->
+
+## D · Zavolej funkci a uprav výstup
+
+`perm_rank(p)` a `subset_rank(n, s)` vracejí pořadí od nuly. `perm_unrank(n, r)` a `subset_unrank(n, k, r)` vracejí původní seznam v konvenci od nuly. Pokud výpis očekává pořadí od jedné, k výsledku rank přičti 1. Ukázka vytiskne dvě pořadí a na dalších řádcích obnovenou permutaci a podmnožinu.
+
+Ukázkový program vytiskne
+
+```text
+2 4
+1 0 2
+1 3
+```
+
+## Podrobnosti a reference
+
 **Kombinatorika · C++ modul**
 
 ## Kdy tuto kartu otevřít

@@ -2,6 +2,26 @@
 
 Cílem je vybrat **model + algoritmus + datovou strukturu**, ne poznat název staré úlohy. Příběh o letištích může být BFS, kostra, SCC i izomorfismus. Rozhoduje požadovaný výsledek a povolené operace.
 
+## Jak se od rozhodnutí dostaneš ke kódu
+
+Každý odkaz v tabulce níže vede na kartu s **vlastním kopírovatelným programem přímo na stránce**. Nemusíš hledat funkce ve společné hlavičce.
+
+1. **A — Vyber variantu.** Ověř podmínky zadání. Například DFA a NFA mají jiné vstupní struktury.
+2. **B — Připrav data.** Karta přesně ukáže, co vytvořit a jak přidat hranu, znak nebo hodnotu.
+3. **C — Zkopíruj jeden celý program** do `main.cpp`. Obsahuje potřebné funkce i malý `main`; nepotřebuje další naše soubory.
+4. **D — Změň ukázková data a výstup.** Nejdřív spusť dodanou ukázku, potom nahraď pouze vyznačené načítání a zavolej uvedenou funkci.
+
+Programy jsou samostatné ukázky konkrétních variant, ne automatické řešiče libovolného zadání. Popis varianty říká i to, které operace připravené nejsou. **Nekopíruj dva celé programy do jednoho souboru** — měl bys dvakrát `main` a často i stejné datové typy.
+
+### Jakou reprezentaci grafu vytvořit
+
+- **BFS / DFS / SCC:** seznam sousedů; karta má přesný zápis vložení hrany.
+- **Dijkstra / 0–1 BFS:** seznam sousedů s cenou každé hrany.
+- **Kruskal:** seznam hran `(odkud, kam, cena)`; sousednost pro něj vytvářet nemusíš.
+- **Malý izomorfismus:** matice sousednosti, protože se často ptáme, zda konkrétní dvojice má hranu.
+
+Matice není univerzální první krok: N² položek může zabrat příliš paměti. Kód na každé kartě už používá odpovídající reprezentaci.
+
 ## Prvních deset minut
 
 1. **0–2 min: přepiš výstup.** Máš vypsat ano/ne, počet, cenu, délku, konkrétní cestu/slovo, nebo všechny výsledky? Co přesně znamenají shody a „nejmenší“?
@@ -17,8 +37,8 @@ Deset minut je organizační pomůcka, ne povinný časový limit. Jestli ješt�
 | Co skutečně potřebuji | Co musí platit | Otevři | Co nezaměnit |
 |---|---|---|---|
 | Nejmenší počet kroků | Stejná cena každého přechodu | [BFS](algoritmy/bfs.md) | Různé kilometry nejsou jeden krok |
-| Nejmenší součet cen | Ceny ≥0 | [Dijkstra / 0–1 BFS](algoritmy/cesty.md) | Nuly dovoleny, záporné ne |
-| Nejlevněji propojit všechny uzly | Neorientovaný graf, součet cen vybraných hran | [Kostra](algoritmy/mst.md) | Trasa ≠ síť |
+| Nejlevnější cesta mezi místy | Ceny ≥0 | [Dijkstra / 0–1 BFS](algoritmy/cesty.md) | Nuly dovoleny, záporné ne |
+| Nejlevněji propojit všechny uzly | Neorientovaný graf, součet cen vybraných hran | [Kruskal + DSU — minimální kostra](algoritmy/mst.md) | Trasa ≠ síť |
 | Vzájemně dosažitelné skupiny | Orientovaný graf | [SCC](algoritmy/scc.md) | Jedno BFS nestačí |
 | Maximum/počet po závislostech | Acyklický graf | [DAG DP](algoritmy/dag.md) | Nejdelší cesta v obecném grafu je jiný problém |
 | Projít všechny hrany právě jednou | Stupně a souvislost Eulerova tahu | [Euler](algoritmy/euler.md) | Všechny vrcholy právě jednou = Hamilton |
@@ -35,6 +55,22 @@ Deset minut je organizační pomůcka, ne povinný časový limit. Jestli ješt�
 | LCG s maximální periodou | Lineární rekurence modulo m | [LCG](algoritmy/lcg.md) | Lehmer a smíšený LCG mají jiné podmínky |
 | Nejbližší bod | Geometrická dolní mez vzdálenosti | [k-d strom](algoritmy/kd.md) | Nejhorší čas nemusí být logaritmický |
 | Opakovaně minimum / dynamický slovník | Jaké operace jsou potřeba? | [Haldy](algoritmy/haldy.md), [hledání](algoritmy/hledani.md) | Datová struktura sama neurčí algoritmus |
+
+## Chci nejlevněji propojit celou síť → Kruskal + DSU
+
+**Poznávací věta:** „Vyber kabely/silnice tak, aby se všechna místa propojila a součet cen vybraných spojení byl nejmenší.“ Spojení jsou obousměrná. Pokud hledáš kostru, výsledná síť nemá cyklus. U nezáporných cen lze nejlevnější propojení vždy zvolit jako kostru.
+
+1. Zapiš každé povolené spojení jako hranu `(odkud, kam, cena)`.
+2. Seřaď hrany od nejlevnější. Každé místo zatím tvoří vlastní skupinu.
+3. Vezmi hranu, pouze pokud spojuje dvě různé skupiny; skupiny spoj pomocí **DSU**. Jinak by hrana uzavřela cyklus.
+4. Pro N míst potřebuješ N−1 přijatých hran. Pokud po projití všech hran zbývá více skupin, všechna místa propojit nelze.
+5. Součet cen ukládej do `long long`. Hlavní cena výpočtu je řazení M hran: **O(M log M)**; paměť **O(N+M)**.
+
+**Ruční příklad:** A–B stojí 2, B–C stojí 3, A–C stojí 10. Vezmi A–B a B–C; všechna místa propojíš za 5. Hranu A–C přeskoč, protože A a C už patří do stejné skupiny.
+
+**Nezaměň s Dijkstrou:** ta hledá nejlevnější cestu ze startu. Kruskal minimalizuje cenu celé vybrané sítě. Pro jednosměrná spojení běžný Kruskal neplatí. Má-li zadání další pravidla, například povinné hrany nebo cestu bez vzdalování od hlavního města, nejprve je zapracuj do modelu. Záporné váhy jsou pro minimální kostru v pořádku; pokud zadání dovoluje libovolné cykly a chce jen nejlevnější propojený podgraf, mohou být záporné hrany navíc výhodné a samotná kostra už nestačí.
+
+**Kam kliknout:** [podrobný postup a varianty](algoritmy/mst.md) · [funkce `kruskal` v C++ modulu](sablony/grafy.hpp) · [celý samostatný program Náhradní propojení](skripta/cpp/01_nahradni_propojeni.cpp) a jeho [vysvětlení](skripta/navody/01_nahradni_propojeni.md). Poslední program řeší navíc poruchu hrany; pro nové zadání si ověř, kterou část skutečně potřebuješ.
 
 ## Čtyři testy správnosti zvoleného postupu
 

@@ -1,5 +1,33 @@
 # 15 · Přesné hledání: KMP a Boyer–Moore
 
+## A · Vyber variantu
+
+Pokud hledáš jeden pevný vzor bez chyb a potřebuješ všechny jeho pozice, použij KMP z této karty. Pro slovník vzorů přejdi na [Aho–Corasick](aho.md). Boyer–Moore je popsán v referenci níže.
+
+## B · Připrav vstup
+
+Připrav `std::string text, pattern`. Pro vstup bez mezer načti řetězce operátorem `>>`, pro vstup po řádcích použij `getline`. Indexy se počítají po bajtech.
+
+## C · Zkopíruj kód
+
+Celý soubor lze rovnou přeložit v C++17. Pro odevzdání nahraď ukázkový `main` načtením skutečného vstupu a výpisem podle zadání.
+
+<!-- CPP: postupy/presne.cpp -->
+
+## D · Zavolej funkci a uprav výstup
+
+`auto starts = kmp(text, pattern);` vrátí vzestupně začátky od nuly, včetně překryvů. Pro počet vytiskni `starts.size()`, pro indexy od jedné tiskni `start + 1`. Prázdný vzor vrací všech `text.size() + 1` hranic, pokud zadání prázdný vzor vylučuje, při načítání ho nepovol.
+
+Ukázkový program vytiskne
+
+```text
+0
+1
+2
+```
+
+## Podrobnosti a reference
+
 **Řetězce · C++ modul**
 
 ## Kdy tuto kartu otevřít

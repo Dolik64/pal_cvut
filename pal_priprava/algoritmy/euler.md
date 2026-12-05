@@ -1,6 +1,24 @@
 # 08 · Eulerův tah versus Hamiltonova cesta
 
-**Grafy · C++ modul**
+## A. Rozpoznej úlohu
+
+Máš projet každou hranu přesně jednou v neorientovaném grafu. Ukázka dovoluje paralelní hrany a smyčky.
+
+## B. Připrav seznam hran
+
+Pro vrcholy 0 až n−1 použij `std::vector<std::pair<int, int>> edges;` a `edges.emplace_back(u, v);` jednou za každou hranu, včetně smyčky. Druhý směr si program doplní sám se stejným ID hrany.
+
+## C. Zkopíruj do main.cpp
+
+<!-- CPP: postupy/euler.cpp -->
+
+## D. Uprav main a výstup
+
+1. Nahraď `n = 2` a dvě ukázkové hrany načtením vstupu. Zavolej `auto tah = euler(n, edges);`.
+2. Když `!tah`, tah neexistuje. Jinak `*tah` obsahuje vrcholy v pořadí průchodu, u neprázdného seznamu hran tedy `M + 1` vrcholů. Pro okruh navíc po kontrole neprázdnosti výsledku použij `tah->front() == tah->back()`. Případ prázdného grafu vypiš podle zadání.
+3. Ukázka s dvěma paralelními hranami vypíše `1 0 1`. Pokud zadání chce ID hran, musíš při vkládání vrcholu na zásobník uložit i ID příchozí hrany a při odebrání ho zapsat do výsledku vedle vrcholu. Na konci obě posloupnosti obrať, start žádnou příchozí hranu nemá.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

@@ -1,0 +1,222 @@
+{
+  "run_at": "2026-12-05T01:02:28.829671+01:00",
+  "flags": "-std=c++17 -O2 -Wall -Wextra -Werror",
+  "programs": [
+    {
+      "file": "postupy/aho.cpp",
+      "sha256": "11a82b440346d1ad557df42cfe41ab743e997b9d369a97bb7468020e055c3ab4",
+      "demo_stdout": "0 1 0\n1 2 0\n0 3 1\n2 3 0\n1 4 1\n3 4 0\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/automaty.cpp",
+      "sha256": "f1f436783fc885ea73960a555a22d6f0599b0a464461c76862134117d569954e",
+      "demo_stdout": "1\n1 0\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/avl.cpp",
+      "sha256": "84f4b0b5a323919978e1b6e1c59949eadd71e36688ea2002d9f4bd3d4846b345",
+      "demo_stdout": "1 0 2\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/bfs.cpp",
+      "sha256": "c49724d76dbdcd3829c899c9a5adbe30b47ac9098a981711eb97a5714cd886eb",
+      "demo_stdout": "1\n3 2 \n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/bity.cpp",
+      "sha256": "aa731547b48a9e2195f9734a0269bdb87f5dccfc289994974245502e5be1603a",
+      "demo_stdout": "0\n2\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/bstrom.cpp",
+      "sha256": "031b48ea56b3214f6d8d40d0020d4f1b345ec5e486e3ed55c08f78674c89155f",
+      "demo_stdout": "1 0\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/cesty_01.cpp",
+      "sha256": "db3d2a65abcae0fa1eaa0178d460884796760c81a53df82521262aab077cf2eb",
+      "demo_stdout": "0\n0 2 1 \n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/cesty_dijkstra.cpp",
+      "sha256": "ac7124f45091addfcba9b3ee5f99915987f0ad562a9b161681bdc4a30cfaac93",
+      "demo_stdout": "2\n0 2 1 \n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/dag.cpp",
+      "sha256": "9c55d1ee9739c23aa1f1c2febb5414418c490d4355f447d17157b2eea12824b8",
+      "demo_stdout": "5\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/dfs.cpp",
+      "sha256": "1ced8f384b917460ac386c3b5396f16db8b7d42f226677c2179f2155d842c73b",
+      "demo_stdout": "cyklus\n2 1 0 \n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/dp.cpp",
+      "sha256": "115cce8db4ebba54c9ebb6f1b381c1ce79bcc9dbab3be3979afb98881ab534d4",
+      "demo_stdout": "9\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/editace.cpp",
+      "sha256": "ea4cc07c8f5b2f40635db0c7f46997c892b215ce35012d162bdd9e531e7eb93f",
+      "demo_stdout": "2\n5\n0\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/euler.cpp",
+      "sha256": "33758a2eeeba11330e605677827bf75cd1596836d9c605d32e9183314467915f",
+      "demo_stdout": "1 0 1 \n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/graf_iso.cpp",
+      "sha256": "d2918d829d70f92f5fbaf7f32151be436dc7f4e603f663035f09331af6dd2116",
+      "demo_stdout": "1 0 3 \n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/gray.cpp",
+      "sha256": "cd0de43901d3128471baad0ec2e5a6093506b7a2bd44fa3a1c0dbbc4d86e40c6",
+      "demo_stdout": "000 0 0\n001 5 1\n011 15 2\n010 10 3\n110 30 4\n111 35 5\n101 25 6\n100 20 7\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/haldy.cpp",
+      "sha256": "800967c83b4e927e5cb7f4b2ad87d162c557f6862ddfc1af7f898a09cf30c2bd",
+      "demo_stdout": "0 2\n1 4\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/hledani.cpp",
+      "sha256": "6b3c46a10e7c76e3cac05614556fa3cb46f86d75d9d6ffd6eec5d5bd469eae18",
+      "demo_stdout": "3\n0\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/intervaly.cpp",
+      "sha256": "425d0b586498e6dd4ad1f727260fbbd980572a02f133d281a8f688ca0fef4605",
+      "demo_stdout": "2\n0\n2\n100\n1\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/kd.cpp",
+      "sha256": "6300acbc331a92a445b1915226ccaacbb772aca3a97e151c72183068ea8b8245",
+      "demo_stdout": "1 1\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/kombinace.cpp",
+      "sha256": "748aff9a492efbd0b5abd52e38dc86430df90257655fbeee9cf93f456369222b",
+      "demo_stdout": "0 1\n0 2\n1 2\n1 1 2\n1 2 1\n2 1 1\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/lcg.cpp",
+      "sha256": "35e427c5137148c6cbbda1596e4a79ea512543d2459778cb43371d33c74633d4",
+      "demo_stdout": "1\n4\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/model.cpp",
+      "sha256": "127cbd7c99f784090841c2dba5e7bcd958db0b393fbf793b6a783fce7d6eb3a1",
+      "demo_stdout": "2\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/mst.cpp",
+      "sha256": "8fda881e2e6b0bc901bbd79c197963a9f4e5a1b50b34ff4e38a0dd312880dcb7",
+      "demo_stdout": "5 1\n0 1\n1 2\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/nahoda.cpp",
+      "sha256": "b91bb0e8a2e88b2dbb4ac068bab69ec9b4521b3ccd71849635a5a7b2b4e6d551",
+      "demo_stdout": "2 2\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/patricia.cpp",
+      "sha256": "177fe9b3a367acfc8580db99397ecf64056deda2300e82904cdbaeb527fe4af4",
+      "demo_stdout": "1 0\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/presne.cpp",
+      "sha256": "fdcf6d973ac9499fafe262c7a78d4aa48daf7547a153b49aa0648617811ad8b4",
+      "demo_stdout": "0\n1\n2\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/produkt.cpp",
+      "sha256": "fbc58b017b0b42bdc98ac3d10c4e28cc91d629cfe7f8ec880e1b7d5dbef07fd3",
+      "demo_stdout": "b\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/prvocisla.cpp",
+      "sha256": "606af66a9b2e509eee2a1955fcb90b45962994c3813dac311b17b1dd23a0964a",
+      "demo_stdout": "2\n3\n5\n7\n2 3\n3 2\n8\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/rank.cpp",
+      "sha256": "82aa76834240ca8cb0b5dd53129afae295f7fd75ae3c8806437d097fd513b91e",
+      "demo_stdout": "2 4\n1 0 2\n1 3\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/rb_splay.cpp",
+      "sha256": "94fb5504823188068fc5b41cdf98c1a89a43b4593e2aafdf1f62029ef4400835",
+      "demo_stdout": "1 1\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/regex.cpp",
+      "sha256": "61b29d2bb5e9970f313e6e74914a8841ad31303d2050305a83e1e85d66e012b5",
+      "demo_stdout": "ANO\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/scc.cpp",
+      "sha256": "a3af55420969f3ca46d5ba4e690344248871512bd3b08855c205e35a79febfb3",
+      "demo_stdout": "2\n0 0 1 1 \n0 -> 1\n",
+      "expected_checked": false
+    },
+    {
+      "file": "postupy/skip.cpp",
+      "sha256": "04f365cf768a0b7db0a94934d8ec0ad49338fc63efc0c56968457c97b5b75d66",
+      "demo_stdout": "1 0\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/slova_dfa.cpp",
+      "sha256": "caa9da0f08f592851efcc93f8935357f379e85237e19d6b4838eb68b97f42384",
+      "demo_stdout": "a\naa\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/slova_nfa.cpp",
+      "sha256": "0fdcc63d095e745090fa10f976cdd18a8cec1e4ba02a7424d12808ad8294e64c",
+      "demo_stdout": "aa\n",
+      "expected_checked": true
+    },
+    {
+      "file": "postupy/strom_iso.cpp",
+      "sha256": "3e392cb45a60492dae2f0e9357349ad95a05edf8962e26b8db11d936cac3f667",
+      "demo_stdout": "ANO\n",
+      "expected_checked": false
+    }
+  ]
+}

@@ -1,6 +1,22 @@
 # 33 · Jak odvodit DP a nesplést stav
 
-**Diagnostika · Postup / pseudokód**
+## A — Vyber správnou variantu
+
+Připravený vzor: sloučit sousední hromádky do jedné za nejmenší cenu, když každé sloučení stojí součet jejich velikostí. Ukazuje intervalovou DP; není univerzálním řešením všech DP zadání.
+
+## B — Připrav data
+
+Načti velikosti v původním pořadí do `vector<long long>`. Velikosti jsou nezáporné, součty i výsledná cena musí být pod `LLONG_MAX/4`. **Neseřazuj je.**
+
+## C — Zkopíruj celý program
+
+<!-- CPP: postupy/dp.cpp -->
+
+## D — Zavolej funkci a uprav výstup
+
+Zavolej `nejlevnejsiSlouceni(velikost)`. Vrátí celkovou cenu; ukázka `{1,2,3}` dá `9`. Čas je O(n³), paměť O(n²). Při jiné ceně sloučení měň poslední člen výrazu `cena`, ale jen pokud závisí na zpracovaném intervalu/rozdělení. Pro jiné typy DP otevři přímo [editace](editace.md), [DAG](dag.md) nebo [intervalový výběr](intervaly.md).
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

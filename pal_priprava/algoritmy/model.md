@@ -1,6 +1,22 @@
 # 01 · Převod příběhu na stav a přechod
 
-**Diagnostika · Postup / pseudokód**
+## A — Vyber správnou variantu
+
+Konkrétní připravená varianta: nejkratší počet kroků v grafu, kde smíš nejvýše jednou projít zavřenou hranu. Stav je dvojice místo + použitá výjimka. Pro jiné zadání zde není univerzální automatický model.
+
+## B — Připrav data
+
+Vytvoř `Graf g(n)` a pro každou hranu zavolej `pridejHranu(g,u,v,zavrena,obousmerna)`. První bool značí zavření, druhý zda smíš jet oběma směry. Vrcholy jsou od 0; u vstupu od 1 odečti jedničku.
+
+## C — Zkopíruj celý program
+
+<!-- CPP: postupy/model.cpp -->
+
+## D — Zavolej funkci a uprav výstup
+
+Zavolej `cestaSJedinouVyjimkou(g,start,cil)`. Výsledek je počet kroků nebo −1 při nedosažitelnosti. Ukázka vrátí `2`. Změň main podle zadání. Pro více výjimek rozšiř druhou dimenzi; pro různé ceny potřebuješ Dijkstru, ne tuto frontu. Pro zákaz návštěvy všech dříve navštívených míst nestačí jediný bit.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

@@ -1,6 +1,24 @@
 # 05 · Topologické pořadí a DP na DAG
 
-**Grafy · C++ modul**
+## A. Rozpoznej úlohu
+
+Orientované závislosti nemají cyklus, případně máš cyklus odhalit. Potřebuješ topologické pořadí nebo spočítat hodnotu cesty. Ukázka řeší nejdelší váženou cestu i s negativními váhami.
+
+## B. Připrav seznamy sousedů
+
+Vytvoř `Graph g(n);` a `WGraph vahy(n);`. Pro každou hranu použij `pridej(u, v, w);` z ukázky. Vloží orientovaný přechod do obou seznamů, které čte topologické třídění a DP. Vrcholy včetně startu a cíle mají indexy 0 až n−1. U neváženého grafu předávej `w = 1`.
+
+## C. Zkopíruj do main.cpp
+
+<!-- CPP: postupy/dag.cpp -->
+
+## D. Uprav main a výstup
+
+1. Nahraď obě velikosti 4 hodnotou `n`, ukázková volání `pridej` vstupními hranami a nastav `start` a `cil`.
+2. `topological(g)` vrátí `std::nullopt` při cyklu. Pokud chceš jen pořadí, po této kontrole vypiš vrcholy z `*poradi` a vynech blok od deklarace `best` dál.
+3. `best[cil]` je volitelná hodnota. Je-li vyplněná, `*best[cil]` je délka nejlepší cesty, v ukázce 5. Pro nejkratší cestu změň v podmínce aktualizace `kandidat > *best[v]` na `kandidat < *best[v]`. Všechny počítané součty musí být v rozsahu `long long`.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

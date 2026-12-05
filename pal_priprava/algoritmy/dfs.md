@@ -1,6 +1,24 @@
 # 03 · DFS, návrat z uzlu a detekce cyklu
 
-**Grafy · C++ modul**
+## A. Rozpoznej úlohu
+
+Potřebuješ v orientovaném grafu detekovat cyklus nebo získat pořadí dokončení. Ukázka prochází i odpojené části bez rekurze.
+
+## B. Připrav seznam sousedů
+
+Vytvoř `Graph g(n);`. Pro každou orientovanou hranu `u → v` napiš `g[u].push_back(v);`. Vrcholy kóduj 0 až n−1; u vstupu 1 až n odečti jedničku od obou konců.
+
+## C. Zkopíruj do main.cpp
+
+<!-- CPP: postupy/dfs.cpp -->
+
+## D. Uprav main a výstup
+
+1. Nahraď velikost `Graph g(3)` a tři ukázková volání `push_back` načtením grafu.
+2. Zavolej `DfsResult r = dfs(g);`. `r.cycle` je pravda, pokud někde existuje orientovaný cyklus. `r.finished` obsahuje vrcholy v pořadí dokončení. Při výstupu 1 až n přičti jedničku.
+3. Ukázka vypíše `cyklus` a pořadí `2 1 0`. Pro topologické pořadí můžeš `r.finished` obrátit pouze tehdy, když `r.cycle` je nepravda. Detekce cyklu v neorientovaném grafu potřebuje evidovat ID rodičovské hrany.
+
+## Podrobnosti a reference
 
 ## Kdy tuto kartu otevřít
 

@@ -57,7 +57,26 @@ const fs = require('fs');
   await page.locator('a.btn.primary').click();await page.waitForSelector('#file-DIAGNOSTIKA-md.active');
   assert(await page.locator('#index').isHidden(),'hide index');assert(await page.locator('.article.active').count()===1,'single article');
   if(shots)await page.screenshot({path:path.join(shots,'article.png')});
+  // Cesta od noveho zadani ke konkretnimu kopirovatelnemu programu.
+  await page.locator('#file-DIAGNOSTIKA-md a[href="#file-algoritmy-slova-md"]').click();
+  const words=page.locator('#file-algoritmy-slova-md');
+  assert(await words.locator('pre.syntax-code').count()===2,'DFA and NFA inline programs');
+  await words.locator('nav[aria-label="Přímý přístup ke kódu"] a').nth(1).click();
+  assert(await words.isVisible(),'jump to word code preserves article');
+  assert((await words.locator('pre.syntax-code').nth(1).textContent()).includes('int main()'),'full word program');
+  if(shots)await page.screenshot({path:path.join(shots,'prime-slovo-kod.png')});
+  const recipes=JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(file)),'algoritmy.json'),'utf8'));
+  for(const recipe of recipes){
+   const target='file-algoritmy-'+recipe.id.replaceAll('_','-')+'-md';
+   const section=page.locator('#'+target);
+   assert(await section.locator('pre.syntax-code').count()>0,'inline code for '+recipe.id);
+   const downloads=await section.locator('a[href^="postupy/"]').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
+   const texts=await section.locator('pre.syntax-code').allTextContents();
+   assert(downloads.length===texts.length,'one download per program '+recipe.id);
+   for(let i=0;i<downloads.length;i++)assert(texts[i]===fs.readFileSync(path.join(path.dirname(fileURLToPath(file)),downloads[i]),'utf8').trimEnd()+'\n','inline program matches source '+downloads[i]);
+  }
   await page.goto(file+'#file-algoritmy-aho-md');
+  await page.locator('#file-algoritmy-aho-md details summary').click();
   assert(await page.locator('#file-algoritmy-aho-md').isVisible(),'deep link');
   await page.locator('#file-algoritmy-aho-md a[href="#file-sablony-retezce-hpp"]').click();
   await page.waitForSelector('#file-sablony-retezce-hpp.active');
