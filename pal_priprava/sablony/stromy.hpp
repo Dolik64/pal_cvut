@@ -1,7 +1,11 @@
 #pragma once
 #include <bits/stdc++.h>
+
 namespace pal {
-// Jednoduche neorientovane stromy bez barev. Kontroluje pocet hran a souvislost.
+// Hledej jedno nebo dvě centra stromu, třeba před porovnáním stromů bez daného kořene.
+// Vstup je jednoduchý neorientovaný strom. Ulož každou hranu do obou seznamů sousedů.
+// pal::centers(g) vrátí čísla center. Cesta 0–1–2–3 má centra {1,2}, v případně jiném pořadí.
+// Funkce kontroluje souvislost a počet záznamů hran. Prázdný graf vrátí prázdný výsledek.
 inline std::vector<int> centers(const std::vector<std::vector<int>> &g) {
     int n = g.size();
     if (!n)
@@ -35,6 +39,7 @@ inline std::vector<int> centers(const std::vector<std::vector<int>> &g) {
             q.push(u);
     }
     int left = n;
+    // Odebíráme celou vrstvu listů naráz. Poslední jeden nebo dva vrcholy jsou centra.
     while (left > 2) {
         int k = q.size();
         left -= k;
@@ -53,7 +58,11 @@ inline std::vector<int> centers(const std::vector<std::vector<int>> &g) {
     }
     return r;
 }
-// Sdileny slovnik pro oba porovnavane stromy; ID z oddelenych slovniku se neporovnavaji.
+
+// Porovnej dva stromy s předepsanými kořeny. Připrav map<vector<int>,int> slovnik.
+// Volej pal::rooted_type(a, korenA, slovnik) a pal::rooted_type(b, korenB, slovnik).
+// Stejné ID znamená shodný tvar jen při použití téže mapy. Předpoklad je neprázdný
+// neorientovaný strom s platným kořenem, bez barev a bez důrazu na pořadí dětí.
 inline int rooted_type(const std::vector<std::vector<int>> &g, int root,
                        std::map<std::vector<int>, int> &dict) {
     int n = g.size();
@@ -67,18 +76,24 @@ inline int rooted_type(const std::vector<std::vector<int>> &g, int root,
                 order.push_back(v);
             }
     }
+    // Opačným pořadím dostane každý syn typ dřív než jeho rodič.
     for (int i = n - 1; i >= 0; --i) {
         int u = order[i];
         std::vector<int> children;
         for (int v : g[u])
             if (parent[v] == u)
                 children.push_back(type[v]);
+        // Seřazené typy dětí popisují tvar podstromu nezávisle na očíslování a pořadí.
         std::sort(children.begin(), children.end());
         auto [it, inserted] = dict.emplace(children, dict.size());
         type[u] = it->second;
     }
     return type[root];
 }
+
+// Potřebuješ zjistit, zda mají dva neobarvené stromy bez daného kořene stejný tvar.
+// pal::tree_isomorphic(a,b) vrátí true, když lze vrcholy přejmenovat a zachovat hrany.
+// Používej seznamy s oběma směry každé hrany. Pro obecné grafy otevři kartu graf_iso.
 inline bool tree_isomorphic(const std::vector<std::vector<int>> &a,
                             const std::vector<std::vector<int>> &b) {
     if (a.size() != b.size())
@@ -90,9 +105,11 @@ inline bool tree_isomorphic(const std::vector<std::vector<int>> &a,
         return false;
     std::map<std::vector<int>, int> dict;
     int t = rooted_type(a, ca[0], dict);
+    // Izomorfismus zachovává centra. Kořen ca[0] proto zkusíme proti všem centrům b.
     for (int c : cb)
         if (rooted_type(b, c, dict) == t)
             return true;
     return false;
 }
+
 } // namespace pal

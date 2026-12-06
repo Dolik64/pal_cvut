@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-02T09:54:25.547996+01:00",
+  "run_at": "2026-12-06T13:05:24.958002+01:00",
   "sanitizers": false,
   "leak_detection": null,
   "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
@@ -10,15 +10,15 @@
     "-Werror",
     "-O2"
   ],
-  "seconds": 0.059,
+  "seconds": 0.06,
   "result": "OK 333849 kontrol; seed 20261202",
   "sha256": {
-    "sablony/automaty.hpp": "d9acce9b4aea45393703c263f35a26721c6e1c19935dc7c48c7253f73875ae0a",
-    "sablony/cisla.hpp": "df84872bfba244cc36d32d47f6a899832eea8bf855d85283eb3f96fb33e3eb56",
-    "sablony/grafy.hpp": "f513a8061730cb6ede3be46f546aae0e76459777eb2d3366458d563714730b2d",
-    "sablony/kombinatorika.hpp": "25fca1a6ae11ed33421d8b692827f6def7bf62c53621dfb119206b6c795a2206",
-    "sablony/retezce.hpp": "fd2ceb990d1c9b2dbf286899989164a795c3f64cfcf4c250590bcc63cf3f7b60",
-    "sablony/start.cpp": "d095bd9bd400db6949e3b4d1800f18316e27f2bd921d6a7ffb84e9dc4919002c",
-    "sablony/stromy.hpp": "63a9f09c1ebba9f1bf0bfcdf1794733677f02a1a51b8835f0160e2ab84c5876b"
+    "sablony/automaty.hpp": "cc27252cf7e3222e29541fc0a9097a71dfb1a189b70939e454bee2aad75fb5f7",
+    "sablony/cisla.hpp": "74c8b305d9a24a30d359e7d96d8f62dcb8c70e532a05f72e1f916c169e7e41bd",
+    "sablony/grafy.hpp": "e47a78d1a7cc8024f9cee834397d0827abd747a5c82389a9fb8abe073658b465",
+    "sablony/kombinatorika.hpp": "afd0b3618604881f329e2c431146d7062611f2333d5ddbcc999d27705a739734",
+    "sablony/retezce.hpp": "cc040cee366d0e99b8609cc98529528c175b8c97e7fbe7290e50401e39e445af",
+    "sablony/start.cpp": "bf8baedbb108f82d33ec14e9cbd896b4c004a84669b805ee497b1356831bcd64",
+    "sablony/stromy.hpp": "93a34f886a441404182f15dd7bc7c3474ea64cf5d14aeaf298e093b96f4b36e0"
   }
 }
