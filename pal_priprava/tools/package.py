@@ -5,6 +5,7 @@ from pathlib import Path
 from obrazky import image_sections, image_target
 from barvy_kodu import color_blocks, CSS as CODE_CSS
 ROOT=Path(__file__).resolve().parents[1]
+CPP_SYNTAX_GROUP='C++ syntaxe'
 def anchor(path):return 'file-'+re.sub(r'[^a-zA-Z0-9]+','-',path)
 def main():
     import markdown
@@ -13,6 +14,7 @@ def main():
     skripta=json.loads((ROOT/'skripta/manifest.json').read_text())['chapters']
     visual_sections, visual_search, visual_tasks=image_sections(ROOT,tasks,anchor)
     files=[ROOT/p for p in docs]
+    files += sorted((ROOT/'cpp_syntax').glob('*.md'))
     for chapter in skripta:
         for folder,ext in [('navody','md'),('cpp','cpp'),('priklady','md')]:
             files.append(ROOT/'skripta'/folder/f'{chapter["id"]}.{ext}')
@@ -75,13 +77,14 @@ def main():
             body='<nav class="actions" aria-label="Původní zadání"><a class="btn" href="#'+image_target(p.stem)+'">Prohlédnout původní zadání s obrázky →</a></nav>'+body
         body=re.sub(r'<table>(.*?)</table>',r'<div class="table-scroll"><table>\1</table></div>',body,flags=re.S)
         c=by_path.get(rel);group=c['group'] if c else ('Archiv úloh' if rel.split('/')[0] in ['karty','reseni','zadani'] else 'C++ moduly' if rel.startswith('sablony/') else 'Průvodce')
+        if rel.startswith('cpp_syntax/'):group=CPP_SYNTAX_GROUP
         if chapter:group='Skripta – C++' if p.suffix=='.cpp' else 'Skripta – příklady' if '/priklady/' in rel else 'Skripta – návody'
         status=c['status'] if c else 'C++17 · celý program' if chapter and p.suffix=='.cpp' else 'Krok za krokem' if chapter else 'Archiv' if group=='Archiv úloh' else group
         search.append({'target':anchor(rel),'title':title,'group':group,'status':status,'text':raw,'algorithm':bool(c)})
         sections.append(f'<section class="article" id="{anchor(rel)}"><a class="back" href="#top">← Zpět na rozcestník</a>{body}<p class="back"><a href="#top">← Rozcestník a vyhledávání</a></p></section>')
     sections.extend(visual_sections);search.extend(visual_search)
     groups=list(dict.fromkeys(c['group'] for c in algorithms))
-    options=''.join(f'<option>{html.escape(g)}</option>' for g in groups+['Obrázky zadání','Skripta – návody','Skripta – C++','Skripta – příklady','Průvodce','C++ moduly','Archiv úloh'])
+    options=''.join(f'<option>{html.escape(g)}</option>' for g in groups+[CPP_SYNTAX_GROUP,'Obrázky zadání','Skripta – návody','Skripta – C++','Skripta – příklady','Průvodce','C++ moduly','Archiv úloh'])
     header='''<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PAL · Od zadání k řešení</title><script>document.documentElement.classList.add('js')</script>
 <style>
@@ -93,8 +96,8 @@ def main():
 @media(max-width:680px){.shell{padding:0 16px}.searchbox,.grid{grid-template-columns:1fr}.hero{padding-top:25px}.tag.status{float:none;display:block;margin:4px 0}.bar nav{gap:12px}.article h1{font-size:26px}}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101e22;--paper:#17292d;--ink:#e0eee9;--muted:#adc3bc;--line:#3a5550;--green:#7bd6b8;--soft:#213c39}.btn.primary{color:#102d25}.card:hover{box-shadow:none}pre{background:#0b1c20}}
 @media print{body{background:white;color:black;font-size:11pt}.topbar,#index,footer,.back,.copy{display:none!important}.js .article,.article{display:block!important;border:0;break-before:page;margin:0;padding:0}.article h1{font-size:23pt}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:black;background:#eee;font-size:8pt}details{display:block}details>*{display:block!important}.table-scroll{overflow:visible}}
-</style></head><body><header class="topbar" id="top"><div class="shell bar"><a class="brand" href="#top">PAL<span>offline příručka · 04/12/2026</span></a><nav aria-label="Hlavní navigace"><a href="#obrazky-zadani">Obrázky zadání</a><a href="#file-SKRIPTA-md">Skripta v C++</a><a href="#file-DIAGNOSTIKA-md">Nové zadání</a><a href="#file-SABLONY-md">C++ moduly</a><a href="#file-MAPA-PREDMETU-md">Podklady</a><a href="#file-KATALOG-md">Archiv úloh</a></nav></div></header>
-<main class="shell"><div id="index"><div class="hero"><div class="eyebrow">Rozpoznej problém · vyber postup · uprav kód</div><h1>Z nového zadání<br>k fungujícímu řešení.</h1><p>34 algoritmických karet podle obsahu PAL. U každé najdeš podmínky použití, postup, příklad, místa k úpravě a typické chyby. Přednášky, návody i kódy jsou s tebou offline.</p><div class="actions"><a class="btn primary" href="#file-DIAGNOSTIKA-md">Začít diagnostiku →</a><a class="btn" href="#obrazky-zadani">Prohlédnout obrázky zadání →</a><a class="btn" href="#file-SKRIPTA-md">Nové: skripta krok za krokem →</a><a class="btn" href="#file-KOMBINACE-md">Jak spojit algoritmy</a><a class="btn" href="#file-TRENINK-md">Vyzkoušet rozpoznávání</a></div><p class="hint">16 úloh ze skript v C++ · 6 obecných C++ hlaviček · 44 zdrojových dokumentů · 17 úloh v původním archivu. U karet rozlišujeme hotový modul a implementační recept.</p></div>
+</style></head><body><header class="topbar" id="top"><div class="shell bar"><a class="brand" href="#top">PAL<span>offline příručka · 04/12/2026</span></a><nav aria-label="Hlavní navigace"><a href="#obrazky-zadani">Obrázky zadání</a><a href="#file-SKRIPTA-md">Skripta v C++</a><a href="#file-DIAGNOSTIKA-md">Nové zadání</a><a href="#file-cpp-syntax-index-md">C++ syntaxe</a><a href="#file-SABLONY-md">C++ moduly</a><a href="#file-MAPA-PREDMETU-md">Podklady</a><a href="#file-KATALOG-md">Archiv úloh</a></nav></div></header>
+<main class="shell"><div id="index"><div class="hero"><div class="eyebrow">Rozpoznej problém · vyber postup · uprav kód</div><h1>Z nového zadání<br>k fungujícímu řešení.</h1><p>34 algoritmických karet podle obsahu PAL. U každé najdeš podmínky použití, postup, příklad, místa k úpravě a typické chyby. Přednášky, návody i kódy jsou s tebou offline.</p><div class="actions"><a class="btn primary" href="#file-DIAGNOSTIKA-md">Začít diagnostiku →</a><a class="btn" href="#obrazky-zadani">Prohlédnout obrázky zadání →</a><a class="btn" href="#file-SKRIPTA-md">Nové: skripta krok za krokem →</a><a class="btn" href="#file-cpp-syntax-index-md">C++ syntaxe →</a><a class="btn" href="#file-KOMBINACE-md">Jak spojit algoritmy</a><a class="btn" href="#file-TRENINK-md">Vyzkoušet rozpoznávání</a></div><p class="hint">16 úloh ze skript v C++ · 6 obecných C++ hlaviček · 44 zdrojových dokumentů · 17 úloh v původním archivu. U karet rozlišujeme hotový modul a implementační recept.</p></div>
 <div class="chooser"><h2>Co po tobě zadání chce?</h2><label for="problem">Vyber hlavní požadovaný výsledek</label><select id="problem"><option value="">Nejprve vyber typ výsledku…</option><option value="path">Nejlevnější / nejkratší cestu</option><option value="network">Propojit síť nebo rozdělit na skupiny</option><option value="word">Slovo splňující pravidla</option><option value="text">Výskyty v textu</option><option value="shape">Porovnat tvar sítí / stromů</option><option value="number">Pořadí, kombinace nebo periodu</option><option value="structure">Provádět operace datové struktury</option></select><p id="choice" aria-live="polite">Rozcestník nabízí podmíněné možnosti. Rozhodnutí ověř na přesném znění zadání.</p></div>
 <div class="searchbox"><div><label for="query">Hledat v návodech, kódech i archivu</label><input id="query" type="search" placeholder="Např. záporné váhy, epsilon, rotace, perioda…" autocomplete="off"></div><div><label for="group">Oblast</label><select id="group"><option value="">Všechny oblasti</option>'''+options+'''</select></div></div><p id="result-count" class="hint" aria-live="polite"></p><div id="results" class="grid"></div><noscript><p class="noscript">JavaScript je vypnutý: níže jsou všechny kapitoly, použij Ctrl+F. <a href="#file-ALGORITMY-md">Obsah karet</a></p></noscript></div>
 '''
